@@ -1,0 +1,69 @@
+
+
+----------------ON ALL MACHINES: CREATE PYTHON ENVIRONMENT
+# Create vertual env on all machines
+>mkdir <Prithvi-Flower folder>
+>cd <Prithvi-Flower folder>
+>python3 -m venv venv
+>pip install --upgrade pip
+>pip install "terratorch==1.1.1"
+>pip install "flwr[simulation]==1.25.0"
+>pip install "flwr_datasets"
+
+
+
+----------------SHELL 1: SUPERLINK
+>cd <Prithvi-Flower folder>
+>source ./venv/bin/activate
+# Install flower app (agbm folder) into <Prithvi-Flower folder> 
+> git clone ... / cp ....
+
+# Insecure mode:
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-superlink --insecure --fleet-api-address 0.0.0.0:9092 --control-api-address 127.0.0.1:9093 
+
+# or TLS mode: (first install ca.crt, server.pem and server.key into certificates-remote subfolder)
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-superlink --fleet-api-address 0.0.0.0:9092 --control-api-address 127.0.0.1:9093 --ssl-ca-certfile certificates-remote/ca.crt --ssl-certfile certificates-remote/server.pem --ssl-keyfile certificates-remote/server.key 
+
+# or TLS mode with supernode authentication (first install ca.crt, server.pem and server.key into certificates-remote subfolder)
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-superlink --fleet-api-address 0.0.0.0:9092 --control-api-address 127.0.0.1:9093 --ssl-ca-certfile certificates-remote/ca.crt --ssl-certfile certificates-remote/server.pem --ssl-keyfile certificates-remote/server.key --enable-supernode-auth
+# Register supernodes public keys (with supernode authentication only) 
+>flwr supernode register keys/client_credentials_1.pub agbm remote-federation
+>flwr supernode register keys/client_credentials_2.pub agbm remote-federation
+
+
+----------------SHELL 2: SUPERNODE 1
+>cd <Prithvi-Flower folder>
+>source ./venv/bin/activate
+
+# Insecure mode
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-supernode --insecure --superlink <IP of superlink>:9092 
+
+# or TLS mode (first install ca.crt into certificates-remote subfolder)
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-supernode --root-certificates certificates-remote/ca.crt --superlink <IP of superlink>:9092
+
+# or TLS mode with authentication (first install ca.crt into certificates-remote subfolder and client_credentials_1)
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-supernode --root-certificates certificates-remote/ca.crt --superlink <IP of superlink>:9092 --auth-supernode-private-key /Data/client_credentials_1
+
+
+----------------SHELL 3: SUPERNODE 2
+>cd <Prithvi-Flower folder>
+>source ./venv/bin/activate
+
+# Insecure mode
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-supernode --insecure --superlink <IP of superlink>:9092
+
+# or TLS mode (first install ca.crt into certificates-remote subfolder)
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-supernode --root-certificates certificates-remote/ca.crt --superlink <IP of superlink>:9092
+
+# or TLS mode with authentication (first install ca.crt into certificates-remote subfolder and client_credentials_2)
+>FLWR_LOG_LEVEL=DEBUG FLWR_HOME=./deploy flower-supernode --root-certificates certificates-remote/ca.crt --superlink <IP of superlink>:9092 --auth-supernode-private-key /Data/client_credentials_2
+
+
+
+----------------SHELL 4: RUN FLOWER APP (on same node as superlink)
+>cd <Prithvi-Flower folder>
+>source ./venv/bin/activate
+>flwr run agbm remote-federation
+
+
+
