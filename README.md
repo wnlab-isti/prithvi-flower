@@ -1,0 +1,108 @@
+
+Adapted from  https://flower.ai/docs/framework/docker/tutorial-quickstart-docker.html
+
+
+### Configure Flower deployment with Superlink, Supernodes, and Superexec plugins.
+
+```bash
+docker network create --driver bridge flwr-network
+```
+
+```bash
+docker run --rm \
+      -p 9091:9091 -p 9092:9092 -p 9093:9093 \
+      --network flwr-network \
+      --name superlink \
+      --detach \
+      flwr/superlink:1.25.0 \
+      --insecure \
+      --isolation \
+      process
+```
+
+```bash
+docker run --rm \
+    -p 9094:9094 \
+    --network flwr-network \
+    --name supernode-1 \
+    --detach \
+    flwr/supernode:1.25.0  \
+    --insecure \
+    --superlink superlink:9092 \
+    --node-config "partition-id=0 num-partitions=2" \
+    --clientappio-api-address 0.0.0.0:9094 \
+    --isolation process
+```
+
+```bash
+docker run --rm \
+    -p 9095:9095 \
+    --network flwr-network \
+    --name supernode-2 \
+    --detach \
+    flwr/supernode:1.25.0  \
+    --insecure \
+    --superlink superlink:9092 \
+    --node-config "partition-id=1 num-partitions=2" \
+    --clientappio-api-address 0.0.0.0:9095 \
+    --isolation process
+```
+
+
+From agbm folder
+
+```bash
+docker build --platform linux/amd64 -f superexec.Dockerfile -t flwr_superexec:0.0.1 .
+```
+
+```bash
+docker run --rm \
+    --network flwr-network \
+    --name superexec-serverapp \
+    --detach \
+    flwr_superexec:0.0.1 \
+    --insecure \
+    --plugin-type serverapp \
+    --appio-api-address superlink:9091
+```
+
+```bash
+docker run --rm \
+    --network flwr-network \
+    --name superexec-clientapp-1 \
+    --detach \
+    flwr_superexec:0.0.1 \
+    --insecure \
+    --plugin-type clientapp \
+    --appio-api-address supernode-1:9094
+```
+
+```bash
+docker run --rm \
+    --network flwr-network \
+    --name superexec-clientapp-2 \
+    --detach \
+    flwr_superexec:0.0.1 \
+    --insecure \
+    --plugin-type clientapp \
+    --appio-api-address supernode-2:9095
+```
+
+### Run Flower experiment with stream option
+
+```bash
+flwr run . local-deployment --stream
+```
+
+### Clean up
+
+```bash
+docker stop $(docker ps -a -q --filter ancestor=flwr_superexec:0.0.1) \
+   supernode-1 \
+   supernode-2 \
+   superlink
+```   
+
+```bash
+docker network rm flwr-network
+```

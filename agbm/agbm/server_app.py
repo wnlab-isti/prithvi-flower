@@ -23,7 +23,7 @@ def main(grid: Grid, context: Context) -> None:
 
     # Load global model
     global_model = create_model()
-    global_model.load_state_dict(torch.load('/home/ubuntu/Flower/Prithvi-Flower/models/Prithvi.pt', weights_only=True))
+    # global_model.load_state_dict(torch.load('/home/ubuntu/Flower/Prithvi-Flower/models/Prithvi.pt', weights_only=True))
     arrays = ArrayRecord(global_model.state_dict())
 
     # Initialize FedAvg strategy
