@@ -5,7 +5,7 @@ cli = LightningCLI(
     model_class=None,       # ignored because we load from config
     datamodule_class=None,  # ignored
     run=False,              # do not start training
-    parser_kwargs={"default_config_files": ["config.yaml"]},
+    parser_kwargs={"default_config_files": ["terratorch-config.yaml"]},
 )
 
 model = cli.model
