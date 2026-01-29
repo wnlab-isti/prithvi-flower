@@ -1,8 +1,5 @@
 """agbm: A Flower / PyTorch app."""
 
-from terratorch import BACKBONE_REGISTRY
-import torch
-import pickle
 from lightning.pytorch import seed_everything
 from lightning.pytorch.loggers import CSVLogger
 from terratorch.datamodules.biomassters import BioMasstersNonGeoDataModule
@@ -10,16 +7,9 @@ from terratorch.tasks import PixelwiseRegressionTask
 import lightning as L
 from lightning.pytorch.callbacks import RichProgressBar, LearningRateMonitor, EarlyStopping
 from terratorch.datasets.transforms import FlattenTemporalIntoChannels, UnflattenTemporalFromChannels
-from torch.optim.lr_scheduler import StepLR
-from torch.optim import AdamW
 import albumentations
 from albumentations.pytorch import ToTensorV2
-import torch.nn as nn
-import torch.nn.functional as F
-from flwr_datasets import FederatedDataset
-from flwr_datasets.partitioner import IidPartitioner
-from torch.utils.data import DataLoader
-from torchvision.transforms import Compose, Normalize, ToTensor
+
 
 
 class PrintCallback(L.Callback):
@@ -132,7 +122,7 @@ def test(model):
     
     datamodule = create_datamodule()
     trainer = create_trainer()
-    test_results = trainer.test(model, datamodule=datamodule)    
+    test_results = trainer.test(model, datamodule=datamodule)
 
     size = len(datamodule.test_dataloader().dataset)
 
