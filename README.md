@@ -106,3 +106,8 @@ docker stop $(docker ps -a -q --filter ancestor=flwr_superexec:0.0.1) \
 ```bash
 docker network rm flwr-network
 ```
+
+It might be necessary to run:
+```bash
+docker system prune
+```
