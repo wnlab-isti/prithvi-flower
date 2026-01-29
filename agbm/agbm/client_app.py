@@ -1,6 +1,6 @@
 """agbm: A Flower / PyTorch app."""
 
-import torch
+
 from flwr.app import ArrayRecord, Context, Message, MetricRecord, RecordDict
 from flwr.clientapp import ClientApp
 
@@ -51,9 +51,9 @@ def evaluate(msg: Message, context: Context):
 
     # Call the evaluation function
     num_samples, eval_data = test_fn(model)
-    
+
     print(f"--Test size: {num_samples}")
-    
+
     print(f"--Eval_data: {eval_data}")
     
     eval_dict = eval_data[0]
