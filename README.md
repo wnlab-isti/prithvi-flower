@@ -1,6 +1,25 @@
+## Testing Flower with Superlink, Supernodes, and Superexec plugins in Docker
+
+From project prithvi-flower/agmbm folder run:
+
+```bash
+/bin/bash run.sh
+```
+The script executes the steps described in "Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker" section. 
+
+This will instantiate model, datamodule and trainer from the terratorch-config.yaml file.
+The execution will then fail because the data folders are not present in the docker images.
+
+
+### 📝 TODO
+- [ ] Find a way to provide the terratorch yaml config file via the "flwr run . local-deployment --stream" command and distribute the file
+  to the client apps.
+- [ ] Mount data folders to the docker images.
+
+
+## Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker
 
 Adapted from  https://flower.ai/docs/framework/docker/tutorial-quickstart-docker.html
-
 
 ### Configure Flower deployment with Superlink, Supernodes, and Superexec plugins.
 
@@ -48,7 +67,6 @@ docker run --rm \
     --isolation process
 ```
 
-
 From agbm folder
 
 ```bash
@@ -89,7 +107,9 @@ docker run --rm \
 ```
 
 ### Run Flower experiment with stream option
+
 From agbm folder
+
 ```bash
 flwr run . local-deployment --stream
 ```
@@ -108,6 +128,7 @@ docker network rm flwr-network
 ```
 
 It might be necessary to run:
+
 ```bash
 docker system prune
 ```
