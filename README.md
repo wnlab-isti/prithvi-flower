@@ -89,7 +89,7 @@ docker run --rm \
 ```
 
 ### Run Flower experiment with stream option
-
+From agbm folder
 ```bash
 flwr run . local-deployment --stream
 ```
