@@ -75,7 +75,8 @@ docker run --rm \
     --plugin-type clientapp \
     --appio-api-address supernode-2:9095
 sleep 5
-flwr run . local-deployment --stream
+#flwr run . local-deployment --stream #--run-config='{"chiave": "valore", "altra": 123}'
+python launch_federated_training.py --terratorch-config /Users/mattia/ESSI_Git/prithvi-flower/agbm/terratorch-config.yaml
 
 docker stop $(docker ps -a -q --filter ancestor=flwr_superexec:0.0.1) \
    supernode-1 \

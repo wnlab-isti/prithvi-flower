@@ -1,0 +1,25 @@
+import argparse
+from flwr.cli.run import run
+from agbm.terratorch_serializer import serialize
+
+def main():
+    parser = argparse.ArgumentParser(description="Launch federated training")
+    parser.add_argument(
+        "--terratorch-config",
+        type=str,
+        required=True,
+        help="Path to the TerraTorch configuration file",
+    )
+    args = parser.parse_args()
+
+    # Serialize the configuration file
+    serialized_config = serialize(args.terratorch_config)
+
+    run(
+        federation="local-deployment",
+        stream=True,
+        run_config_overrides=[f"terratorch_config_serialized={repr(serialized_config)}"]
+    )
+
+if __name__ == "__main__":
+    main()
