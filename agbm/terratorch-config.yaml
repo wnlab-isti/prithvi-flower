@@ -72,7 +72,7 @@ model:
   init_args:
     model_args:
       decoder: FCNDecoder
-      backbone_pretrained: true
+      backbone_pretrained: false
       backbone: prithvi_eo_v2_300_tl
       backbone_in_channels: 6
       rescale: False
