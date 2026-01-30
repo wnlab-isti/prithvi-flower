@@ -19,7 +19,8 @@ The execution will then fail because the data folders are not present in the doc
 python launch_federated_training.py --terratorch-config ../terratorch_configs/terratorch-config.yaml
 ```
 
-- [ ] Mount data folders to the docker images.
+- [ ] Mount data folders to the docker images for tests.
+- [ ] When building the datamodule in the cliet apps, we might need to change the data root value to point to the correct folder.
 
 
 ## Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker
