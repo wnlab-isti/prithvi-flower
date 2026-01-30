@@ -12,8 +12,13 @@ The execution will then fail because the data folders are not present in the doc
 
 
 ### 📝 TODO
-- [ ] Find a way to provide the terratorch yaml config file via the "flwr run . local-deployment --stream" command and distribute the file
-  to the client apps.
+- [x] Find a way to provide the terratorch yaml config file via the "flwr run . local-deployment --stream" command and distribute the file
+  to the client apps. This was implemented in the agbm code utilizing the launch_federated_training.py script.
+
+```bash
+python launch_federated_training.py --terratorch-config ../terratorch_configs/terratorch-config.yaml
+```
+
 - [ ] Mount data folders to the docker images.
 
 
