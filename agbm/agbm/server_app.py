@@ -21,9 +21,10 @@ def main(grid: Grid, context: Context) -> None:
     fraction_evaluate: float = context.run_config["fraction-evaluate"]
     num_rounds: int = context.run_config["num-server-rounds"]
     lr: float = context.run_config["lr"]
+    serialized_config = context.run_config["terratorch_config_serialized"]
 
     # Load global model
-    global_model = create_model()
+    global_model = create_model(serialized_config=serialized_config)
     # global_model.load_state_dict(torch.load('/home/ubuntu/Flower/Prithvi-Flower/models/Prithvi.pt', weights_only=True))
     arrays = ArrayRecord(global_model.state_dict())
 
@@ -34,7 +35,7 @@ def main(grid: Grid, context: Context) -> None:
     result = strategy.start(
         grid=grid,
         initial_arrays=arrays,
-        train_config=ConfigRecord({"lr": lr, "terratorch_config_serialized": context.run_config["terratorch_config_serialized"]}),
+        train_config=ConfigRecord({"lr": lr, "terratorch_config_serialized": serialized_config}),
         num_rounds=num_rounds,
     )
 

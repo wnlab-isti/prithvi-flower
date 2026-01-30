@@ -16,14 +16,20 @@ app = ClientApp()
 def train(msg: Message, context: Context):
     """Train the model on local data."""
 
-    print(f"--Train start with msg config_records: \n{msg.content.config_records}")
+
+    print(f"--Train start with msg context.run_config: \n{context.run_config}")
+
+    serialized_config = context.run_config["terratorch_config_serialized"]
+
+    print(f"--serialized_config: \n{serialized_config}")
 
     # Load the model and initialize it with the received weights
-    model = create_model()
+    # model = create_model()
+    model = create_model(serialized_config=serialized_config)
     model.load_state_dict(msg.content["arrays"].to_torch_state_dict())
 
     # Call the training function
-    train_data = train_fn(model)
+    train_data = train_fn(model, serialized_config)
     num_samples = train_data['size']
     print(f"--Train size: {num_samples}")
 

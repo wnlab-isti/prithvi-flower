@@ -1,17 +1,17 @@
-
+import yaml
 from pathlib import Path
+import json
 
-def serialize(config_path: str) -> str:
-    """Serialize the TerraTorch configuration from a given config file.
 
-    Args:
-        config_path (str): Path to the TerraTorch configuration file.
+def serialize(file_path: str) -> str:
+    with open(file_path, 'r', encoding='utf-8') as yml_file:
+        data = yaml.safe_load(yml_file)
 
-    Returns:
-        str: The serialized configuration content.
-    """
-    config_file = Path(config_path)
-    if not config_file.exists():
-        raise FileNotFoundError(f"Configuration file not found: {config_path}")
-    
-    return config_file.read_text()
+    return json.dumps(data, separators=(',', ':'))
+
+def deserialize(serialized_config: str, output_path: str) -> None:
+
+    data = json.loads(serialized_config)
+    with open(output_path, 'w', encoding='utf-8') as yml_file:
+        yaml.dump(data, yml_file, default_flow_style=False, sort_keys=False)
+

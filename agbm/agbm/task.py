@@ -1,15 +1,11 @@
 """agbm: A Flower / PyTorch app."""
 
-from lightning.pytorch import seed_everything
 from lightning.pytorch.cli import LightningCLI
-from lightning.pytorch.loggers import CSVLogger
-from terratorch.datamodules.biomassters import BioMasstersNonGeoDataModule
-from terratorch.tasks import PixelwiseRegressionTask
 import lightning as L
-from lightning.pytorch.callbacks import RichProgressBar, LearningRateMonitor, EarlyStopping
-from terratorch.datasets.transforms import FlattenTemporalIntoChannels, UnflattenTemporalFromChannels
-import albumentations
-from albumentations.pytorch import ToTensorV2
+import tempfile
+import os
+
+from agbm.terratorch_serializer import deserialize
 
 
 class PrintCallback(L.Callback):
@@ -31,32 +27,37 @@ class PrintCallback(L.Callback):
         # pl_module.log(f"on_train_batch_end batch_idx={batch_idx}", 0)
 
 
-def _get_cli():
-    return LightningCLI(
-        model_class=None,  # ignored because we load from config
-        datamodule_class=None,  # ignored
-        run=False,  # do not start training
-        args=["--config", "terratorch-config.yaml"],
-    )
+def _get_cli(serialized_config: str):
+    with tempfile.TemporaryDirectory() as tmpdir:
+        filepath = os.path.join(tmpdir, "ttorch_conf.yaml")
+        print(f"Deserializing to {filepath}")
+        deserialize(serialized_config=serialized_config, output_path=filepath)
+
+        return LightningCLI(
+            model_class=None,  # ignored because we load from config
+            datamodule_class=None,  # ignored
+            run=False,  # do not start training
+            args=["--config", filepath],
+        )
 
 
-def create_model():
-    return _get_cli().model
+def create_model(serialized_config: str):
+    return _get_cli(serialized_config=serialized_config).model
 
 
-def create_datamodule():
-    return _get_cli().datamodule
+def create_datamodule(serialized_config: str):
+    return _get_cli(serialized_config=serialized_config).datamodule
 
 
-def create_trainer():
-    return _get_cli().trainer
+def create_trainer(serialized_config: str):
+    return _get_cli(serialized_config=serialized_config).trainer
 
 
-def train(model):
+def train(model, serialized_config):
     """Train the model on the training set."""
 
-    datamodule = create_datamodule()
-    trainer = create_trainer()
+    datamodule = create_datamodule(serialized_config=serialized_config)
+    trainer = create_trainer(serialized_config=serialized_config)
     trainer.fit(model, datamodule=datamodule)
     return {
         'size': len(datamodule.train_dataloader().dataset)
