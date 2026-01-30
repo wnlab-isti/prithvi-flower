@@ -21,7 +21,7 @@ docker run --rm \
       --insecure \
       --isolation \
       process
-
+sleep 5
 docker run --rm \
     -p 9094:9094 \
     --network flwr-network \
@@ -56,7 +56,7 @@ docker run --rm \
     --insecure \
     --plugin-type serverapp \
     --appio-api-address superlink:9091
-
+sleep 5
 docker run --rm \
     --network flwr-network \
     --name superexec-clientapp-1 \
@@ -74,7 +74,7 @@ docker run --rm \
     --insecure \
     --plugin-type clientapp \
     --appio-api-address supernode-2:9095
-
+sleep 5
 flwr run . local-deployment --stream
 
 docker stop $(docker ps -a -q --filter ancestor=flwr_superexec:0.0.1) \
