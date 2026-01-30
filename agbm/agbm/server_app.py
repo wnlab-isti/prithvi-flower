@@ -34,7 +34,7 @@ def main(grid: Grid, context: Context) -> None:
     result = strategy.start(
         grid=grid,
         initial_arrays=arrays,
-        train_config=ConfigRecord({"lr": lr}),
+        train_config=ConfigRecord({"lr": lr, "terratorch_config_serialized": context.run_config["terratorch_config_serialized"]}),
         num_rounds=num_rounds,
     )
 

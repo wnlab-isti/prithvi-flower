@@ -16,7 +16,7 @@ app = ClientApp()
 def train(msg: Message, context: Context):
     """Train the model on local data."""
 
-    print(f"--Train start")
+    print(f"--Train start with msg config_records: \n{msg.content.config_records}")
 
     # Load the model and initialize it with the received weights
     model = create_model()
