@@ -64,11 +64,11 @@ def train(model, serialized_config):
     }
 
 
-def test(model):
+def test(model, serialized_config):
     """Validate the model on the test set."""
 
-    datamodule = create_datamodule()
-    trainer = create_trainer()
+    datamodule = create_datamodule(serialized_config=serialized_config)
+    trainer = create_trainer(serialized_config=serialized_config)
     test_results = trainer.test(model, datamodule=datamodule)
 
     size = len(datamodule.test_dataloader().dataset)
