@@ -1,6 +1,6 @@
 ## Testing Flower with Superlink, Supernodes, and Superexec plugins in Docker
 
-From project prithvi-flower/agmbm folder run:
+From project prithvi-flower/agbm folder run:
 
 ```bash
 /bin/bash run.sh
@@ -21,6 +21,7 @@ python launch_federated_training.py --terratorch-config ../terratorch_configs/te
 
 - [ ] Mount data folders to the docker images for tests.
 - [ ] When building the datamodule in the cliet apps, we might need to change the data root value to point to the correct folder.
+- [ ] Find where terratorch logs are stored in the docker images
 
 
 ## Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker
