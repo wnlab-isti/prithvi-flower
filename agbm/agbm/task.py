@@ -58,7 +58,9 @@ def train(model, serialized_config):
 
     datamodule = create_datamodule(serialized_config=serialized_config)
     trainer = create_trainer(serialized_config=serialized_config)
+    print(f"--Starting FIT with trainer={trainer} and datamodule={datamodule}")
     trainer.fit(model, datamodule=datamodule)
+    print(f"--Completed FIT")
     return {
         'size': len(datamodule.train_dataloader().dataset)
     }
@@ -69,7 +71,9 @@ def test(model, serialized_config):
 
     datamodule = create_datamodule(serialized_config=serialized_config)
     trainer = create_trainer(serialized_config=serialized_config)
+    print(f"--Starting TEST with trainer={trainer} and datamodule={datamodule}")
     test_results = trainer.test(model, datamodule=datamodule)
+    print(f"--Completed TEST")
 
     size = len(datamodule.test_dataloader().dataset)
 
