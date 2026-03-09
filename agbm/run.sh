@@ -20,7 +20,8 @@ docker run --rm \
       flwr/superlink:1.25.0 \
       --insecure \
       --isolation \
-      process
+      process \
+      --grpc-max-message-length 2147483648
 sleep 10
 docker run --rm \
     -p 9094:9094 \
@@ -61,6 +62,7 @@ docker run --rm \
     --network flwr-network \
     --name superexec-clientapp-1 \
     --detach \
+    -v /Users/mattia/Data/crop_flower/:/data \
     flwr_superexec:0.0.1 \
     --insecure \
     --plugin-type clientapp \
@@ -70,6 +72,7 @@ docker run --rm \
     --network flwr-network \
     --name superexec-clientapp-2 \
     --detach \
+    -v /Users/mattia/Data/crop_flower/:/data \
     flwr_superexec:0.0.1 \
     --insecure \
     --plugin-type clientapp \
