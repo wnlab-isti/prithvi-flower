@@ -21,7 +21,7 @@ python launch_federated_training.py --terratorch-config ../terratorch_configs/te
 
 - [ ] Mount data folders to the docker images for tests.
 - [ ] When building the datamodule in the cliet apps, we might need to change the data root value to point to the correct folder.
-- [ ] Find where terratorch logs are stored in the docker images
+- [x] Find where terratorch logs are stored in the docker images (the logs are stored in client app containers, /app/trainresults/crop/ where trainresults and crop folder names are defined in the terratorch config file).
 
 
 ## Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker
