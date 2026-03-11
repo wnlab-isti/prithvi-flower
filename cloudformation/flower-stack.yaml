@@ -2,14 +2,13 @@ AWSTemplateFormatVersion: "2010-09-09"
 Description: Flower Federated Learning deployment on AWS
 
 Parameters:
-
   InstanceType:
     Type: String
-    Default: t3.medium
+    Default: g4dn.xlarge
 
   ClientCount:
     Type: Number
-    Default: 1
+    Default: 2
 
   KeyPair:
     Type: AWS::EC2::KeyPair::KeyName
@@ -21,6 +20,10 @@ Parameters:
   VpcId:
     Type: AWS::EC2::VPC::Id
 
+  RootVolumeSize:
+    Type: Number
+    Default: 100
+    Description: Dimensione del disco root (GB)
 
 Resources:
 
@@ -36,10 +39,9 @@ Resources:
       GroupDescription: Flower security group
       SecurityGroupIngress:
         - IpProtocol: tcp
-          FromPort: 8080
-          ToPort: 8080
+          FromPort: 0
+          ToPort: 65535
           CidrIp: 0.0.0.0/0
-
         - IpProtocol: tcp
           FromPort: 22
           ToPort: 22
@@ -55,7 +57,6 @@ Resources:
             Principal:
               Service: ec2.amazonaws.com
             Action: sts:AssumeRole
-
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/AmazonS3FullAccess
 
@@ -66,9 +67,7 @@ Resources:
         - !Ref FlowerRole
 
   FlowerServer:
-
     Type: AWS::EC2::Instance
-
     Properties:
       InstanceType: !Ref InstanceType
       KeyName: !Ref KeyPair
@@ -76,62 +75,62 @@ Resources:
       SecurityGroupIds:
         - !Ref FlowerSecurityGroup
       IamInstanceProfile: !Ref FlowerInstanceProfile
+      ImageId: ami-0ed4064788ec49738
 
-      ImageId: ami-053b0d53c279acc90
-
-      UserData:
-        Fn::Base64: !Sub |
-          #!/bin/bash
-          apt update -y
-          apt install -y python3-pip git
-
+#      BlockDeviceMappings:
+#        - DeviceName: /dev/sda1
+#          Ebs:
+#            VolumeSize: !Ref RootVolumeSize
+#            VolumeType: gp3
+#            DeleteOnTermination: true
+#
+#      UserData:
+#        Fn::Base64: !Sub |
+#          #!/bin/bash
+#          apt update -y
+#          apt install -y python3-pip git
 
       Tags:
         - Key: Name
           Value: flower-server
 
   FlowerClientLaunchTemplate:
-
     Type: AWS::EC2::LaunchTemplate
-
     Properties:
-
       LaunchTemplateData:
-
         InstanceType: !Ref InstanceType
         SecurityGroupIds:
           - !Ref FlowerSecurityGroup
         IamInstanceProfile:
           Name: !Ref FlowerInstanceProfile
+        ImageId: ami-0ed4064788ec49738
 
-        ImageId: ami-053b0d53c279acc90
-
-        UserData:
-          Fn::Base64: !Sub |
-            #!/bin/bash
-            apt update -y
-            apt install -y python3-pip git
-
+#        BlockDeviceMappings:
+#          - DeviceName: /dev/sda1
+#            Ebs:
+#              VolumeSize: !Ref RootVolumeSize
+#              VolumeType: gp3
+#              DeleteOnTermination: true
+#
+#        UserData:
+#          Fn::Base64: !Sub |
+#            #!/bin/bash
+#            apt update -y
+#            apt install -y python3-pip git
 
   FlowerClientGroup:
-
     Type: AWS::AutoScaling::AutoScalingGroup
-
     Properties:
-
       DesiredCapacity: !Ref ClientCount
       MaxSize: 10
       MinSize: 1
-
       LaunchTemplate:
         LaunchTemplateId: !Ref FlowerClientLaunchTemplate
         Version: !GetAtt FlowerClientLaunchTemplate.LatestVersionNumber
-
       VPCZoneIdentifier:
         - !Ref SubnetId
 
 Outputs:
-
   ServerPublicIP:
     Value: !GetAtt FlowerServer.PublicIp
 

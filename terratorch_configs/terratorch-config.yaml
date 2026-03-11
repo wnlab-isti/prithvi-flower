@@ -1,11 +1,11 @@
 # lightning.pytorch==2.1.1
 seed_everything: 0
 trainer:
-  accelerator: cpu
+  accelerator: auto
   strategy: auto
   devices: auto
   num_nodes: 1
-#  precision: 16-mixed
+  precision: 16-mixed
   logger:
     class_path: TensorBoardLogger
     init_args:
@@ -50,7 +50,7 @@ data:
   class_path: terratorch.datamodules.MultiTemporalCropClassificationDataModule
   init_args:
     batch_size: 4
-    num_workers: 0
+    num_workers: 4
     data_root: /data/
     expand_temporal_dimension: True
     use_metadata: True
