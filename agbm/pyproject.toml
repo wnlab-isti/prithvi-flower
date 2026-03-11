@@ -38,6 +38,7 @@ fraction-evaluate = 1
 local-epochs = 1
 lr = 0.01
 terratorch_config_serialized = ""
+output_file_path = ""
 
 [tool.flwr.federations.local-deployment]
 address = "127.0.0.1:9093"
