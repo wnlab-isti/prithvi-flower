@@ -1,0 +1,139 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Flower Federated Learning deployment on AWS
+
+Parameters:
+
+  InstanceType:
+    Type: String
+    Default: t3.medium
+
+  ClientCount:
+    Type: Number
+    Default: 1
+
+  KeyPair:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: SSH KeyPair
+
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+
+
+Resources:
+
+  FlowerBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: flower-model-test
+
+  FlowerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      VpcId: !Ref VpcId
+      GroupDescription: Flower security group
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8080
+          ToPort: 8080
+          CidrIp: 0.0.0.0/0
+
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+
+  FlowerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+
+  FlowerInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref FlowerRole
+
+  FlowerServer:
+
+    Type: AWS::EC2::Instance
+
+    Properties:
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyPair
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds:
+        - !Ref FlowerSecurityGroup
+      IamInstanceProfile: !Ref FlowerInstanceProfile
+
+      ImageId: ami-053b0d53c279acc90
+
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          apt update -y
+          apt install -y python3-pip git
+
+
+      Tags:
+        - Key: Name
+          Value: flower-server
+
+  FlowerClientLaunchTemplate:
+
+    Type: AWS::EC2::LaunchTemplate
+
+    Properties:
+
+      LaunchTemplateData:
+
+        InstanceType: !Ref InstanceType
+        SecurityGroupIds:
+          - !Ref FlowerSecurityGroup
+        IamInstanceProfile:
+          Name: !Ref FlowerInstanceProfile
+
+        ImageId: ami-053b0d53c279acc90
+
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            apt update -y
+            apt install -y python3-pip git
+
+
+  FlowerClientGroup:
+
+    Type: AWS::AutoScaling::AutoScalingGroup
+
+    Properties:
+
+      DesiredCapacity: !Ref ClientCount
+      MaxSize: 10
+      MinSize: 1
+
+      LaunchTemplate:
+        LaunchTemplateId: !Ref FlowerClientLaunchTemplate
+        Version: !GetAtt FlowerClientLaunchTemplate.LatestVersionNumber
+
+      VPCZoneIdentifier:
+        - !Ref SubnetId
+
+Outputs:
+
+  ServerPublicIP:
+    Value: !GetAtt FlowerServer.PublicIp
+
+  S3Bucket:
+    Value: !Ref FlowerBucket
