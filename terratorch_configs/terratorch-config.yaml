@@ -50,7 +50,7 @@ data:
   class_path: terratorch.datamodules.MultiTemporalCropClassificationDataModule
   init_args:
     batch_size: 4
-    num_workers: 4
+    num_workers: 0
     data_root: /data/
     expand_temporal_dimension: True
     use_metadata: True
