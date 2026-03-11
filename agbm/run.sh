@@ -19,9 +19,8 @@ docker run --rm \
       --detach \
       flwr/superlink:1.25.0 \
       --insecure \
-      --isolation \
-      process \
-      --grpc-max-message-length 2147483648
+      --isolation process \
+
 sleep 10
 docker run --rm \
     -p 9094:9094 \
