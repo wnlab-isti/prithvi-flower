@@ -11,11 +11,18 @@ def main():
         required=True,
         help="Path to the TerraTorch configuration file",
     )
+
+    parser.add_argument(
+        "--output-file-path",
+        type=str,
+        required=True,
+        help="Path to the model weights file",
+    )
     args = parser.parse_args()
 
     # Serialize the configuration file
     serialized_config = serialize(args.terratorch_config)
-    run_config_overrides = [f"terratorch_config_serialized='{str(serialized_config)}'"]
+    run_config_overrides = [f"terratorch_config_serialized='{str(serialized_config)}'", f"output_file_path='{args.output_file_path}'"]
 
     run(
         federation="local-deployment",

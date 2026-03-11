@@ -22,6 +22,7 @@ def main(grid: Grid, context: Context) -> None:
     num_rounds: int = context.run_config["num-server-rounds"]
     lr: float = context.run_config["lr"]
     serialized_config = context.run_config["terratorch_config_serialized"]
+    output_file_path = context.run_config["output_file_path"]
 
     # Load global model
     global_model = create_model(serialized_config=serialized_config)
@@ -42,4 +43,4 @@ def main(grid: Grid, context: Context) -> None:
     # Save final model to disk
     print("--Saving final model")
     state_dict = result.arrays.to_torch_state_dict()
-    torch.save(state_dict, "/home/ubuntu/Flower/Prithvi-Flower/models/Prithvi-Final.pt")
+    torch.save(state_dict, output_file_path)
