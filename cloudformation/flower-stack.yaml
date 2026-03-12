@@ -2,7 +2,11 @@ AWSTemplateFormatVersion: "2010-09-09"
 Description: Flower Federated Learning deployment on AWS
 
 Parameters:
-  InstanceType:
+  ServerInstanceType:
+    Type: String
+    Default: m5.xlarge
+
+  ClientInstanceType:
     Type: String
     Default: g4dn.xlarge
 
@@ -23,14 +27,9 @@ Parameters:
   RootVolumeSize:
     Type: Number
     Default: 100
-    Description: Dimensione del disco root (GB)
+    Description: Root disk size (GB)
 
 Resources:
-
-  FlowerBucket:
-    Type: AWS::S3::Bucket
-    Properties:
-      BucketName: flower-model-test
 
   FlowerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -69,7 +68,7 @@ Resources:
   FlowerServer:
     Type: AWS::EC2::Instance
     Properties:
-      InstanceType: !Ref InstanceType
+      InstanceType: !Ref ServerInstanceType
       KeyName: !Ref KeyPair
       SubnetId: !Ref SubnetId
       SecurityGroupIds:
@@ -98,7 +97,7 @@ Resources:
     Type: AWS::EC2::LaunchTemplate
     Properties:
       LaunchTemplateData:
-        InstanceType: !Ref InstanceType
+        InstanceType: !Ref ClientInstanceType
         SecurityGroupIds:
           - !Ref FlowerSecurityGroup
         IamInstanceProfile:
@@ -133,6 +132,3 @@ Resources:
 Outputs:
   ServerPublicIP:
     Value: !GetAtt FlowerServer.PublicIp
-
-  S3Bucket:
-    Value: !Ref FlowerBucket
