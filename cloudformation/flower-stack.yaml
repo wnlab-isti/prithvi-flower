@@ -58,6 +58,16 @@ Resources:
             Action: sts:AssumeRole
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/AmazonS3FullAccess
+      Policies:
+        - PolicyName: AutoNamingPolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ec2:DescribeInstances
+                  - ec2:CreateTags
+                Resource: "*"
 
   FlowerInstanceProfile:
     Type: AWS::IAM::InstanceProfile
@@ -104,18 +114,37 @@ Resources:
           Name: !Ref FlowerInstanceProfile
         ImageId: ami-0ed4064788ec49738
 
-#        BlockDeviceMappings:
-#          - DeviceName: /dev/sda1
-#            Ebs:
-#              VolumeSize: !Ref RootVolumeSize
-#              VolumeType: gp3
-#              DeleteOnTermination: true
-#
-#        UserData:
-#          Fn::Base64: !Sub |
-#            #!/bin/bash
-#            apt update -y
-#            apt install -y python3-pip git
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            apt update -y
+            apt install -y awscli
+
+            # Random sleep to reduce race condition probability
+            sleep $(($RANDOM % 30))
+
+            TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+            INSTANCE_ID=$(curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+            REGION=$(curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/region)
+
+            # Get all names
+            NAMES=$(aws ec2 describe-instances --region $REGION --filters "Name=tag:Name,Values=Client *" --query "Reservations[].Instances[].Tags[?Key=='Name'].Value" --output text)
+
+            # Parse numbers
+            DECLARED_NUMBERS=" "
+            for name in $NAMES; do
+              if [[ $name =~ Client\ ([0-9]+) ]]; then
+                DECLARED_NUMBERS="$DECLARED_NUMBERS${!BASH_REMATCH[1]} "
+              fi
+            done
+
+            # Find first available number
+            NEXT_N=0
+            while [[ $DECLARED_NUMBERS =~ " $NEXT_N " ]]; do
+              ((NEXT_N++))
+            done
+
+            aws ec2 create-tags --region $REGION --resources $INSTANCE_ID --tags Key=Name,Value="Client $NEXT_N"
 
   FlowerClientGroup:
     Type: AWS::AutoScaling::AutoScalingGroup
