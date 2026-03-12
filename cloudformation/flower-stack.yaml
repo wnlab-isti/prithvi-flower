@@ -154,6 +154,10 @@ Resources:
             echo "PARTITION=\"partition-id=$NEXT_N num-partitions=${ClientCount}\"" >> /etc/environment
             export PARTITION="partition-id=$NEXT_N num-partitions=${ClientCount}"
             
+            # Set SUPERLINK environment variable
+            echo "SUPERLINK=${FlowerServer.PrivateIp}" >> /etc/environment
+            export SUPERLINK=${FlowerServer.PrivateIp}
+            
             aws ec2 create-tags --region $REGION --resources $INSTANCE_ID --tags Key=Name,Value="Client $NEXT_N"
             
 
