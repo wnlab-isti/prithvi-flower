@@ -150,6 +150,10 @@ Resources:
               ((NEXT_N++))
             done
             
+            # Set PARTITION environment variable
+            echo "PARTITION=\"partition-id=$NEXT_N num-partitions=${ClientCount}\"" >> /etc/environment
+            export PARTITION="partition-id=$NEXT_N num-partitions=${ClientCount}"
+            
             aws ec2 create-tags --region $REGION --resources $INSTANCE_ID --tags Key=Name,Value="Client $NEXT_N"
             
 
