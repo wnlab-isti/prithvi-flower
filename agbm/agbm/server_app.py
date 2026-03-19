@@ -41,7 +41,7 @@ def main(grid: Grid, context: Context) -> None:
     )
 
     # Save final model to disk
-    print("--Saving final model")
+    print("--Saving final model (PyTorch Lightning)")
     state_dict = result.arrays.to_torch_state_dict()
     
     # Save as a PyTorch Lightning checkpoint
