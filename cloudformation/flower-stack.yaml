@@ -4,7 +4,7 @@ Description: Flower Federated Learning deployment on AWS
 Parameters:
   ServerInstanceType:
     Type: String
-    Default: m5.xlarge
+    Default: m5.2xlarge
 
   ClientInstanceType:
     Type: String
