@@ -11,6 +11,7 @@ pid = None
 script_path = "flower-supernode"
 log_file_fd = None
 args = None
+last_pos = 0
 
 def start():
     
@@ -30,12 +31,17 @@ def stop():
     
 def check_error():
     
-    global log_file
+    global log_file, last_pos
+    error_found = False
     with open(log_file, 'r') as file:
-        for line in file.readlines():
-            if line.find("ERROR") != -1:
-                return True
-    return False
+        file.seek(last_pos)
+        new_content = file.read()
+        if new_content:
+            print(new_content, end='')
+            if "ERROR" in new_content:
+                error_found = True
+        last_pos = file.tell()
+    return error_found
 
 
 
@@ -56,6 +62,7 @@ while True:
         stop()
         log_file_fd.close()
         log_file_fd = open(log_file, "w")
+        last_pos = 0
         start()
         
     else: 
