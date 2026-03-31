@@ -29,7 +29,7 @@ Parameters:
   VpcId:
     Type: AWS::EC2::VPC::Id
 
-  RootVolumeSize:
+  DataVolumeSize:
     Type: Number
     Default: 100
     Description: Root disk size (GB)
@@ -91,19 +91,6 @@ Resources:
       IamInstanceProfile: !Ref FlowerInstanceProfile
       ImageId: !Ref AmiId
 
-#      BlockDeviceMappings:
-#        - DeviceName: /dev/sda1
-#          Ebs:
-#            VolumeSize: !Ref RootVolumeSize
-#            VolumeType: gp3
-#            DeleteOnTermination: true
-#
-#      UserData:
-#        Fn::Base64: !Sub |
-#          #!/bin/bash
-#          apt update -y
-#          apt install -y python3-pip git
-
       Tags:
         - Key: Name
           Value: flower-server
@@ -119,11 +106,36 @@ Resources:
           Name: !Ref FlowerInstanceProfile
         ImageId: !Ref AmiId
 
+        BlockDeviceMappings:
+          - DeviceName: /dev/sdb
+            Ebs:
+              VolumeSize: !Ref DataVolumeSize
+              VolumeType: gp3
+              DeleteOnTermination: true
+
         UserData:
           Fn::Base64: !Sub |
             #!/bin/bash
             apt update -y
             apt install -y awscli
+            
+            # Format and mount additional disk
+            if [ -b /dev/nvme1n1 ]; then
+              mkfs.ext4 /dev/nvme1n1
+              mkdir -p /data
+              mount /dev/nvme1n1 /data
+              echo "/dev/nvme1n1 /data ext4 defaults,nofail 0 2" >> /etc/fstab
+            elif [ -b /dev/sdb ]; then
+              mkfs.ext4 /dev/sdb
+              mkdir -p /data
+              mount /dev/sdb /data
+              echo "/dev/sdb /data ext4 defaults,nofail 0 2" >> /etc/fstab
+            elif [ -b /dev/xvdb ]; then
+              mkfs.ext4 /dev/xvdb
+              mkdir -p /data
+              mount /dev/xvdb /data
+              echo "/dev/xvdb /data ext4 defaults,nofail 0 2" >> /etc/fstab
+            fi
             
             # Random sleep to reduce race condition probability
             sleep $(($RANDOM % 30))
