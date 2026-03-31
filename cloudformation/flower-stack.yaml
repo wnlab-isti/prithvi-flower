@@ -2,6 +2,11 @@ AWSTemplateFormatVersion: "2010-09-09"
 Description: Flower Federated Learning deployment on AWS
 
 Parameters:
+  AmiId:
+    Type: AWS::EC2::Image::Id
+    Description: AMI ID to use for the instances
+    Default: ami-0eeec034b2f5a9b59
+
   ServerInstanceType:
     Type: String
     Default: m5.2xlarge
@@ -84,7 +89,7 @@ Resources:
       SecurityGroupIds:
         - !Ref FlowerSecurityGroup
       IamInstanceProfile: !Ref FlowerInstanceProfile
-      ImageId: ami-0ed4064788ec49738
+      ImageId: !Ref AmiId
 
 #      BlockDeviceMappings:
 #        - DeviceName: /dev/sda1
@@ -112,7 +117,7 @@ Resources:
           - !Ref FlowerSecurityGroup
         IamInstanceProfile:
           Name: !Ref FlowerInstanceProfile
-        ImageId: ami-0ed4064788ec49738
+        ImageId: !Ref AmiId
 
         UserData:
           Fn::Base64: !Sub |
