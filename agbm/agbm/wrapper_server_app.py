@@ -59,12 +59,15 @@ class RetryGridWrapper(Grid):
             # Send messages and wait for replies
             replies = list(self._grid.send_and_receive(messages_list, timeout=actual_timeout))
             all_replies.extend(replies)
+            print(f"[RetryGrid] Received {len(replies)} replies.")
 
             # Identify which clients replied successfully
             replied_node_ids = {reply.metadata.src_node_id for reply in replies}
+            print(f"[RetryGrid] Clients that replied: {replied_node_ids}")
 
             # Filter messages to keep only those destined for clients that did NOT reply
             messages_list = [m for m in messages_list if m.metadata.dst_node_id not in replied_node_ids]
+            print(f"[RetryGrid] {len(messages_list)} messages still missing after attempt {attempt + 1}.")
 
             if not messages_list:
                 break  # All clients replied!

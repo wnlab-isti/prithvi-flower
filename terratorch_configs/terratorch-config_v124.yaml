@@ -6,19 +6,22 @@ trainer:
   devices: auto
   num_nodes: 1
   precision: 16-mixed
+  logger:
+    class_path: TensorBoardLogger
+    init_args:
+      save_dir: ./trainresults
+      name: crop
   callbacks:
-
     - class_path: RichProgressBar
     - class_path: LearningRateMonitor
       init_args:
         logging_interval: epoch
-
     - class_path: lightning.pytorch.callbacks.EarlyStopping
       init_args:
         patience: 10
         monitor: val/loss
   max_epochs: 5
-  check_val_every_n_epoch: 2
+  check_val_every_n_epoch: 1
   log_every_n_steps: 10
 
 
