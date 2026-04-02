@@ -27,7 +27,7 @@ publisher = "pbaronti"
 
 # Point to your ServerApp and ClientApp objects
 [tool.flwr.app.components]
-serverapp = "agbm.server_app:app"
+serverapp = "agbm.wrapper_server_app:app"
 clientapp = "agbm.client_app:app"
 
 # Custom config values accessible via `context.run_config`
