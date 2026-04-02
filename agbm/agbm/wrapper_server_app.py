@@ -10,6 +10,7 @@ from flwr.serverapp.strategy import FedAvg
 
 from agbm.task import create_model
 
+
 # --- START WRAPPER CLASS ---
 class RetryGridWrapper(Grid):
     """A wrapper for the Flower Grid that adds retry logic
@@ -66,12 +67,14 @@ class RetryGridWrapper(Grid):
             messages_list = [m for m in messages_list if m.metadata.dst_node_id not in replied_node_ids]
 
             if not messages_list:
-                break # All clients replied!
+                break  # All clients replied!
 
             print(f"[RetryGrid] Missing {len(messages_list)} replies (possible race condition). Retrying in 5 seconds...")
             time.sleep(5)
 
         return all_replies
+
+
 # --- END WRAPPER CLASS ---
 
 
@@ -102,7 +105,7 @@ def main(grid: Grid, context: Context) -> None:
 
     # Wrap the original grid with our wrapper
     # Set a timeout long enough to allow clients to complete their training
-    retry_grid = RetryGridWrapper(grid, max_retries=3, timeout=300.0)
+    retry_grid = RetryGridWrapper(grid, max_retries=3, timeout=None)
 
     # Start strategy, run FedAvg for `num_rounds`
     result = strategy.start(
@@ -119,6 +122,6 @@ def main(grid: Grid, context: Context) -> None:
     # Save as a PyTorch Lightning checkpoint
     checkpoint = {
         "state_dict": state_dict,
-        "pytorch-lightning_version": "2.0.0", # Optional, but good practice
+        "pytorch-lightning_version": "2.0.0",  # Optional, but good practice
     }
     torch.save(checkpoint, output_file_path)
