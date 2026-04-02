@@ -108,7 +108,7 @@ def main(grid: Grid, context: Context) -> None:
 
     # Wrap the original grid with our wrapper
     # Set a timeout long enough to allow clients to complete their training
-    retry_grid = RetryGridWrapper(grid, max_retries=3, timeout=None)
+    retry_grid = RetryGridWrapper(grid, max_retries=3, timeout=30)
 
     # Start strategy, run FedAvg for `num_rounds`
     result = strategy.start(
