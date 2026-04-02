@@ -62,6 +62,7 @@ class RetryGridWrapper(Grid):
             print(f"[RetryGrid] Sending {len(messages_list)} messages (Attempt {attempt + 1}/{self.max_retries}) with actual timeout of {actual_timeout}")
 
             # Send messages and wait for replies
+            time.sleep(10)
             replies = list(self._grid.send_and_receive(messages_list, timeout=actual_timeout))
             all_replies.extend(replies)
             print(f"[RetryGrid] Received {len(replies)} replies.")
