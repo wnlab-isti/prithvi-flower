@@ -53,7 +53,7 @@ class RetryGridWrapper(Grid):
         messages_list = list(messages)
         all_replies = []
         actual_timeout = timeout if timeout is not None else self.timeout
-        actual_timeout = 30
+        actual_timeout = 600
 
         for attempt in range(self.max_retries):
             if not messages_list:
