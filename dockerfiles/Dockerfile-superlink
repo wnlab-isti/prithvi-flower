@@ -38,8 +38,9 @@ ENV FLWR_HOME=./deploy
 
 RUN pip install --upgrade pip
 #RUN pip install cuda-python
-RUN pip install terratorch==1.1.1
-#RUN pip install "terratorch==1.2.2"
+RUN pip install "torchvision==0.24.1"
+#RUN pip install terratorch==1.1.1
+RUN pip install "terratorch==1.2.4"
 RUN pip install "flwr[simulation]==1.25.0"
 #RUN pip install "flwr[simulation]==1.26.1"
 RUN pip install "flwr_datasets==0.6.0"

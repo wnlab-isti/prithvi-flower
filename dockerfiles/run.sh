@@ -40,7 +40,7 @@ docker container run --rm \
     --user $(id -u):$(id -g) \
     --gpus '"device=2"' --runtime nvidia \
     --network flwr-network \
-    -v /raid/home/paolobaronti/my-projects/PrithviFlower/Data/mtcc/Node-01:/Data \
+    -v /raid/home/paolobaronti/my-projects/PrithviFlower/Data/mtcc/Node-04:/Data \
     --detach \
     --name "$(id -nu)-supernode1" \
     "$(id -nu)/prithvi-flower-supernode:v1" \
@@ -53,7 +53,7 @@ docker container run --rm \
     --user $(id -u):$(id -g) \
     --gpus '"device=3"' --runtime nvidia \
     --network flwr-network \
-    -v /raid/home/paolobaronti/my-projects/PrithviFlower/Data/mtcc/Node-02:/Data \
+    -v /raid/home/paolobaronti/my-projects/PrithviFlower/Data/mtcc/Node-05:/Data \
     --detach \
     --name "$(id -nu)-supernode2" \
     "$(id -nu)/prithvi-flower-supernode:v1" \
