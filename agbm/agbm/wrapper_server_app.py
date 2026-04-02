@@ -29,15 +29,19 @@ class RetryGridWrapper(Grid):
         return self._grid.run
 
     def create_message(self, *args, **kwargs) -> Message:
+        print((f"[RetryGrid] Creating message"))
         return self._grid.create_message(*args, **kwargs)
 
     def get_node_ids(self) -> Iterable[int]:
+        print((f"[RetryGrid] Getting node IDs"))
         return self._grid.get_node_ids()
 
     def push_messages(self, messages: Iterable[Message]) -> Iterable[str]:
+        print(f"[RetryGrid] Pushing {len(list(messages))} messages")
         return self._grid.push_messages(messages)
 
     def pull_messages(self, message_ids: Iterable[str]) -> Iterable[Message]:
+        print(f"[RetryGrid] Pulling messages for {len(list(message_ids))} message IDs")
         return self._grid.pull_messages(message_ids)
 
     def send_and_receive(
@@ -54,7 +58,7 @@ class RetryGridWrapper(Grid):
             if not messages_list:
                 break
 
-            print(f"[RetryGrid] Sending {len(messages_list)} messages (Attempt {attempt + 1}/{self.max_retries})...")
+            print(f"[RetryGrid] Sending {len(messages_list)} messages (Attempt {attempt + 1}/{self.max_retries}) with actual timeout of {actual_timeout}")
 
             # Send messages and wait for replies
             replies = list(self._grid.send_and_receive(messages_list, timeout=actual_timeout))
