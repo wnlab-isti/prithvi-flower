@@ -13,7 +13,7 @@ Parameters:
 
   ClientInstanceType:
     Type: String
-    Default: g4dn.xlarge
+    Default: g6.2xlarge
 
   ClientCount:
     Type: Number
