@@ -5,7 +5,7 @@ Parameters:
   AmiId:
     Type: AWS::EC2::Image::Id
     Description: AMI ID to use for the instances
-    Default: ami-0952f34f91d15bf78
+    Default: ami-02dcde6204cf8b761
 
   ServerInstanceType:
     Type: String
