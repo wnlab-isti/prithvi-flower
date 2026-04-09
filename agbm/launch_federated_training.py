@@ -25,7 +25,7 @@ def main():
     run_config_overrides = [f"terratorch_config_serialized='{str(serialized_config)}'", f"output_file_path='{args.output_file_path}'"]
 
     run(
-        app=".",
+        # app=".",
         federation="local-deployment",
         stream=True,
         run_config_overrides=run_config_overrides
