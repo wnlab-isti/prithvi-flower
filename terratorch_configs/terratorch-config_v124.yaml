@@ -13,6 +13,7 @@ trainer:
       name: crop
   callbacks:
 #    - class_path: RichProgressBar
+    - class_path: agbm.agbm.monitor_callback.SimpleEpochLogger
     - class_path: LearningRateMonitor
       init_args:
         logging_interval: epoch
