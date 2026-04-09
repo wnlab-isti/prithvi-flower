@@ -26,6 +26,7 @@ def main():
 
     run(
         app=".",
+        federation="local-deployment",
         stream=True,
         run_config_overrides=run_config_overrides
     )
