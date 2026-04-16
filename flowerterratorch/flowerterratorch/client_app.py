@@ -1,12 +1,11 @@
-"""agbm: A Flower / PyTorch app."""
+"""flowerterratorch: A Flower / PyTorch app."""
 
-import torch
 from flwr.app import ArrayRecord, Context, Message, MetricRecord, RecordDict
 from flwr.clientapp import ClientApp
 
-from agbm.task import create_model
-from agbm.task import test as test_fn
-from agbm.task import train as train_fn
+from flowerterratorch.task import create_model
+from flowerterratorch.task import test as test_fn
+from flowerterratorch.task import train as train_fn
 
 # Flower ClientApp
 app = ClientApp()
@@ -16,14 +15,19 @@ app = ClientApp()
 def train(msg: Message, context: Context):
     """Train the model on local data."""
 
-    print(f"--Train start")
+    print(f"--Train start with msg context.run_config: \n{context.run_config}")
+
+    serialized_config = context.run_config["terratorch_config_serialized"]
+
+    print(f"--serialized_config: \n{serialized_config}")
 
     # Load the model and initialize it with the received weights
-    model = create_model()
+    # model = create_model()
+    model = create_model(serialized_config=serialized_config)
     model.load_state_dict(msg.content["arrays"].to_torch_state_dict())
 
     # Call the training function
-    train_data = train_fn(model)
+    train_data = train_fn(model, serialized_config)
     num_samples = train_data['size']
     print(f"--Train size: {num_samples}")
 
@@ -44,20 +48,21 @@ def evaluate(msg: Message, context: Context):
     """Evaluate the model on local data."""
 
     print(f"--Evaluate start")
+    serialized_config = context.run_config["terratorch_config_serialized"]
 
     # Load the model and initialize it with the received weights
-    model = create_model()
+    model = create_model(serialized_config=serialized_config)
     model.load_state_dict(msg.content["arrays"].to_torch_state_dict())
 
     # Call the evaluation function
-    num_samples, eval_data = test_fn(model)
-    
+    num_samples, eval_data = test_fn(model, serialized_config)
+
     print(f"--Test size: {num_samples}")
-    
+
     print(f"--Eval_data: {eval_data}")
-    
+
     eval_dict = eval_data[0]
-    
+
     # Construct and return reply Message
     # metrics = {
     #     "eval_loss": eval_loss,
@@ -66,12 +71,12 @@ def evaluate(msg: Message, context: Context):
     # }
     metrics = {
         "eval_loss": eval_dict['test/loss'],
-    ##     "eval_acc": eval_acc,
+        ##     "eval_acc": eval_acc,
         "num-examples": num_samples
-        
+
     }
     print(f"--Metrics: {metrics}")
-    
+
     metric_record = MetricRecord(metrics)
     print(f"--Metric record: {metric_record}")
     content = RecordDict({"metrics": metric_record})
