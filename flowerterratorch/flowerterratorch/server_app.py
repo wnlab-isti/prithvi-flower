@@ -195,7 +195,7 @@ class CustomFedAvg(FedAvg):
 def main(grid: Grid, context: Context) -> None:
     """Main entry point for the ServerApp."""
 
-    print(f"--Context: {context}")
+    log(INFO, f"Context: {context}")
     # Read run config
     fraction_train: float = context.run_config["fraction-train"]
     fraction_evaluate: float = context.run_config["fraction-evaluate"]
@@ -204,20 +204,26 @@ def main(grid: Grid, context: Context) -> None:
     serialized_config = context.run_config["terratorch_config_serialized"]
 
     # Load global model
-    print(f"--Creating model")
+    log(INFO, f"Creating model")
     global_model = create_model(serialized_config=serialized_config)
-    print("--Loading model weights")
-    #weights = torch.load('/Data/models/Prithvi-Initial.pt', weights_only=True)
-    #global_model.load_state_dict(weights)
+    
+    initial_model_file = Path('/Data/models/model-initial.pth')
+    if initial_model_file.is_file():
+        log(INFO, "Loading model weights")
+        weights = torch.load(initial_model_file.as_posix(), weights_only=False)
+        log(INFO, "Setting model weights")
+        global_model.load_state_dict(weights['state_dict'])
+    
+    
     arrays = ArrayRecord(global_model.state_dict())
    
 
     # Initialize FedAvg strategy
-    print("--Creating strategy")
+    log(INFO, "Creating strategy")
     strategy = CustomFedAvg(fraction_train=fraction_train, fraction_evaluate=fraction_evaluate)
 
     # Start strategy, run FedAvg for `num_rounds`
-    print("--Starting strategy")
+    log(INFO, "Starting strategy")
     result = strategy.start(
         grid=grid,
         initial_arrays=arrays,
@@ -226,7 +232,7 @@ def main(grid: Grid, context: Context) -> None:
     )
 
     # Save final model to disk
-    print("--Saving final model")
+    log(INFO, "Saving final model")
     state_dict = result.arrays.to_torch_state_dict()
     
     # Save as a PyTorch Lightning checkpoint
@@ -235,6 +241,6 @@ def main(grid: Grid, context: Context) -> None:
         "pytorch-lightning_version": "2.0.0", # Optional, but good practice
     }
 
-    print(f"--Model being saved {checkpoint.keys()}")
+    log(INFO, f"Model being saved {checkpoint.keys()}")
     torch.save(checkpoint, "/Data/models/model-final.pth")
-    print("--Saved final model")
+    log(INFO, "Saved final model")
