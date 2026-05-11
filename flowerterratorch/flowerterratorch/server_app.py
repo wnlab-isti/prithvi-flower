@@ -1,6 +1,8 @@
 """flowerterratorch: A Flower / PyTorch app."""
 
 import io
+import os.path
+
 import torch
 from flwr.app import ArrayRecord, ConfigRecord, Context, Message, MetricRecord
 from flwr.serverapp import Grid, ServerApp
@@ -26,41 +28,74 @@ import time
 app = ServerApp()
 
 
-class CustomFedAvg(FedAvg):   
-    
-    
+class CustomFedAvg(FedAvg):
+
+    def __init__(
+            self,
+            fraction_train: float = 1.0,
+            fraction_evaluate: float = 1.0,
+            min_train_nodes: int = 2,
+            min_evaluate_nodes: int = 2,
+            min_available_nodes: int = 2,
+            weighted_by_key: str = "num-examples",
+            arrayrecord_key: str = "arrays",
+            configrecord_key: str = "config",
+            train_metrics_aggr_fn: (
+                    Callable[[list[RecordDict], str], MetricRecord] | None
+            ) = None,
+            evaluate_metrics_aggr_fn: (
+                    Callable[[list[RecordDict], str], MetricRecord] | None
+            ) = None,
+            model_checkpoint_dir: str = "/Data/models",
+    ) -> None:
+        """Initialize the strategy."""
+        super().__init__(
+            fraction_train=fraction_train,
+            fraction_evaluate=fraction_evaluate,
+            min_train_nodes=min_train_nodes,
+            min_evaluate_nodes=min_evaluate_nodes,
+            min_available_nodes=min_available_nodes,
+            weighted_by_key=weighted_by_key,
+            arrayrecord_key=arrayrecord_key,
+            configrecord_key=configrecord_key,
+            train_metrics_aggr_fn=train_metrics_aggr_fn,
+            evaluate_metrics_aggr_fn=evaluate_metrics_aggr_fn,
+        )
+
+        self.model_checkpoint_dir = model_checkpoint_dir
+
     def _update_best_loss(self, current_round: int, loss: float, arrays: ArrayRecord) -> None:
         """Update best loss and save model checkpoint if current loss is lower."""
         if loss < self.current_best_loss:
             self.current_best_loss = loss
             logger.log(INFO, "New best global model found: loss=%f", loss)
-            
+
             if self.current_best_model_path is not None:
                 logger.log(INFO, f"Deleting best global model found: {self.current_best_model_path}")
                 Path.unlink(self.current_best_model_path)
-            
+
             # Save the PyTorch model
             file_name = f"model-round_{current_round}-vloss_{loss:.10f}.pth"
-            self.current_best_model_path = f"/Data/models/{file_name}"
-            
+            self.current_best_model_path = os.path.join(self.model_checkpoint_dir, file_name)
+
             state_dict = arrays.to_torch_state_dict()
             # Save as a PyTorch Lightning checkpoint
             checkpoint = {
                 "state_dict": state_dict,
-                "pytorch-lightning_version": "2.0.0", # Optional, but good practice
+                "pytorch-lightning_version": "2.0.0",  # Optional, but good practice
             }
             torch.save(checkpoint, self.current_best_model_path)
             logger.log(INFO, "New best model saved to disk: %s", self.current_best_model_path)
-    
+
     def start(
-        self,
-        grid: Grid,
-        initial_arrays: ArrayRecord,
-        num_rounds: int = 3,
-        timeout: float = 3600,
-        train_config: ConfigRecord | None = None,
-        evaluate_config: ConfigRecord | None = None,
-        evaluate_fn: Callable[[int, ArrayRecord], MetricRecord | None] | None = None,
+            self,
+            grid: Grid,
+            initial_arrays: ArrayRecord,
+            num_rounds: int = 3,
+            timeout: float = 3600,
+            train_config: ConfigRecord | None = None,
+            evaluate_config: ConfigRecord | None = None,
+            evaluate_fn: Callable[[int, ArrayRecord], MetricRecord | None] | None = None,
     ) -> Result:
         log(INFO, "Starting %s strategy:", self.__class__.__name__)
         log_strategy_start_info(
@@ -68,7 +103,6 @@ class CustomFedAvg(FedAvg):
         )
         self.summary()
         log(INFO, "")
-
 
         # Keep track of best loss
         self.current_best_loss = float('inf')
@@ -151,7 +185,7 @@ class CustomFedAvg(FedAvg):
                 result.evaluate_metrics_clientapp[current_round] = agg_evaluate_metrics
 
                 self._update_best_loss(current_round, agg_evaluate_metrics["eval_loss"], arrays)
-                
+
             # -----------------------------------------------------------------
             # --- EVALUATION (SERVERAPP-SIDE) ---------------------------------
             # -----------------------------------------------------------------
@@ -174,21 +208,21 @@ class CustomFedAvg(FedAvg):
         log(INFO, "")
 
         return result
-    
-    # def aggregate_evaluate(
-        #self,
-        #server_round: int,
-        #replies: Iterable[Message],
-    #) -> MetricRecord | None:    
 
-        #print(f"---CustomFedAvg.aggregate_evaluate: round={server_round}")
-        #for message in replies:
-            #print(f"---Reply: {message}")
-        
-        #metrics = super().aggregate_evaluate(server_round, replies)
-        #print(f"---Metrics: {metrics}")
-        
-        #return metrics
+    # def aggregate_evaluate(
+    # self,
+    # server_round: int,
+    # replies: Iterable[Message],
+    # ) -> MetricRecord | None:
+
+    # print(f"---CustomFedAvg.aggregate_evaluate: round={server_round}")
+    # for message in replies:
+    # print(f"---Reply: {message}")
+
+    # metrics = super().aggregate_evaluate(server_round, replies)
+    # print(f"---Metrics: {metrics}")
+
+    # return metrics
 
 
 @app.main()
@@ -203,11 +237,12 @@ def main(grid: Grid, context: Context) -> None:
     lr: float = context.run_config["lr"]
     serialized_config = context.run_config["terratorch_config_serialized"]
     output_file_path = context.run_config["output_file_path"]
+    output_file_dir = os.path.dirname(output_file_path)
 
     # Load global model
     log(INFO, f"Creating model")
     global_model = create_model(serialized_config=serialized_config)
-    
+
     initial_model_file = Path('/Data/models/model-initial.pth')
     if initial_model_file.is_file():
         log(INFO, "Loading model weights")
@@ -220,7 +255,7 @@ def main(grid: Grid, context: Context) -> None:
 
     # Initialize FedAvg strategy
     log(INFO, "Creating strategy")
-    strategy = CustomFedAvg(fraction_train=fraction_train, fraction_evaluate=fraction_evaluate)
+    strategy = CustomFedAvg(fraction_train=fraction_train, fraction_evaluate=fraction_evaluate, model_checkpoint_dir=output_file_dir)
 
     # Start strategy, run FedAvg for `num_rounds`
     log(INFO, "Starting strategy")
@@ -234,10 +269,10 @@ def main(grid: Grid, context: Context) -> None:
     # Save final model to disk
     print("--Saving final model (PyTorch Lightning)")
     state_dict = result.arrays.to_torch_state_dict()
-    
+
     # Save as a PyTorch Lightning checkpoint
     checkpoint = {
         "state_dict": state_dict,
-        "pytorch-lightning_version": "2.0.0", # Optional, but good practice
+        "pytorch-lightning_version": "2.0.0",  # Optional, but good practice
     }
     torch.save(checkpoint, output_file_path)
