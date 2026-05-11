@@ -4,6 +4,7 @@ from lightning.pytorch.cli import LightningCLI
 import lightning as L
 import tempfile
 import os
+import gc # Import garbage collector
 
 from flowerterratorch.terratorch_serializer import deserialize
 
@@ -37,40 +38,65 @@ def _get_cli(serialized_config: str):
             model_class=None,  # ignored because we load from config
             datamodule_class=None,  # ignored
             run=False,  # do not start training
-            args=["--config", serialized_config],
+            args=["--config", filepath],
         )
 
 
 def create_model(serialized_config: str):
-    return _get_cli(serialized_config=serialized_config).model
-
-
-def create_datamodule(serialized_config: str):
-    return _get_cli(serialized_config=serialized_config).datamodule
-
-
-def create_trainer(serialized_config: str):
-    return _get_cli(serialized_config=serialized_config).trainer
+    cli = _get_cli(serialized_config=serialized_config)
+    model = cli.model
+    # Clean up CLI to free memory
+    del cli
+    gc.collect()
+    return model
 
 
 def train(model, serialized_config):
     """Train the model on the training set."""
 
-    datamodule = create_datamodule(serialized_config=serialized_config)
-    trainer = create_trainer(serialized_config=serialized_config)
+    # OPTIMIZATION: Create CLI once and extract components
+    cli = _get_cli(serialized_config=serialized_config)
+    datamodule = cli.datamodule
+    trainer = cli.trainer
+
+    print(f"--Starting FIT with trainer={trainer} and datamodule={datamodule}")
+
+    # Use the passed model (with weights from server) instead of cli.model
     trainer.fit(model, datamodule=datamodule)
+
+    print(f"--Completed FIT")
+
+    size = len(datamodule.train_dataloader().dataset)
+
+    # Cleanup to prevent OOM
+    del cli
+    del datamodule
+    del trainer
+    gc.collect()
+
     return {
-        'size': len(datamodule.train_dataloader().dataset)
+        'size': size
     }
 
 
 def test(model, serialized_config):
     """Validate the model on the test set."""
 
-    datamodule = create_datamodule(serialized_config=serialized_config)
-    trainer = create_trainer(serialized_config=serialized_config)
+    # OPTIMIZATION: Create CLI once and extract components
+    cli = _get_cli(serialized_config=serialized_config)
+    datamodule = cli.datamodule
+    trainer = cli.trainer
+
+    print(f"--Starting TEST with trainer={trainer} and datamodule={datamodule}")
     test_results = trainer.test(model, datamodule=datamodule)
+    print(f"--Completed TEST")
 
     size = len(datamodule.test_dataloader().dataset)
+
+    # Cleanup
+    del cli
+    del datamodule
+    del trainer
+    gc.collect()
 
     return size, test_results

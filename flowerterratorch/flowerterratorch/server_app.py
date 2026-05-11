@@ -202,6 +202,7 @@ def main(grid: Grid, context: Context) -> None:
     num_rounds: int = context.run_config["num-server-rounds"]
     lr: float = context.run_config["lr"]
     serialized_config = context.run_config["terratorch_config_serialized"]
+    output_file_path = context.run_config["output_file_path"]
 
     # Load global model
     log(INFO, f"Creating model")
@@ -216,7 +217,6 @@ def main(grid: Grid, context: Context) -> None:
     
     
     arrays = ArrayRecord(global_model.state_dict())
-   
 
     # Initialize FedAvg strategy
     log(INFO, "Creating strategy")
@@ -232,7 +232,7 @@ def main(grid: Grid, context: Context) -> None:
     )
 
     # Save final model to disk
-    log(INFO, "Saving final model")
+    print("--Saving final model (PyTorch Lightning)")
     state_dict = result.arrays.to_torch_state_dict()
     
     # Save as a PyTorch Lightning checkpoint
@@ -240,7 +240,4 @@ def main(grid: Grid, context: Context) -> None:
         "state_dict": state_dict,
         "pytorch-lightning_version": "2.0.0", # Optional, but good practice
     }
-
-    log(INFO, f"Model being saved {checkpoint.keys()}")
-    torch.save(checkpoint, "/Data/models/model-final.pth")
-    log(INFO, "Saved final model")
+    torch.save(checkpoint, output_file_path)
