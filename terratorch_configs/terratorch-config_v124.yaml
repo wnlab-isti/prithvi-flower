@@ -13,7 +13,7 @@ trainer:
       name: crop
   callbacks:
 #    - class_path: RichProgressBar
-    - class_path: agbm.monitor_callback.SimpleEpochLogger
+    - class_path: flowerterratorch.monitor_callback.SimpleEpochLogger
       init_args:
         log_step_interval: 50
     - class_path: LearningRateMonitor
