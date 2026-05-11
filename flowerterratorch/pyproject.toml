@@ -8,14 +8,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agbm"
+name = "flowerterratorch"
 version = "1.0.0"
 description = ""
 license = "Apache-2.0"
 # Dependencies for your Flower App
 dependencies = [
-    "flwr[simulation]>=1.28.0",
-    "flwr-datasets[vision]>=0.5.0",
+    "flwr[simulation]==1.28.0",
+    "flwr_datasets[vision]==0.6.0",
     "terratorch==1.2.4"
 ]
 
@@ -27,16 +27,18 @@ publisher = "pbaronti"
 
 # Point to your ServerApp and ClientApp objects
 [tool.flwr.app.components]
-serverapp = "agbm.server_app:app"
-clientapp = "agbm.client_app:app"
+serverapp = "flowerterratorch.server_app:app"
+clientapp = "flowerterratorch.client_app:app"
 
 # Custom config values accessible via `context.run_config`
 [tool.flwr.app.config]
-num-server-rounds = 40
+num-server-rounds = 3
 fraction-train = 1
 fraction-evaluate = 1
 local-epochs = 1
 lr = 0.01
-terratorch_config_serialized = ""
-output_file_path = ""
+
+# Default federation to use when running the app
+[tool.flwr.federations]
+default = "local-simulation"
 

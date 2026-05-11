@@ -1,0 +1,22 @@
+
+title: 'Flower-TerraTorch 2 Nodes, 60 rounds'
+
+data: 
+    
+    'FL-TT 1 epoch': 
+        file: 'Test-r60-e1-n2-s1500.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
+    
+    'FL-TT 3 epochs': 
+        file: 'Test-r60-e3-n2-s1500.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
+    
+    'FL-TT 5 epochs': 
+        file: 'Test-r60-e5-n2-s1500.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
+
+ 
+output: 'n2.svg'

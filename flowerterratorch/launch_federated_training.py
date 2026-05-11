@@ -1,6 +1,6 @@
 import argparse
 from flwr.cli.run import run
-from agbm.terratorch_serializer import serialize
+from flowerterratorch.terratorch_serializer import serialize
 
 
 def main():
@@ -25,8 +25,8 @@ def main():
     run_config_overrides = [f"terratorch_config_serialized='{str(serialized_config)}'", f"output_file_path='{args.output_file_path}'"]
 
     run(
-        # app=".",
-        superlink="local-deployment",
+        superlink="remote-deployment",
+        #federation="remote-federation",
         stream=True,
         run_config_overrides=run_config_overrides
     )
