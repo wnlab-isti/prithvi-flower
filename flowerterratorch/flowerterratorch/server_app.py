@@ -214,8 +214,8 @@ def main(grid: Grid, context: Context) -> None:
         weights = torch.load(initial_model_file.as_posix(), weights_only=False)
         log(INFO, "Setting model weights")
         global_model.load_state_dict(weights['state_dict'])
-    
-    
+
+    log(INFO, "Init Array Record from model state dict")
     arrays = ArrayRecord(global_model.state_dict())
 
     # Initialize FedAvg strategy
