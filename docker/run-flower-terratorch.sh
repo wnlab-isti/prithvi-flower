@@ -27,7 +27,6 @@ docker network create --driver bridge flwr-network
 # Start superlink
 docker container run --rm \
     --user $(id -u):$(id -g) \
-    -p 9093:9093 -p 9092:9092 \
     --network flwr-network \
     -v ${datapath}/Node-00:/Data \
     --detach \
@@ -91,6 +90,6 @@ docker container run  --rm \
     --name "$(id -nu)-control" \
     --entrypoint python \
     "$(id -nu)/flower-terratorch-control:v1" \
-    launch_federated_training.py --terratorch-config=./multicrop.yaml
+    launch_federated_training.py --terratorch-config=./multicrop.yaml --output-file-path /Data/models/model-final.pt
     
     

@@ -57,8 +57,11 @@ RUN mkdir flowerterratorch
 RUN mkdir flowerterratorch/deploy
 
 COPY --chown=${username}:${username} ./flowerterratorch ./flowerterratorch
-COPY --chown=${username}:${username} ./terratorch_config/multicrop.yaml ./flowerterratorch
+COPY --chown=${username}:${username} ./terratorch_configs/terratorch-config_v124.yaml ./flowerterratorch/multicrop.yaml
 COPY --chown=${username}:${username} ./config.toml ./flowerterratorch/deploy
+RUN sed -i "s/<superlink-name>/${username}-superlink/g" ./flowerterratorch/deploy/config.toml
+
+
 
 # Set workdir
 WORKDIR /home/${username}/flowerterratorch

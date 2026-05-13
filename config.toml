@@ -9,7 +9,8 @@ address = ":local:"
 
 
 [superlink.remote-deployment]
-address = "146.48.83.173:9093"
+#address = "146.48.83.173:9093"
+address = "<superlink-name>:9093"
 insecure = true  
 
 [superlink.local-deployment]
