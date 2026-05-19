@@ -1,0 +1,638 @@
+INFO 2026-05-19 06:39:00,186:      Starting logstream for run_id `4213407566778264007`
+INFO 2026-05-19 06:39:01,455:      Start `flwr-serverapp` process
+INFO 2026-05-19 06:39:05,751:      Context: Context(run_id=4213407566778264007, node_id=1, node_config={}, state=RecordDict(
+INFO 2026-05-19 06:39:05,752:      Creating model
+INFO 2026-05-19 06:39:31,847:      Init Array Record from model state dict
+INFO 2026-05-19 06:39:32,161:      Creating strategy
+INFO 2026-05-19 06:39:32,162:      Starting strategy
+INFO 2026-05-19 06:39:32,162:      Starting CustomFedAvg strategy:
+INFO 2026-05-19 06:39:32,162:           ├── Number of rounds: 50
+INFO 2026-05-19 06:39:32,162:           ├── ArrayRecord (1236.14 MB)
+INFO 2026-05-19 06:39:32,162:           ├── ConfigRecord (train): {'lr': 0.01, 'terratorch_config_serialized': {"seed_everything":0,"trainer":{"accelerator":"auto","strategy":"auto","devices":"auto","num_nodes":1,"precision":"16-mixed","logger":{"class_path":"TensorBoardLogger","init_args":{"save_dir":"/data/trainresults","name":"crop"}},"callbacks":[{"class_path":"flowerterratorch.monitor_callback.SimpleEpochLogger","init_args":{"log_step_interval":50}},{"class_path":"LearningRateMonitor","init_args":{"logging_interval":"epoch"}}],"max_epochs":1,"check_val_every_n_epoch":1,"log_every_n_steps":10,"enable_checkpointing":false,"enable_progress_bar":false},"data":{"class_path":"terratorch.datamodules.MultiTemporalCropClassificationDataModule","init_args":{"batch_size":8,"num_workers":4,"data_root":"/data/","expand_temporal_dimension":true,"use_metadata":true,"reduce_zero_label":true,"train_transform":[{"class_path":"terratorch.datasets.transforms.FlattenTemporalIntoChannels"},{"class_path":"albumentations.D4"},{"class_path":"albumentations.pytorch.ToTensorV2"},{"class_path":"terratorch.datasets.transforms.UnflattenTemporalFromChannels","init_args":{"n_timesteps":3}}]}},"model":{"class_path":"terratorch.tasks.SemanticSegmentationTask","init_args":{"model_args":{"decoder":"FCNDecoder","backbone":"prithvi_eo_v2_300_tl","backbone_pretrained":true,"backbone_num_frames":3,"backbone_in_channels":6,"backbone_coords_encoding":["time","location"],"rescale":false,"backbone_bands":["BLUE","GREEN","RED","NIR_NARROW","SWIR_1","SWIR_2"],"decoder_channels":512,"head_channel_list":[128,64],"head_dropout":0.1,"num_classes":13},"loss":"ce","class_names":["Natural Vegetation","Forest","Corn","Soybeans","Wetlands","Developed/Barren","Open Water","Winter Wheat","Alfalfa","Fallow/Idle Cropland","Cotton","Sorghum","Other"],"class_weights":[0.386375,0.661126,0.548184,0.640482,0.876862,0.925186,3.249462,1.542289,2.175141,2.272419,3.062762,3.626097,1.198702],"ignore_index":-1,"freeze_backbone":false,"freeze_decoder":false,"model_factory":"EncoderDecoderFactory","plot_on_val":false,"tiled_inference_parameters":{"h_crop":224,"h_stride":196,"w_crop":224,"w_stride":196,"average_patches":true}}},"optimizer":{"class_path":"torch.optim.AdamW","init_args":{"lr":0.0001,"weight_decay":0.1}},"lr_scheduler":{"class_path":"ReduceLROnPlateau","init_args":{"monitor":"val/loss","factor":0.5,"patience":5}}}}
+INFO 2026-05-19 06:39:32,162:           ├── ConfigRecord (evaluate): (empty!)
+INFO 2026-05-19 06:39:32,162:           ├──> Sampling:
+INFO 2026-05-19 06:39:32,162:           │       ├──Fraction: train (1.00) | evaluate ( 1.00)
+INFO 2026-05-19 06:39:32,162:           │       ├──Minimum nodes: train (2) | evaluate (2)
+INFO 2026-05-19 06:39:32,163:           │       └──Minimum available nodes: 2
+INFO 2026-05-19 06:39:32,163:           └──> Keys in records:
+INFO 2026-05-19 06:39:32,163:                   ├── Weighted by: 'num-examples'
+INFO 2026-05-19 06:39:32,163:                   ├── ArrayRecord key: 'arrays'
+INFO 2026-05-19 06:39:32,163:                   └── ConfigRecord key: 'config'
+INFO 2026-05-19 06:39:32,163:      
+INFO 2026-05-19 06:39:32,163:      
+INFO 2026-05-19 06:39:32,163:      [ROUND 1/50]
+INFO 2026-05-19 06:39:32,165:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:43:57,810:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 06:44:00,265:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 06:44:00,268:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:45:09,715:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 06:45:09,715:           └──> Aggregated MetricRecord: {'eval_loss': 2.04993290938292}
+INFO 2026-05-19 06:45:09,716:      New best global model found: loss=2.049933
+INFO 2026-05-19 06:45:12,123:      New best model saved to disk: /data/models/model-round_1-vloss_2.0499329094.pth
+INFO 2026-05-19 06:45:12,123:      
+INFO 2026-05-19 06:45:12,124:      [ROUND 2/50]
+INFO 2026-05-19 06:45:12,126:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:49:09,629:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 06:49:11,425:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 06:49:11,429:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:50:16,691:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 06:50:16,691:           └──> Aggregated MetricRecord: {'eval_loss': 1.6819611843457944}
+INFO 2026-05-19 06:50:16,692:      New best global model found: loss=1.681961
+INFO 2026-05-19 06:50:16,692:      Deleting best global model found: /data/models/model-round_1-vloss_2.0499329094.pth
+INFO 2026-05-19 06:50:19,644:      New best model saved to disk: /data/models/model-round_2-vloss_1.6819611843.pth
+INFO 2026-05-19 06:50:19,645:      
+INFO 2026-05-19 06:50:19,645:      [ROUND 3/50]
+INFO 2026-05-19 06:50:19,647:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:54:13,886:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 06:54:15,449:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 06:54:15,452:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:55:22,820:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 06:55:22,821:           └──> Aggregated MetricRecord: {'eval_loss': 1.4424411996947808}
+INFO 2026-05-19 06:55:22,821:      New best global model found: loss=1.442441
+INFO 2026-05-19 06:55:22,821:      Deleting best global model found: /data/models/model-round_2-vloss_1.6819611843.pth
+INFO 2026-05-19 06:55:25,696:      New best model saved to disk: /data/models/model-round_3-vloss_1.4424411997.pth
+INFO 2026-05-19 06:55:25,696:      
+INFO 2026-05-19 06:55:25,696:      [ROUND 4/50]
+INFO 2026-05-19 06:55:25,699:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 06:59:24,544:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 06:59:26,858:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 06:59:26,860:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:00:33,980:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:00:33,980:           └──> Aggregated MetricRecord: {'eval_loss': 1.2638002756195463}
+INFO 2026-05-19 07:00:33,980:      New best global model found: loss=1.263800
+INFO 2026-05-19 07:00:33,980:      Deleting best global model found: /data/models/model-round_3-vloss_1.4424411997.pth
+INFO 2026-05-19 07:00:37,095:      New best model saved to disk: /data/models/model-round_4-vloss_1.2638002756.pth
+INFO 2026-05-19 07:00:37,096:      
+INFO 2026-05-19 07:00:37,096:      [ROUND 5/50]
+INFO 2026-05-19 07:00:37,099:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:04:35,174:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:04:37,016:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:04:37,020:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:05:37,466:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:05:37,467:           └──> Aggregated MetricRecord: {'eval_loss': 1.1566009436445324}
+INFO 2026-05-19 07:05:37,467:      New best global model found: loss=1.156601
+INFO 2026-05-19 07:05:37,467:      Deleting best global model found: /data/models/model-round_4-vloss_1.2638002756.pth
+INFO 2026-05-19 07:05:40,149:      New best model saved to disk: /data/models/model-round_5-vloss_1.1566009436.pth
+INFO 2026-05-19 07:05:40,150:      
+INFO 2026-05-19 07:05:40,150:      [ROUND 6/50]
+INFO 2026-05-19 07:05:40,153:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:09:37,754:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:09:39,446:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:09:39,449:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:10:46,039:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:10:46,039:           └──> Aggregated MetricRecord: {'eval_loss': 1.1053956015719204}
+INFO 2026-05-19 07:10:46,039:      New best global model found: loss=1.105396
+INFO 2026-05-19 07:10:46,039:      Deleting best global model found: /data/models/model-round_5-vloss_1.1566009436.pth
+INFO 2026-05-19 07:10:49,219:      New best model saved to disk: /data/models/model-round_6-vloss_1.1053956016.pth
+INFO 2026-05-19 07:10:49,219:      
+INFO 2026-05-19 07:10:49,219:      [ROUND 7/50]
+INFO 2026-05-19 07:10:49,222:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:14:41,833:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:14:43,570:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:14:43,573:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:15:52,966:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:15:52,966:           └──> Aggregated MetricRecord: {'eval_loss': 1.0758718029534307}
+INFO 2026-05-19 07:15:52,966:      New best global model found: loss=1.075872
+INFO 2026-05-19 07:15:52,966:      Deleting best global model found: /data/models/model-round_6-vloss_1.1053956016.pth
+INFO 2026-05-19 07:15:55,866:      New best model saved to disk: /data/models/model-round_7-vloss_1.0758718030.pth
+INFO 2026-05-19 07:15:55,867:      
+INFO 2026-05-19 07:15:55,867:      [ROUND 8/50]
+INFO 2026-05-19 07:15:55,870:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:19:46,612:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:19:48,698:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:19:48,701:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:20:56,649:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:20:56,650:           └──> Aggregated MetricRecord: {'eval_loss': 1.001737907857437}
+INFO 2026-05-19 07:20:56,650:      New best global model found: loss=1.001738
+INFO 2026-05-19 07:20:56,650:      Deleting best global model found: /data/models/model-round_7-vloss_1.0758718030.pth
+INFO 2026-05-19 07:20:59,682:      New best model saved to disk: /data/models/model-round_8-vloss_1.0017379079.pth
+INFO 2026-05-19 07:20:59,682:      
+INFO 2026-05-19 07:20:59,682:      [ROUND 9/50]
+INFO 2026-05-19 07:20:59,685:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:24:58,074:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:25:00,122:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:25:00,125:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:26:07,446:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:26:07,447:           └──> Aggregated MetricRecord: {'eval_loss': 0.9826063054544916}
+INFO 2026-05-19 07:26:07,447:      New best global model found: loss=0.982606
+INFO 2026-05-19 07:26:07,447:      Deleting best global model found: /data/models/model-round_8-vloss_1.0017379079.pth
+INFO 2026-05-19 07:26:10,325:      New best model saved to disk: /data/models/model-round_9-vloss_0.9826063055.pth
+INFO 2026-05-19 07:26:10,326:      
+INFO 2026-05-19 07:26:10,326:      [ROUND 10/50]
+INFO 2026-05-19 07:26:10,330:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:30:10,695:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:30:12,515:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:30:12,518:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:31:22,725:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:31:22,726:           └──> Aggregated MetricRecord: {'eval_loss': 0.9581037108072511}
+INFO 2026-05-19 07:31:22,726:      New best global model found: loss=0.958104
+INFO 2026-05-19 07:31:22,726:      Deleting best global model found: /data/models/model-round_9-vloss_0.9826063055.pth
+INFO 2026-05-19 07:31:25,520:      New best model saved to disk: /data/models/model-round_10-vloss_0.9581037108.pth
+INFO 2026-05-19 07:31:25,521:      
+INFO 2026-05-19 07:31:25,521:      [ROUND 11/50]
+INFO 2026-05-19 07:31:25,524:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:35:26,010:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:35:27,956:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:35:27,959:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:36:37,218:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:36:37,219:           └──> Aggregated MetricRecord: {'eval_loss': 0.9382906335027921}
+INFO 2026-05-19 07:36:37,219:      New best global model found: loss=0.938291
+INFO 2026-05-19 07:36:37,219:      Deleting best global model found: /data/models/model-round_10-vloss_0.9581037108.pth
+INFO 2026-05-19 07:36:39,982:      New best model saved to disk: /data/models/model-round_11-vloss_0.9382906335.pth
+INFO 2026-05-19 07:36:39,983:      
+INFO 2026-05-19 07:36:39,983:      [ROUND 12/50]
+INFO 2026-05-19 07:36:39,987:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:40:44,345:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:40:46,455:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:40:46,458:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:41:51,466:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:41:51,467:           └──> Aggregated MetricRecord: {'eval_loss': 0.9182211212456304}
+INFO 2026-05-19 07:41:51,467:      New best global model found: loss=0.918221
+INFO 2026-05-19 07:41:51,467:      Deleting best global model found: /data/models/model-round_11-vloss_0.9382906335.pth
+INFO 2026-05-19 07:41:54,848:      New best model saved to disk: /data/models/model-round_12-vloss_0.9182211212.pth
+INFO 2026-05-19 07:41:54,849:      
+INFO 2026-05-19 07:41:54,849:      [ROUND 13/50]
+INFO 2026-05-19 07:41:54,852:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:45:51,478:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:45:53,400:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:45:53,403:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:47:02,580:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:47:02,580:           └──> Aggregated MetricRecord: {'eval_loss': 0.9030485136963514}
+INFO 2026-05-19 07:47:02,581:      New best global model found: loss=0.903049
+INFO 2026-05-19 07:47:02,581:      Deleting best global model found: /data/models/model-round_12-vloss_0.9182211212.pth
+INFO 2026-05-19 07:47:05,331:      New best model saved to disk: /data/models/model-round_13-vloss_0.9030485137.pth
+INFO 2026-05-19 07:47:05,331:      
+INFO 2026-05-19 07:47:05,331:      [ROUND 14/50]
+INFO 2026-05-19 07:47:05,334:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:51:02,859:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:51:04,622:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:51:04,626:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:52:14,937:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:52:14,937:           └──> Aggregated MetricRecord: {'eval_loss': 0.8845050555258873}
+INFO 2026-05-19 07:52:14,937:      New best global model found: loss=0.884505
+INFO 2026-05-19 07:52:14,937:      Deleting best global model found: /data/models/model-round_13-vloss_0.9030485137.pth
+INFO 2026-05-19 07:52:17,746:      New best model saved to disk: /data/models/model-round_14-vloss_0.8845050555.pth
+INFO 2026-05-19 07:52:17,746:      
+INFO 2026-05-19 07:52:17,746:      [ROUND 15/50]
+INFO 2026-05-19 07:52:17,749:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:56:15,185:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 07:56:16,868:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 07:56:16,870:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 07:57:25,318:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 07:57:25,318:           └──> Aggregated MetricRecord: {'eval_loss': 0.8757093186199123}
+INFO 2026-05-19 07:57:25,318:      New best global model found: loss=0.875709
+INFO 2026-05-19 07:57:25,319:      Deleting best global model found: /data/models/model-round_14-vloss_0.8845050555.pth
+INFO 2026-05-19 07:57:28,246:      New best model saved to disk: /data/models/model-round_15-vloss_0.8757093186.pth
+INFO 2026-05-19 07:57:28,247:      
+INFO 2026-05-19 07:57:28,247:      [ROUND 16/50]
+INFO 2026-05-19 07:57:28,251:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:01:27,186:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:01:28,793:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:01:28,795:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:02:38,006:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:02:38,006:           └──> Aggregated MetricRecord: {'eval_loss': 0.8683615002959928}
+INFO 2026-05-19 08:02:38,006:      New best global model found: loss=0.868362
+INFO 2026-05-19 08:02:38,006:      Deleting best global model found: /data/models/model-round_15-vloss_0.8757093186.pth
+INFO 2026-05-19 08:02:41,179:      New best model saved to disk: /data/models/model-round_16-vloss_0.8683615003.pth
+INFO 2026-05-19 08:02:41,180:      
+INFO 2026-05-19 08:02:41,180:      [ROUND 17/50]
+INFO 2026-05-19 08:02:41,182:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:06:34,985:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:06:36,653:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:06:36,656:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:07:45,044:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:07:45,045:           └──> Aggregated MetricRecord: {'eval_loss': 0.8615043049656463}
+INFO 2026-05-19 08:07:45,045:      New best global model found: loss=0.861504
+INFO 2026-05-19 08:07:45,045:      Deleting best global model found: /data/models/model-round_16-vloss_0.8683615003.pth
+INFO 2026-05-19 08:07:47,902:      New best model saved to disk: /data/models/model-round_17-vloss_0.8615043050.pth
+INFO 2026-05-19 08:07:47,903:      
+INFO 2026-05-19 08:07:47,903:      [ROUND 18/50]
+INFO 2026-05-19 08:07:47,906:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:11:47,731:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:11:49,725:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:11:49,728:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:12:57,182:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:12:57,182:           └──> Aggregated MetricRecord: {'eval_loss': 0.8534054949435124}
+INFO 2026-05-19 08:12:57,182:      New best global model found: loss=0.853405
+INFO 2026-05-19 08:12:57,182:      Deleting best global model found: /data/models/model-round_17-vloss_0.8615043050.pth
+INFO 2026-05-19 08:12:59,889:      New best model saved to disk: /data/models/model-round_18-vloss_0.8534054949.pth
+INFO 2026-05-19 08:12:59,890:      
+INFO 2026-05-19 08:12:59,890:      [ROUND 19/50]
+INFO 2026-05-19 08:12:59,893:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:16:54,356:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:16:56,055:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:16:56,060:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:18:07,255:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:18:07,256:           └──> Aggregated MetricRecord: {'eval_loss': 0.8424788841013778}
+INFO 2026-05-19 08:18:07,256:      New best global model found: loss=0.842479
+INFO 2026-05-19 08:18:07,256:      Deleting best global model found: /data/models/model-round_18-vloss_0.8534054949.pth
+INFO 2026-05-19 08:18:10,246:      New best model saved to disk: /data/models/model-round_19-vloss_0.8424788841.pth
+INFO 2026-05-19 08:18:10,247:      
+INFO 2026-05-19 08:18:10,247:      [ROUND 20/50]
+INFO 2026-05-19 08:18:10,249:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:22:06,230:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:22:07,922:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:22:07,926:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:23:17,326:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:23:17,327:           └──> Aggregated MetricRecord: {'eval_loss': 0.8418463716711052}
+INFO 2026-05-19 08:23:17,327:      New best global model found: loss=0.841846
+INFO 2026-05-19 08:23:17,327:      Deleting best global model found: /data/models/model-round_19-vloss_0.8424788841.pth
+INFO 2026-05-19 08:23:20,636:      New best model saved to disk: /data/models/model-round_20-vloss_0.8418463717.pth
+INFO 2026-05-19 08:23:20,637:      
+INFO 2026-05-19 08:23:20,637:      [ROUND 21/50]
+INFO 2026-05-19 08:23:20,641:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:27:18,393:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:27:20,481:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:27:20,483:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:28:30,400:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:28:30,401:           └──> Aggregated MetricRecord: {'eval_loss': 0.8302605578871552}
+INFO 2026-05-19 08:28:30,401:      New best global model found: loss=0.830261
+INFO 2026-05-19 08:28:30,401:      Deleting best global model found: /data/models/model-round_20-vloss_0.8418463717.pth
+INFO 2026-05-19 08:28:33,029:      New best model saved to disk: /data/models/model-round_21-vloss_0.8302605579.pth
+INFO 2026-05-19 08:28:33,029:      
+INFO 2026-05-19 08:28:33,029:      [ROUND 22/50]
+INFO 2026-05-19 08:28:33,032:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:32:31,214:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:32:32,796:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:32:32,799:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:33:40,005:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:33:40,005:           └──> Aggregated MetricRecord: {'eval_loss': 0.8192672466644209}
+INFO 2026-05-19 08:33:40,006:      New best global model found: loss=0.819267
+INFO 2026-05-19 08:33:40,006:      Deleting best global model found: /data/models/model-round_21-vloss_0.8302605579.pth
+INFO 2026-05-19 08:33:42,744:      New best model saved to disk: /data/models/model-round_22-vloss_0.8192672467.pth
+INFO 2026-05-19 08:33:42,744:      
+INFO 2026-05-19 08:33:42,744:      [ROUND 23/50]
+INFO 2026-05-19 08:33:42,747:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:37:37,846:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:37:39,755:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:37:39,759:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:38:48,312:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:38:48,313:           └──> Aggregated MetricRecord: {'eval_loss': 0.8122273542073914}
+INFO 2026-05-19 08:38:48,313:      New best global model found: loss=0.812227
+INFO 2026-05-19 08:38:48,313:      Deleting best global model found: /data/models/model-round_22-vloss_0.8192672467.pth
+INFO 2026-05-19 08:38:50,943:      New best model saved to disk: /data/models/model-round_23-vloss_0.8122273542.pth
+INFO 2026-05-19 08:38:50,943:      
+INFO 2026-05-19 08:38:50,943:      [ROUND 24/50]
+INFO 2026-05-19 08:38:50,946:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:42:51,175:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:42:52,690:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:42:52,693:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:43:55,697:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:43:55,697:           └──> Aggregated MetricRecord: {'eval_loss': 0.8192948069708511}
+INFO 2026-05-19 08:43:55,698:      
+INFO 2026-05-19 08:43:55,698:      [ROUND 25/50]
+INFO 2026-05-19 08:43:55,700:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:47:52,678:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:47:54,269:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:47:54,272:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:48:58,229:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:48:58,230:           └──> Aggregated MetricRecord: {'eval_loss': 0.8149375123891076}
+INFO 2026-05-19 08:48:58,230:      
+INFO 2026-05-19 08:48:58,230:      [ROUND 26/50]
+INFO 2026-05-19 08:48:58,232:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:52:56,851:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:52:58,532:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:52:58,535:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:54:07,913:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:54:07,913:           └──> Aggregated MetricRecord: {'eval_loss': 0.8032121800572337}
+INFO 2026-05-19 08:54:07,913:      New best global model found: loss=0.803212
+INFO 2026-05-19 08:54:07,913:      Deleting best global model found: /data/models/model-round_23-vloss_0.8122273542.pth
+INFO 2026-05-19 08:54:10,539:      New best model saved to disk: /data/models/model-round_26-vloss_0.8032121801.pth
+INFO 2026-05-19 08:54:10,539:      
+INFO 2026-05-19 08:54:10,539:      [ROUND 27/50]
+INFO 2026-05-19 08:54:10,542:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:58:10,070:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 08:58:11,629:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 08:58:11,633:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 08:59:17,077:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 08:59:17,077:           └──> Aggregated MetricRecord: {'eval_loss': 0.79988317630325}
+INFO 2026-05-19 08:59:17,077:      New best global model found: loss=0.799883
+INFO 2026-05-19 08:59:17,077:      Deleting best global model found: /data/models/model-round_26-vloss_0.8032121801.pth
+INFO 2026-05-19 08:59:19,778:      New best model saved to disk: /data/models/model-round_27-vloss_0.7998831763.pth
+INFO 2026-05-19 08:59:19,778:      
+INFO 2026-05-19 08:59:19,778:      [ROUND 28/50]
+INFO 2026-05-19 08:59:19,781:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:03:17,845:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:03:19,732:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:03:19,735:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:04:24,517:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:04:24,518:           └──> Aggregated MetricRecord: {'eval_loss': 0.8088642245909893}
+INFO 2026-05-19 09:04:24,518:      
+INFO 2026-05-19 09:04:24,518:      [ROUND 29/50]
+INFO 2026-05-19 09:04:24,520:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:08:24,267:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:08:25,928:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:08:25,930:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:09:31,759:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:09:31,759:           └──> Aggregated MetricRecord: {'eval_loss': 0.7937640598775811}
+INFO 2026-05-19 09:09:31,759:      New best global model found: loss=0.793764
+INFO 2026-05-19 09:09:31,759:      Deleting best global model found: /data/models/model-round_27-vloss_0.7998831763.pth
+INFO 2026-05-19 09:09:34,309:      New best model saved to disk: /data/models/model-round_29-vloss_0.7937640599.pth
+INFO 2026-05-19 09:09:34,309:      
+INFO 2026-05-19 09:09:34,309:      [ROUND 30/50]
+INFO 2026-05-19 09:09:34,312:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:13:36,848:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:13:38,419:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:13:38,422:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:14:47,839:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:14:47,839:           └──> Aggregated MetricRecord: {'eval_loss': 0.7988069089934056}
+INFO 2026-05-19 09:14:47,840:      
+INFO 2026-05-19 09:14:47,840:      [ROUND 31/50]
+INFO 2026-05-19 09:14:47,842:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:18:45,692:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:18:47,271:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:18:47,273:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:19:49,768:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:19:49,768:           └──> Aggregated MetricRecord: {'eval_loss': 0.7931642010518085}
+INFO 2026-05-19 09:19:49,769:      New best global model found: loss=0.793164
+INFO 2026-05-19 09:19:49,769:      Deleting best global model found: /data/models/model-round_29-vloss_0.7937640599.pth
+INFO 2026-05-19 09:19:52,804:      New best model saved to disk: /data/models/model-round_31-vloss_0.7931642011.pth
+INFO 2026-05-19 09:19:52,804:      
+INFO 2026-05-19 09:19:52,804:      [ROUND 32/50]
+INFO 2026-05-19 09:19:52,807:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:23:50,988:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:23:52,522:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:23:52,526:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:24:56,964:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:24:56,964:           └──> Aggregated MetricRecord: {'eval_loss': 0.7986526919864649}
+INFO 2026-05-19 09:24:56,964:      
+INFO 2026-05-19 09:24:56,964:      [ROUND 33/50]
+INFO 2026-05-19 09:24:56,966:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:28:52,943:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:28:54,679:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:28:54,681:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:29:58,135:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:29:58,136:           └──> Aggregated MetricRecord: {'eval_loss': 0.7946209265100352}
+INFO 2026-05-19 09:29:58,136:      
+INFO 2026-05-19 09:29:58,136:      [ROUND 34/50]
+INFO 2026-05-19 09:29:58,138:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:34:01,322:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:34:02,934:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:34:02,938:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:35:07,084:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:35:07,085:           └──> Aggregated MetricRecord: {'eval_loss': 0.7919056348299702}
+INFO 2026-05-19 09:35:07,085:      New best global model found: loss=0.791906
+INFO 2026-05-19 09:35:07,085:      Deleting best global model found: /data/models/model-round_31-vloss_0.7931642011.pth
+INFO 2026-05-19 09:35:09,786:      New best model saved to disk: /data/models/model-round_34-vloss_0.7919056348.pth
+INFO 2026-05-19 09:35:09,786:      
+INFO 2026-05-19 09:35:09,786:      [ROUND 35/50]
+INFO 2026-05-19 09:35:09,789:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:39:06,636:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:39:08,618:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:39:08,623:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:40:12,553:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:40:12,554:           └──> Aggregated MetricRecord: {'eval_loss': 0.7880992989131912}
+INFO 2026-05-19 09:40:12,554:      New best global model found: loss=0.788099
+INFO 2026-05-19 09:40:12,554:      Deleting best global model found: /data/models/model-round_34-vloss_0.7919056348.pth
+INFO 2026-05-19 09:40:15,113:      New best model saved to disk: /data/models/model-round_35-vloss_0.7880992989.pth
+INFO 2026-05-19 09:40:15,113:      
+INFO 2026-05-19 09:40:15,114:      [ROUND 36/50]
+INFO 2026-05-19 09:40:15,117:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:44:16,781:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:44:18,382:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:44:18,384:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:45:23,750:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:45:23,750:           └──> Aggregated MetricRecord: {'eval_loss': 0.7864985801521133}
+INFO 2026-05-19 09:45:23,750:      New best global model found: loss=0.786499
+INFO 2026-05-19 09:45:23,750:      Deleting best global model found: /data/models/model-round_35-vloss_0.7880992989.pth
+INFO 2026-05-19 09:45:26,798:      New best model saved to disk: /data/models/model-round_36-vloss_0.7864985802.pth
+INFO 2026-05-19 09:45:26,798:      
+INFO 2026-05-19 09:45:26,798:      [ROUND 37/50]
+INFO 2026-05-19 09:45:26,801:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:49:25,765:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:49:27,684:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:49:27,687:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:50:44,086:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:50:44,086:           └──> Aggregated MetricRecord: {'eval_loss': 0.7881001921324724}
+INFO 2026-05-19 09:50:44,086:      
+INFO 2026-05-19 09:50:44,086:      [ROUND 38/50]
+INFO 2026-05-19 09:50:44,088:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:54:41,225:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:54:42,974:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:54:42,976:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:55:49,186:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 09:55:49,187:           └──> Aggregated MetricRecord: {'eval_loss': 0.7825049089241276}
+INFO 2026-05-19 09:55:49,187:      New best global model found: loss=0.782505
+INFO 2026-05-19 09:55:49,187:      Deleting best global model found: /data/models/model-round_36-vloss_0.7864985802.pth
+INFO 2026-05-19 09:55:51,800:      New best model saved to disk: /data/models/model-round_38-vloss_0.7825049089.pth
+INFO 2026-05-19 09:55:51,800:      
+INFO 2026-05-19 09:55:51,800:      [ROUND 39/50]
+INFO 2026-05-19 09:55:51,803:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 09:59:50,312:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 09:59:52,049:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 09:59:52,051:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:00:58,176:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:00:58,176:           └──> Aggregated MetricRecord: {'eval_loss': 0.7816889681859394}
+INFO 2026-05-19 10:00:58,177:      New best global model found: loss=0.781689
+INFO 2026-05-19 10:00:58,177:      Deleting best global model found: /data/models/model-round_38-vloss_0.7825049089.pth
+INFO 2026-05-19 10:01:00,801:      New best model saved to disk: /data/models/model-round_39-vloss_0.7816889682.pth
+INFO 2026-05-19 10:01:00,802:      
+INFO 2026-05-19 10:01:00,802:      [ROUND 40/50]
+INFO 2026-05-19 10:01:00,805:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:04:55,426:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:04:56,883:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:04:56,886:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:05:58,801:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:05:58,801:           └──> Aggregated MetricRecord: {'eval_loss': 0.7767038782901492}
+INFO 2026-05-19 10:05:58,801:      New best global model found: loss=0.776704
+INFO 2026-05-19 10:05:58,801:      Deleting best global model found: /data/models/model-round_39-vloss_0.7816889682.pth
+INFO 2026-05-19 10:06:01,835:      New best model saved to disk: /data/models/model-round_40-vloss_0.7767038783.pth
+INFO 2026-05-19 10:06:01,835:      
+INFO 2026-05-19 10:06:01,836:      [ROUND 41/50]
+INFO 2026-05-19 10:06:01,838:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:09:54,303:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:09:55,792:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:09:55,795:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:10:58,705:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:10:58,705:           └──> Aggregated MetricRecord: {'eval_loss': 0.7880478212187108}
+INFO 2026-05-19 10:10:58,705:      
+INFO 2026-05-19 10:10:58,705:      [ROUND 42/50]
+INFO 2026-05-19 10:10:58,707:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:15:03,573:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:15:05,082:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:15:05,084:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:16:10,942:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:16:10,942:           └──> Aggregated MetricRecord: {'eval_loss': 0.7730512377043797}
+INFO 2026-05-19 10:16:10,942:      New best global model found: loss=0.773051
+INFO 2026-05-19 10:16:10,943:      Deleting best global model found: /data/models/model-round_40-vloss_0.7767038783.pth
+INFO 2026-05-19 10:16:13,889:      New best model saved to disk: /data/models/model-round_42-vloss_0.7730512377.pth
+INFO 2026-05-19 10:16:13,890:      
+INFO 2026-05-19 10:16:13,890:      [ROUND 43/50]
+INFO 2026-05-19 10:16:13,892:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:20:25,786:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:20:27,298:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:20:27,301:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:21:33,138:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:21:33,139:           └──> Aggregated MetricRecord: {'eval_loss': 0.7794915381263356}
+INFO 2026-05-19 10:21:33,139:      
+INFO 2026-05-19 10:21:33,139:      [ROUND 44/50]
+INFO 2026-05-19 10:21:33,140:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:25:30,925:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:25:32,616:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:25:32,619:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:26:33,495:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:26:33,495:           └──> Aggregated MetricRecord: {'eval_loss': 0.77626405917253}
+INFO 2026-05-19 10:26:33,496:      
+INFO 2026-05-19 10:26:33,496:      [ROUND 45/50]
+INFO 2026-05-19 10:26:33,497:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:30:32,266:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:30:33,850:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:30:33,852:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:31:36,001:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:31:36,001:           └──> Aggregated MetricRecord: {'eval_loss': 0.7787352627198829}
+INFO 2026-05-19 10:31:36,001:      
+INFO 2026-05-19 10:31:36,001:      [ROUND 46/50]
+INFO 2026-05-19 10:31:36,003:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:35:38,994:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:35:40,536:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:35:40,539:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:36:49,362:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:36:49,363:           └──> Aggregated MetricRecord: {'eval_loss': 0.776568665424055}
+INFO 2026-05-19 10:36:49,363:      
+INFO 2026-05-19 10:36:49,363:      [ROUND 47/50]
+INFO 2026-05-19 10:36:49,365:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:40:49,031:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:40:50,435:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:40:50,438:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:41:55,523:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:41:55,523:           └──> Aggregated MetricRecord: {'eval_loss': 0.7790040195993257}
+INFO 2026-05-19 10:41:55,523:      
+INFO 2026-05-19 10:41:55,524:      [ROUND 48/50]
+INFO 2026-05-19 10:41:55,526:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:45:52,509:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:45:53,933:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:45:53,935:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:46:57,750:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:46:57,750:           └──> Aggregated MetricRecord: {'eval_loss': 0.7775050605781347}
+INFO 2026-05-19 10:46:57,750:      
+INFO 2026-05-19 10:46:57,750:      [ROUND 49/50]
+INFO 2026-05-19 10:46:57,752:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:50:56,366:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:50:57,818:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:50:57,821:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:52:05,576:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:52:05,577:           └──> Aggregated MetricRecord: {'eval_loss': 0.7792112242850812}
+INFO 2026-05-19 10:52:05,577:      
+INFO 2026-05-19 10:52:05,577:      [ROUND 50/50]
+INFO 2026-05-19 10:52:05,579:      configure_train: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:56:06,689:      aggregate_train: Received 2 results and 0 failures
+INFO 2026-05-19 10:56:08,216:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-19 10:56:08,218:      configure_evaluate: Sampled 2 nodes (out of 2)
+INFO 2026-05-19 10:57:14,223:      aggregate_evaluate: Received 2 results and 0 failures
+INFO 2026-05-19 10:57:14,224:           └──> Aggregated MetricRecord: {'eval_loss': 0.7830815060902507}
+INFO 2026-05-19 10:57:14,224:      
+INFO 2026-05-19 10:57:14,224:      Strategy execution finished in 15462.06s
+INFO 2026-05-19 10:57:14,224:      
+INFO 2026-05-19 10:57:14,224:      Final results:
+INFO 2026-05-19 10:57:14,224:      
+INFO 2026-05-19 10:57:14,225:           Global Arrays:
+INFO 2026-05-19 10:57:14,225:                   ArrayRecord (1236.142 MB)
+INFO 2026-05-19 10:57:14,226:      
+INFO 2026-05-19 10:57:14,226:           Aggregated ClientApp-side Train Metrics:
+INFO 2026-05-19 10:57:14,226:           { 1: {},
+INFO 2026-05-19 10:57:14,226:             2: {},
+INFO 2026-05-19 10:57:14,226:             3: {},
+INFO 2026-05-19 10:57:14,226:             4: {},
+INFO 2026-05-19 10:57:14,226:             5: {},
+INFO 2026-05-19 10:57:14,226:             6: {},
+INFO 2026-05-19 10:57:14,226:             7: {},
+INFO 2026-05-19 10:57:14,226:             8: {},
+INFO 2026-05-19 10:57:14,226:             9: {},
+INFO 2026-05-19 10:57:14,226:             10: {},
+INFO 2026-05-19 10:57:14,226:             11: {},
+INFO 2026-05-19 10:57:14,226:             12: {},
+INFO 2026-05-19 10:57:14,226:             13: {},
+INFO 2026-05-19 10:57:14,226:             14: {},
+INFO 2026-05-19 10:57:14,226:             15: {},
+INFO 2026-05-19 10:57:14,227:             16: {},
+INFO 2026-05-19 10:57:14,227:             17: {},
+INFO 2026-05-19 10:57:14,227:             18: {},
+INFO 2026-05-19 10:57:14,227:             19: {},
+INFO 2026-05-19 10:57:14,227:             20: {},
+INFO 2026-05-19 10:57:14,227:             21: {},
+INFO 2026-05-19 10:57:14,227:             22: {},
+INFO 2026-05-19 10:57:14,227:             23: {},
+INFO 2026-05-19 10:57:14,227:             24: {},
+INFO 2026-05-19 10:57:14,227:             25: {},
+INFO 2026-05-19 10:57:14,227:             26: {},
+INFO 2026-05-19 10:57:14,227:             27: {},
+INFO 2026-05-19 10:57:14,227:             28: {},
+INFO 2026-05-19 10:57:14,227:             29: {},
+INFO 2026-05-19 10:57:14,227:             30: {},
+INFO 2026-05-19 10:57:14,227:             31: {},
+INFO 2026-05-19 10:57:14,227:             32: {},
+INFO 2026-05-19 10:57:14,228:             33: {},
+INFO 2026-05-19 10:57:14,228:             34: {},
+INFO 2026-05-19 10:57:14,228:             35: {},
+INFO 2026-05-19 10:57:14,228:             36: {},
+INFO 2026-05-19 10:57:14,228:             37: {},
+INFO 2026-05-19 10:57:14,228:             38: {},
+INFO 2026-05-19 10:57:14,228:             39: {},
+INFO 2026-05-19 10:57:14,228:             40: {},
+INFO 2026-05-19 10:57:14,228:             41: {},
+INFO 2026-05-19 10:57:14,228:             42: {},
+INFO 2026-05-19 10:57:14,228:             43: {},
+INFO 2026-05-19 10:57:14,228:             44: {},
+INFO 2026-05-19 10:57:14,228:             45: {},
+INFO 2026-05-19 10:57:14,228:             46: {},
+INFO 2026-05-19 10:57:14,228:             47: {},
+INFO 2026-05-19 10:57:14,228:             48: {},
+INFO 2026-05-19 10:57:14,228:             49: {},
+INFO 2026-05-19 10:57:14,229:             50: {}}
+INFO 2026-05-19 10:57:14,229:      
+INFO 2026-05-19 10:57:14,229:           Aggregated ClientApp-side Evaluate Metrics:
+INFO 2026-05-19 10:57:14,229:           { 1: {'eval_loss': '2.0499e+00'},
+INFO 2026-05-19 10:57:14,229:             2: {'eval_loss': '1.6820e+00'},
+INFO 2026-05-19 10:57:14,229:             3: {'eval_loss': '1.4424e+00'},
+INFO 2026-05-19 10:57:14,229:             4: {'eval_loss': '1.2638e+00'},
+INFO 2026-05-19 10:57:14,229:             5: {'eval_loss': '1.1566e+00'},
+INFO 2026-05-19 10:57:14,229:             6: {'eval_loss': '1.1054e+00'},
+INFO 2026-05-19 10:57:14,229:             7: {'eval_loss': '1.0759e+00'},
+INFO 2026-05-19 10:57:14,229:             8: {'eval_loss': '1.0017e+00'},
+INFO 2026-05-19 10:57:14,229:             9: {'eval_loss': '9.8261e-01'},
+INFO 2026-05-19 10:57:14,229:             10: {'eval_loss': '9.5810e-01'},
+INFO 2026-05-19 10:57:14,229:             11: {'eval_loss': '9.3829e-01'},
+INFO 2026-05-19 10:57:14,229:             12: {'eval_loss': '9.1822e-01'},
+INFO 2026-05-19 10:57:14,229:             13: {'eval_loss': '9.0305e-01'},
+INFO 2026-05-19 10:57:14,229:             14: {'eval_loss': '8.8451e-01'},
+INFO 2026-05-19 10:57:14,230:             15: {'eval_loss': '8.7571e-01'},
+INFO 2026-05-19 10:57:14,230:             16: {'eval_loss': '8.6836e-01'},
+INFO 2026-05-19 10:57:14,230:             17: {'eval_loss': '8.6150e-01'},
+INFO 2026-05-19 10:57:14,230:             18: {'eval_loss': '8.5341e-01'},
+INFO 2026-05-19 10:57:14,230:             19: {'eval_loss': '8.4248e-01'},
+INFO 2026-05-19 10:57:14,230:             20: {'eval_loss': '8.4185e-01'},
+INFO 2026-05-19 10:57:14,230:             21: {'eval_loss': '8.3026e-01'},
+INFO 2026-05-19 10:57:14,230:             22: {'eval_loss': '8.1927e-01'},
+INFO 2026-05-19 10:57:14,230:             23: {'eval_loss': '8.1223e-01'},
+INFO 2026-05-19 10:57:14,230:             24: {'eval_loss': '8.1929e-01'},
+INFO 2026-05-19 10:57:14,230:             25: {'eval_loss': '8.1494e-01'},
+INFO 2026-05-19 10:57:14,230:             26: {'eval_loss': '8.0321e-01'},
+INFO 2026-05-19 10:57:14,230:             27: {'eval_loss': '7.9988e-01'},
+INFO 2026-05-19 10:57:14,230:             28: {'eval_loss': '8.0886e-01'},
+INFO 2026-05-19 10:57:14,230:             29: {'eval_loss': '7.9376e-01'},
+INFO 2026-05-19 10:57:14,230:             30: {'eval_loss': '7.9881e-01'},
+INFO 2026-05-19 10:57:14,230:             31: {'eval_loss': '7.9316e-01'},
+INFO 2026-05-19 10:57:14,231:             32: {'eval_loss': '7.9865e-01'},
+INFO 2026-05-19 10:57:14,231:             33: {'eval_loss': '7.9462e-01'},
+INFO 2026-05-19 10:57:14,231:             34: {'eval_loss': '7.9191e-01'},
+INFO 2026-05-19 10:57:14,231:             35: {'eval_loss': '7.8810e-01'},
+INFO 2026-05-19 10:57:14,231:             36: {'eval_loss': '7.8650e-01'},
+INFO 2026-05-19 10:57:14,231:             37: {'eval_loss': '7.8810e-01'},
+INFO 2026-05-19 10:57:14,231:             38: {'eval_loss': '7.8250e-01'},
+INFO 2026-05-19 10:57:14,231:             39: {'eval_loss': '7.8169e-01'},
+INFO 2026-05-19 10:57:14,231:             40: {'eval_loss': '7.7670e-01'},
+INFO 2026-05-19 10:57:14,231:             41: {'eval_loss': '7.8805e-01'},
+INFO 2026-05-19 10:57:14,231:             42: {'eval_loss': '7.7305e-01'},
+INFO 2026-05-19 10:57:14,231:             43: {'eval_loss': '7.7949e-01'},
+INFO 2026-05-19 10:57:14,231:             44: {'eval_loss': '7.7626e-01'},
+INFO 2026-05-19 10:57:14,231:             45: {'eval_loss': '7.7874e-01'},
+INFO 2026-05-19 10:57:14,231:             46: {'eval_loss': '7.7657e-01'},
+INFO 2026-05-19 10:57:14,231:             47: {'eval_loss': '7.7900e-01'},
+INFO 2026-05-19 10:57:14,232:             48: {'eval_loss': '7.7751e-01'},
+INFO 2026-05-19 10:57:14,232:             49: {'eval_loss': '7.7921e-01'},
+INFO 2026-05-19 10:57:14,232:             50: {'eval_loss': '7.8308e-01'}}
+INFO 2026-05-19 10:57:14,232:      
+INFO 2026-05-19 10:57:14,232:           ServerApp-side Evaluate Metrics:
+INFO 2026-05-19 10:57:14,232:           {}
+INFO 2026-05-19 10:57:14,232:      
+INFO 2026-05-19 10:57:16,686:      

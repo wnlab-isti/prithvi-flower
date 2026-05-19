@@ -1,0 +1,17 @@
+
+title: 'TerraTorch vs Flower-TerraTorch (50 rounds, 1 epoch per round)'
+
+data: 
+    'TT 49 epochs': 
+        file: 'Test-r0-e50-n1-s3000.loss.csv'
+        x-column: 'Epoch'
+        y-column: 'Loss'
+    
+    'FL-TT 2 nodes': 
+        file: 'Test-r50-e1-n2-s1500.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
+    
+
+ 
+output: 'e1.svg'
