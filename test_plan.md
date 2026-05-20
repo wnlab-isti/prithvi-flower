@@ -2,7 +2,7 @@
 |---------------|------------|-------------|----------------------------------------|
 | FCNDecoder    | 1          | -           | <span style="color:green;">DONE</span> |
 | FCNDecoder    | 2          | 1           | <span style="color:green;">DONE (50 rounds)</span> |
-| FCNDecoder    | 2          | 3           | <span style="color:red;">TODO</span>   |
+| FCNDecoder    | 2          | 3           | <span style="color:green;">DONE (50 rounds)</span> |
 | FCNDecoder    | 2          | 5           | <span style="color:red;">TODO</span>   |
 | FCNDecoder    | 3          | 1           | <span style="color:red;">TODO</span>   |
 | FCNDecoder    | 3          | 3           | <span style="color:red;">TODO</span>   |
