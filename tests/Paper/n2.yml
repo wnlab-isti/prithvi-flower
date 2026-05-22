@@ -18,10 +18,10 @@ data:
         x-column: 'Round'
         y-column: 'Loss'
     
-    #'FL-TT 5 epochs': 
-        #file: 'Test-r60-e5-n2-s1500.loss.csv'
-        #x-column: 'Round'
-        #y-column: 'Loss'
+    'FL-TT 5 epochs': 
+        file: 'Test-r50-e5-n2-s1500.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
 
  
 output: 'n2.svg'
