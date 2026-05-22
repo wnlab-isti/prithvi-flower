@@ -7,6 +7,6 @@
 | FCNDecoder    | 3          | 1           | <span style="color:red;">TODO</span>               |
 | FCNDecoder    | 3          | 3           | <span style="color:red;">TODO</span>               |
 | FCNDecoder    | 3          | 5           | <span style="color:red;">TODO</span>               |
-| FCNDecoder    | 5          | 1           | <span style="color:orange;">RUNNING</span>         |
+| FCNDecoder    | 5          | 1           | <span style="color:green;">DONE (50 rounds)</span>      |
 | FCNDecoder    | 5          | 3           | <span style="color:red;">TODO</span>               |
 | FCNDecoder    | 5          | 5           | <span style="color:red;">TODO</span>               |
