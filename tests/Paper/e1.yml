@@ -12,6 +12,14 @@ data:
         x-column: 'Round'
         y-column: 'Loss'
     
+    'FL-TT 3 nodes': 
+        file: 'Test-r50-e1-n3-s1000.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
 
+    'FL-TT 5 nodes': 
+        file: 'Test-r50-e1-n5.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
  
 output: 'e1.svg'
