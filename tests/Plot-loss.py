@@ -38,10 +38,10 @@ for label in data.keys():
     x_min = df[x_column].loc[df.index[y_argmin_ix]]
     #print(y_min, x_min)
   
+    color = next(ax._get_lines.prop_cycler)['color']
 
-
-    ax.plot(df[x_column], df[y_column], label=label)
-    ax.plot(x_min, y_min, 'ro')
+    ax.plot(df[x_column], df[y_column], label=label, color=color)
+    ax.plot(x_min, y_min, marker='o', color=color)
     ax.set_xlabel('Round')
     ax.set_ylabel('Loss')
 
