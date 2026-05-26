@@ -7,21 +7,25 @@ data:
         file: 'Test-r0-e50-n1-s3000.loss.csv'
         x-column: 'Epoch'
         y-column: 'Loss'
+        color: 'red'
 
     'FL-TT 1 epoch': 
         file: 'Test-r50-e1-n3-s1000.loss.csv'
         x-column: 'Round'
         y-column: 'Loss'
+        color: 'green'
     
-    #'FL-TT 3 epochs': 
-        #file: 'Test-r50-e3-n3-s1000.loss.csv'
-        #x-column: 'Round'
-        #y-column: 'Loss'
+    'FL-TT 3 epochs': 
+        file: 'Test-r50-e3-n3-s1000.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
+        color: 'blue'
     
     #'FL-TT 5 epochs': 
         #file: 'Test-r50-e5-n3-s1000.loss.csv'
         #x-column: 'Round'
         #y-column: 'Loss'
+        #color: 'orange'
 
  
 output: 'n3.svg'

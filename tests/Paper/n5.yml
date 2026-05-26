@@ -3,25 +3,28 @@ title: 'Flower-TerraTorch 5 Nodes, 50 rounds'
 
 data: 
 
-    'TT 49 epochs': 
-        file: 'Test-r0-e50-n1-s3000.loss.csv'
-        x-column: 'Epoch'
-        y-column: 'Loss'
+    #'TT 49 epochs': 
+        #file: 'Test-r0-e50-n1-s3000.loss.csv'
+        #x-column: 'Epoch'
+        #y-column: 'Loss'
+        #color: 'blue'
 
     'FL-TT 1 epoch': 
         file: 'Test-r50-e1-n5.loss.csv'
         x-column: 'Round'
         y-column: 'Loss'
+        color: 'red'
     
     'FL-TT 3 epochs': 
         file: 'Test-r50-e3-n5.loss.csv'
         x-column: 'Round'
         y-column: 'Loss'
+        color: 'green'
     
     #'FL-TT 5 epochs': 
         #file: 'Test-r50-e5-n2-s1500.loss.csv'
         #x-column: 'Round'
         #y-column: 'Loss'
-
+        #color: 'orange'
  
 output: 'n5.svg'

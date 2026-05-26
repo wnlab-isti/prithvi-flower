@@ -30,6 +30,7 @@ for label in data.keys():
 
     x_column = test_data['x-column']
     y_column = test_data['y-column']
+    color = test_data['color']
 
     df = df[[x_column, y_column]]
     
@@ -37,8 +38,6 @@ for label in data.keys():
     y_argmin_ix = df[y_column].argmin()
     x_min = df[x_column].loc[df.index[y_argmin_ix]]
     #print(y_min, x_min)
-  
-    color = next(ax._get_lines.prop_cycler)['color']
 
     ax.plot(df[x_column], df[y_column], label=label, color=color)
     ax.plot(x_min, y_min, marker='o', color=color)

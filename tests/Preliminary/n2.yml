@@ -7,16 +7,18 @@ data:
         file: 'Test-r60-e1-n2-s1500.loss.csv'
         x-column: 'Round'
         y-column: 'Loss'
+        color: 'red'
     
     'FL-TT 3 epochs': 
         file: 'Test-r60-e3-n2-s1500.loss.csv'
         x-column: 'Round'
         y-column: 'Loss'
+        color: 'green'
     
     'FL-TT 5 epochs': 
         file: 'Test-r60-e5-n2-s1500.loss.csv'
         x-column: 'Round'
         y-column: 'Loss'
-
+        color: 'blue'
  
 output: 'n2.svg'
