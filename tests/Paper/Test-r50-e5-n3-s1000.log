@@ -1,0 +1,675 @@
+INFO ---------- Rounds 1 - 10
+INFO 2026-05-26 10:52:50,055:      Starting logstream for run_id `12157181695369834217`
+INFO 2026-05-26 10:52:51,411:      Start `flwr-serverapp` process
+INFO 2026-05-26 10:52:55,786:      Context: Context(run_id=12157181695369834217, node_id=1, node_config={}, state=RecordDict(
+INFO 2026-05-26 10:52:55,786:      Creating model
+INFO 2026-05-26 10:53:20,066:      Init Array Record from model state dict
+INFO 2026-05-26 10:53:20,368:      Creating strategy
+INFO 2026-05-26 10:53:20,369:      Starting strategy
+INFO 2026-05-26 10:53:20,369:      Starting CustomFedAvg strategy:
+INFO 2026-05-26 10:53:20,369:           ├── Number of rounds: 10
+INFO 2026-05-26 10:53:20,369:           ├── ArrayRecord (1236.14 MB)
+INFO 2026-05-26 10:53:20,369:           ├── ConfigRecord (train): {'lr': 0.01, 'terratorch_config_serialized': {"seed_everything":0,"trainer":{"accelerator":"auto","strategy":"auto","devices":"auto","num_nodes":1,"precision":"16-mixed","logger":{"class_path":"TensorBoardLogger","init_args":{"save_dir":"/data/trainresults","name":"crop"}},"callbacks":[{"class_path":"flowerterratorch.monitor_callback.SimpleEpochLogger","init_args":{"log_step_interval":50}},{"class_path":"LearningRateMonitor","init_args":{"logging_interval":"epoch"}}],"max_epochs":5,"check_val_every_n_epoch":1,"log_every_n_steps":10,"enable_checkpointing":false,"enable_progress_bar":false},"data":{"class_path":"terratorch.datamodules.MultiTemporalCropClassificationDataModule","init_args":{"batch_size":8,"num_workers":4,"data_root":"/data/","expand_temporal_dimension":true,"use_metadata":true,"reduce_zero_label":true,"train_transform":[{"class_path":"terratorch.datasets.transforms.FlattenTemporalIntoChannels"},{"class_path":"albumentations.D4"},{"class_path":"albumentations.pytorch.ToTensorV2"},{"class_path":"terratorch.datasets.transforms.UnflattenTemporalFromChannels","init_args":{"n_timesteps":3}}]}},"model":{"class_path":"terratorch.tasks.SemanticSegmentationTask","init_args":{"model_args":{"decoder":"FCNDecoder","backbone":"prithvi_eo_v2_300_tl","backbone_pretrained":true,"backbone_num_frames":3,"backbone_in_channels":6,"backbone_coords_encoding":["time","location"],"rescale":false,"backbone_bands":["BLUE","GREEN","RED","NIR_NARROW","SWIR_1","SWIR_2"],"decoder_channels":512,"head_channel_list":[128,64],"head_dropout":0.1,"num_classes":13},"loss":"ce","class_names":["Natural Vegetation","Forest","Corn","Soybeans","Wetlands","Developed/Barren","Open Water","Winter Wheat","Alfalfa","Fallow/Idle Cropland","Cotton","Sorghum","Other"],"class_weights":[0.386375,0.661126,0.548184,0.640482,0.876862,0.925186,3.249462,1.542289,2.175141,2.272419,3.062762,3.626097,1.198702],"ignore_index":-1,"freeze_backbone":false,"freeze_decoder":false,"model_factory":"EncoderDecoderFactory","plot_on_val":false,"tiled_inference_parameters":{"h_crop":224,"h_stride":196,"w_crop":224,"w_stride":196,"average_patches":true}}},"optimizer":{"class_path":"torch.optim.AdamW","init_args":{"lr":0.0001,"weight_decay":0.1}},"lr_scheduler":{"class_path":"ReduceLROnPlateau","init_args":{"monitor":"val/loss","factor":0.5,"patience":5}}}}
+INFO 2026-05-26 10:53:20,369:           ├── ConfigRecord (evaluate): (empty!)
+INFO 2026-05-26 10:53:20,369:           ├──> Sampling:
+INFO 2026-05-26 10:53:20,369:           │       ├──Fraction: train (1.00) | evaluate ( 1.00)
+INFO 2026-05-26 10:53:20,369:           │       ├──Minimum nodes: train (2) | evaluate (2)
+INFO 2026-05-26 10:53:20,369:           │       └──Minimum available nodes: 2
+INFO 2026-05-26 10:53:20,369:           └──> Keys in records:
+INFO 2026-05-26 10:53:20,369:                   ├── Weighted by: 'num-examples'
+INFO 2026-05-26 10:53:20,370:                   ├── ArrayRecord key: 'arrays'
+INFO 2026-05-26 10:53:20,370:                   └── ConfigRecord key: 'config'
+INFO 2026-05-26 10:53:20,370:      
+INFO 2026-05-26 10:53:20,370:      
+INFO 2026-05-26 10:53:20,370:      [ROUND 1/10]
+INFO 2026-05-26 10:53:20,372:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:08:53,983:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 11:08:57,099:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 11:08:57,102:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:10:02,415:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 11:10:02,416:           └──> Aggregated MetricRecord: {'eval_loss': 2.1308292547861734}
+INFO 2026-05-26 11:10:02,416:      New best global model found: loss=2.130829
+INFO 2026-05-26 11:10:04,708:      New best model saved to disk: /data/models/model-round_1-vloss_2.1308292548.pth
+INFO 2026-05-26 11:10:04,708:      
+INFO 2026-05-26 11:10:04,708:      [ROUND 2/10]
+INFO 2026-05-26 11:10:04,711:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:19:29,414:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 11:19:31,995:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 11:19:31,998:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:20:37,133:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 11:20:37,133:           └──> Aggregated MetricRecord: {'eval_loss': 1.009406288464864}
+INFO 2026-05-26 11:20:37,133:      New best global model found: loss=1.009406
+INFO 2026-05-26 11:20:37,133:      Deleting best global model found: /data/models/model-round_1-vloss_2.1308292548.pth
+INFO 2026-05-26 11:20:39,805:      New best model saved to disk: /data/models/model-round_2-vloss_1.0094062885.pth
+INFO 2026-05-26 11:20:39,806:      
+INFO 2026-05-26 11:20:39,806:      [ROUND 3/10]
+INFO 2026-05-26 11:20:39,809:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:30:02,216:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 11:30:04,510:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 11:30:04,513:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:31:07,557:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 11:31:07,557:           └──> Aggregated MetricRecord: {'eval_loss': 0.9021251201629639}
+INFO 2026-05-26 11:31:07,558:      New best global model found: loss=0.902125
+INFO 2026-05-26 11:31:07,558:      Deleting best global model found: /data/models/model-round_2-vloss_1.0094062885.pth
+INFO 2026-05-26 11:31:10,208:      New best model saved to disk: /data/models/model-round_3-vloss_0.9021251202.pth
+INFO 2026-05-26 11:31:10,208:      
+INFO 2026-05-26 11:31:10,208:      [ROUND 4/10]
+INFO 2026-05-26 11:31:10,211:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:40:30,363:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 11:40:33,300:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 11:40:33,303:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:41:35,569:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 11:41:35,569:           └──> Aggregated MetricRecord: {'eval_loss': 0.8574033975601195}
+INFO 2026-05-26 11:41:35,569:      New best global model found: loss=0.857403
+INFO 2026-05-26 11:41:35,569:      Deleting best global model found: /data/models/model-round_3-vloss_0.9021251202.pth
+INFO 2026-05-26 11:41:38,413:      New best model saved to disk: /data/models/model-round_4-vloss_0.8574033976.pth
+INFO 2026-05-26 11:41:38,414:      
+INFO 2026-05-26 11:41:38,414:      [ROUND 5/10]
+INFO 2026-05-26 11:41:38,417:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:50:59,222:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 11:51:01,742:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 11:51:01,744:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 11:52:07,544:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 11:52:07,545:           └──> Aggregated MetricRecord: {'eval_loss': 0.8295798500378926}
+INFO 2026-05-26 11:52:07,545:      New best global model found: loss=0.829580
+INFO 2026-05-26 11:52:07,545:      Deleting best global model found: /data/models/model-round_4-vloss_0.8574033976.pth
+INFO 2026-05-26 11:52:10,254:      New best model saved to disk: /data/models/model-round_5-vloss_0.8295798500.pth
+INFO 2026-05-26 11:52:10,255:      
+INFO 2026-05-26 11:52:10,255:      [ROUND 6/10]
+INFO 2026-05-26 11:52:10,257:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:01:29,115:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 12:01:31,678:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 12:01:31,681:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:02:38,369:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 12:02:38,369:           └──> Aggregated MetricRecord: {'eval_loss': 0.805773913860321}
+INFO 2026-05-26 12:02:38,370:      New best global model found: loss=0.805774
+INFO 2026-05-26 12:02:38,370:      Deleting best global model found: /data/models/model-round_5-vloss_0.8295798500.pth
+INFO 2026-05-26 12:02:40,865:      New best model saved to disk: /data/models/model-round_6-vloss_0.8057739139.pth
+INFO 2026-05-26 12:02:40,866:      
+INFO 2026-05-26 12:02:40,866:      [ROUND 7/10]
+INFO 2026-05-26 12:02:40,869:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:12:06,771:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 12:12:09,385:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 12:12:09,388:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:13:13,323:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 12:13:13,324:           └──> Aggregated MetricRecord: {'eval_loss': 0.7937443653742472}
+INFO 2026-05-26 12:13:13,324:      New best global model found: loss=0.793744
+INFO 2026-05-26 12:13:13,324:      Deleting best global model found: /data/models/model-round_6-vloss_0.8057739139.pth
+INFO 2026-05-26 12:13:16,103:      New best model saved to disk: /data/models/model-round_7-vloss_0.7937443654.pth
+INFO 2026-05-26 12:13:16,104:      
+INFO 2026-05-26 12:13:16,104:      [ROUND 8/10]
+INFO 2026-05-26 12:13:16,107:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:22:32,399:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 12:22:34,739:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 12:22:34,742:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:23:39,587:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 12:23:39,587:           └──> Aggregated MetricRecord: {'eval_loss': 0.7817275325457255}
+INFO 2026-05-26 12:23:39,588:      New best global model found: loss=0.781728
+INFO 2026-05-26 12:23:39,588:      Deleting best global model found: /data/models/model-round_7-vloss_0.7937443654.pth
+INFO 2026-05-26 12:23:42,289:      New best model saved to disk: /data/models/model-round_8-vloss_0.7817275325.pth
+INFO 2026-05-26 12:23:42,290:      
+INFO 2026-05-26 12:23:42,290:      [ROUND 9/10]
+INFO 2026-05-26 12:23:42,292:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:32:57,953:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 12:33:00,353:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 12:33:00,356:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:34:05,532:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 12:34:05,533:           └──> Aggregated MetricRecord: {'eval_loss': 0.7781966129938761}
+INFO 2026-05-26 12:34:05,533:      New best global model found: loss=0.778197
+INFO 2026-05-26 12:34:05,533:      Deleting best global model found: /data/models/model-round_8-vloss_0.7817275325.pth
+INFO 2026-05-26 12:34:08,125:      New best model saved to disk: /data/models/model-round_9-vloss_0.7781966130.pth
+INFO 2026-05-26 12:34:08,125:      
+INFO 2026-05-26 12:34:08,125:      [ROUND 10/10]
+INFO 2026-05-26 12:34:08,128:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:43:25,606:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 12:43:28,313:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 12:43:28,316:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 12:44:34,293:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 12:44:34,293:           └──> Aggregated MetricRecord: {'eval_loss': 0.7745399673779805}
+INFO 2026-05-26 12:44:34,293:      New best global model found: loss=0.774540
+INFO 2026-05-26 12:44:34,293:      Deleting best global model found: /data/models/model-round_9-vloss_0.7781966130.pth
+INFO 2026-05-26 12:44:37,083:      New best model saved to disk: /data/models/model-round_10-vloss_0.7745399674.pth
+INFO 2026-05-26 12:44:37,084:      
+INFO 2026-05-26 12:44:37,084:      Strategy execution finished in 6676.71s
+INFO 2026-05-26 12:44:37,084:      
+INFO 2026-05-26 12:44:37,084:      Final results:
+INFO 2026-05-26 12:44:37,084:      
+INFO 2026-05-26 12:44:37,085:           Global Arrays:
+INFO 2026-05-26 12:44:37,085:                   ArrayRecord (1236.142 MB)
+INFO 2026-05-26 12:44:37,085:      
+INFO 2026-05-26 12:44:37,085:           Aggregated ClientApp-side Train Metrics:
+INFO 2026-05-26 12:44:37,085:           {1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}, 7: {}, 8: {}, 9: {}, 10: {}}
+INFO 2026-05-26 12:44:37,085:      
+INFO 2026-05-26 12:44:37,085:           Aggregated ClientApp-side Evaluate Metrics:
+INFO 2026-05-26 12:44:37,085:           { 1: {'eval_loss': '2.1308e+00'},
+INFO 2026-05-26 12:44:37,085:             2: {'eval_loss': '1.0094e+00'},
+INFO 2026-05-26 12:44:37,085:             3: {'eval_loss': '9.0213e-01'},
+INFO 2026-05-26 12:44:37,085:             4: {'eval_loss': '8.5740e-01'},
+INFO 2026-05-26 12:44:37,085:             5: {'eval_loss': '8.2958e-01'},
+INFO 2026-05-26 12:44:37,085:             6: {'eval_loss': '8.0577e-01'},
+INFO 2026-05-26 12:44:37,085:             7: {'eval_loss': '7.9374e-01'},
+INFO 2026-05-26 12:44:37,086:             8: {'eval_loss': '7.8173e-01'},
+INFO 2026-05-26 12:44:37,086:             9: {'eval_loss': '7.7820e-01'},
+INFO 2026-05-26 12:44:37,086:             10: {'eval_loss': '7.7454e-01'}}
+INFO 2026-05-26 12:44:37,086:      
+INFO 2026-05-26 12:44:37,086:           ServerApp-side Evaluate Metrics:
+INFO 2026-05-26 12:44:37,086:           {}
+INFO 2026-05-26 12:44:37,086:      
+INFO 2026-05-26 12:44:39,554:      
+INFO ---------- Rounds 11 - 15
+INFO 2026-05-26 12:59:47,263:      Starting logstream for run_id `5703475863199697334`
+INFO 2026-05-26 12:59:48,786:      Start `flwr-serverapp` process
+INFO 2026-05-26 12:59:52,870:      Context: Context(run_id=5703475863199697334, node_id=1, node_config={}, state=RecordDict(
+INFO 2026-05-26 12:59:52,871:      Creating model
+INFO 2026-05-26 13:00:18,158:      Loading model weights
+INFO 2026-05-26 13:00:18,432:      Setting model weights
+INFO 2026-05-26 13:00:18,572:      Init Array Record from model state dict
+INFO 2026-05-26 13:00:19,465:      Creating strategy
+INFO 2026-05-26 13:00:19,466:      Starting strategy
+INFO 2026-05-26 13:00:19,466:      Starting CustomFedAvg strategy:
+INFO 2026-05-26 13:00:19,466:           ├── Number of rounds: 5
+INFO 2026-05-26 13:00:19,466:           ├── ArrayRecord (1236.14 MB)
+INFO 2026-05-26 13:00:19,466:           ├── ConfigRecord (train): {'lr': 0.01, 'terratorch_config_serialized': {"seed_everything":0,"trainer":{"accelerator":"auto","strategy":"auto","devices":"auto","num_nodes":1,"precision":"16-mixed","logger":{"class_path":"TensorBoardLogger","init_args":{"save_dir":"/data/trainresults","name":"crop"}},"callbacks":[{"class_path":"flowerterratorch.monitor_callback.SimpleEpochLogger","init_args":{"log_step_interval":50}},{"class_path":"LearningRateMonitor","init_args":{"logging_interval":"epoch"}}],"max_epochs":5,"check_val_every_n_epoch":1,"log_every_n_steps":10,"enable_checkpointing":false,"enable_progress_bar":false},"data":{"class_path":"terratorch.datamodules.MultiTemporalCropClassificationDataModule","init_args":{"batch_size":8,"num_workers":4,"data_root":"/data/","expand_temporal_dimension":true,"use_metadata":true,"reduce_zero_label":true,"train_transform":[{"class_path":"terratorch.datasets.transforms.FlattenTemporalIntoChannels"},{"class_path":"albumentations.D4"},{"class_path":"albumentations.pytorch.ToTensorV2"},{"class_path":"terratorch.datasets.transforms.UnflattenTemporalFromChannels","init_args":{"n_timesteps":3}}]}},"model":{"class_path":"terratorch.tasks.SemanticSegmentationTask","init_args":{"model_args":{"decoder":"FCNDecoder","backbone":"prithvi_eo_v2_300_tl","backbone_pretrained":true,"backbone_num_frames":3,"backbone_in_channels":6,"backbone_coords_encoding":["time","location"],"rescale":false,"backbone_bands":["BLUE","GREEN","RED","NIR_NARROW","SWIR_1","SWIR_2"],"decoder_channels":512,"head_channel_list":[128,64],"head_dropout":0.1,"num_classes":13},"loss":"ce","class_names":["Natural Vegetation","Forest","Corn","Soybeans","Wetlands","Developed/Barren","Open Water","Winter Wheat","Alfalfa","Fallow/Idle Cropland","Cotton","Sorghum","Other"],"class_weights":[0.386375,0.661126,0.548184,0.640482,0.876862,0.925186,3.249462,1.542289,2.175141,2.272419,3.062762,3.626097,1.198702],"ignore_index":-1,"freeze_backbone":false,"freeze_decoder":false,"model_factory":"EncoderDecoderFactory","plot_on_val":false,"tiled_inference_parameters":{"h_crop":224,"h_stride":196,"w_crop":224,"w_stride":196,"average_patches":true}}},"optimizer":{"class_path":"torch.optim.AdamW","init_args":{"lr":0.0001,"weight_decay":0.1}},"lr_scheduler":{"class_path":"ReduceLROnPlateau","init_args":{"monitor":"val/loss","factor":0.5,"patience":5}}}}
+INFO 2026-05-26 13:00:19,466:           ├── ConfigRecord (evaluate): (empty!)
+INFO 2026-05-26 13:00:19,466:           ├──> Sampling:
+INFO 2026-05-26 13:00:19,466:           │       ├──Fraction: train (1.00) | evaluate ( 1.00)
+INFO 2026-05-26 13:00:19,466:           │       ├──Minimum nodes: train (2) | evaluate (2)
+INFO 2026-05-26 13:00:19,466:           │       └──Minimum available nodes: 2
+INFO 2026-05-26 13:00:19,466:           └──> Keys in records:
+INFO 2026-05-26 13:00:19,466:                   ├── Weighted by: 'num-examples'
+INFO 2026-05-26 13:00:19,467:                   ├── ArrayRecord key: 'arrays'
+INFO 2026-05-26 13:00:19,467:                   └── ConfigRecord key: 'config'
+INFO 2026-05-26 13:00:19,467:      
+INFO 2026-05-26 13:00:19,467:      
+INFO 2026-05-26 13:00:19,467:      [ROUND 1/5]
+INFO 2026-05-26 13:00:19,468:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:10:18,493:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 13:10:21,045:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 13:10:21,049:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:11:26,240:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 13:11:26,240:           └──> Aggregated MetricRecord: {'eval_loss': 0.7645318110783894}
+INFO 2026-05-26 13:11:26,241:      New best global model found: loss=0.764532
+INFO 2026-05-26 13:11:28,653:      New best model saved to disk: /data/models/model-round_1-vloss_0.7645318111.pth
+INFO 2026-05-26 13:11:28,654:      
+INFO 2026-05-26 13:11:28,654:      [ROUND 2/5]
+INFO 2026-05-26 13:11:28,656:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:20:52,789:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 13:20:55,550:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 13:20:55,552:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:22:01,087:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 13:22:01,087:           └──> Aggregated MetricRecord: {'eval_loss': 0.7699799537658691}
+INFO 2026-05-26 13:22:01,088:      
+INFO 2026-05-26 13:22:01,088:      [ROUND 3/5]
+INFO 2026-05-26 13:22:01,089:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:31:21,791:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 13:31:23,977:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 13:31:23,980:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:32:28,744:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 13:32:28,744:           └──> Aggregated MetricRecord: {'eval_loss': 0.769460121790568}
+INFO 2026-05-26 13:32:28,744:      
+INFO 2026-05-26 13:32:28,744:      [ROUND 4/5]
+INFO 2026-05-26 13:32:28,746:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:41:53,009:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 13:41:55,498:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 13:41:55,501:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:42:59,376:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 13:42:59,376:           └──> Aggregated MetricRecord: {'eval_loss': 0.7656949559847513}
+INFO 2026-05-26 13:42:59,376:      
+INFO 2026-05-26 13:42:59,376:      [ROUND 5/5]
+INFO 2026-05-26 13:42:59,378:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:52:17,754:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-26 13:52:20,512:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-26 13:52:20,515:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-26 13:53:29,031:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-26 13:53:29,032:           └──> Aggregated MetricRecord: {'eval_loss': 0.7670093973477681}
+INFO 2026-05-26 13:53:29,032:      
+INFO 2026-05-26 13:53:29,032:      Strategy execution finished in 3189.57s
+INFO 2026-05-26 13:53:29,032:      
+INFO 2026-05-26 13:53:29,032:      Final results:
+INFO 2026-05-26 13:53:29,032:      
+INFO 2026-05-26 13:53:29,033:           Global Arrays:
+INFO 2026-05-26 13:53:29,033:                   ArrayRecord (1236.142 MB)
+INFO 2026-05-26 13:53:29,033:      
+INFO 2026-05-26 13:53:29,033:           Aggregated ClientApp-side Train Metrics:
+INFO 2026-05-26 13:53:29,033:           {1: {}, 2: {}, 3: {}, 4: {}, 5: {}}
+INFO 2026-05-26 13:53:29,033:      
+INFO 2026-05-26 13:53:29,033:           Aggregated ClientApp-side Evaluate Metrics:
+INFO 2026-05-26 13:53:29,033:           { 1: {'eval_loss': '7.6453e-01'},
+INFO 2026-05-26 13:53:29,033:             2: {'eval_loss': '7.6998e-01'},
+INFO 2026-05-26 13:53:29,034:             3: {'eval_loss': '7.6946e-01'},
+INFO 2026-05-26 13:53:29,034:             4: {'eval_loss': '7.6569e-01'},
+INFO 2026-05-26 13:53:29,034:             5: {'eval_loss': '7.6701e-01'}}
+INFO 2026-05-26 13:53:29,034:      
+INFO 2026-05-26 13:53:29,034:           ServerApp-side Evaluate Metrics:
+INFO 2026-05-26 13:53:29,034:           {}
+INFO 2026-05-26 13:53:29,034:      
+INFO ---------- Rounds 16 - 40
+INFO 2026-05-27 06:06:31,926:      Starting logstream for run_id `14933032375291414033`
+INFO 2026-05-27 06:06:32,754:      Start `flwr-serverapp` process
+INFO 2026-05-27 06:06:37,084:      Context: Context(run_id=14933032375291414033, node_id=1, node_config={}, state=RecordDict(
+INFO 2026-05-27 06:06:37,084:      Creating model
+INFO 2026-05-27 06:07:03,396:      Loading model weights
+INFO 2026-05-27 06:07:03,757:      Setting model weights
+INFO 2026-05-27 06:07:03,840:      Init Array Record from model state dict
+INFO 2026-05-27 06:07:04,775:      Creating strategy
+INFO 2026-05-27 06:07:04,775:      Starting strategy
+INFO 2026-05-27 06:07:04,775:      Starting CustomFedAvg strategy:
+INFO 2026-05-27 06:07:04,775:           ├── Number of rounds: 25
+INFO 2026-05-27 06:07:04,776:           ├── ArrayRecord (1236.14 MB)
+INFO 2026-05-27 06:07:04,776:           ├── ConfigRecord (train): {'lr': 0.01, 'terratorch_config_serialized': {"seed_everything":0,"trainer":{"accelerator":"auto","strategy":"auto","devices":"auto","num_nodes":1,"precision":"16-mixed","logger":{"class_path":"TensorBoardLogger","init_args":{"save_dir":"/data/trainresults","name":"crop"}},"callbacks":[{"class_path":"flowerterratorch.monitor_callback.SimpleEpochLogger","init_args":{"log_step_interval":50}},{"class_path":"LearningRateMonitor","init_args":{"logging_interval":"epoch"}}],"max_epochs":5,"check_val_every_n_epoch":1,"log_every_n_steps":10,"enable_checkpointing":false,"enable_progress_bar":false},"data":{"class_path":"terratorch.datamodules.MultiTemporalCropClassificationDataModule","init_args":{"batch_size":8,"num_workers":4,"data_root":"/data/","expand_temporal_dimension":true,"use_metadata":true,"reduce_zero_label":true,"train_transform":[{"class_path":"terratorch.datasets.transforms.FlattenTemporalIntoChannels"},{"class_path":"albumentations.D4"},{"class_path":"albumentations.pytorch.ToTensorV2"},{"class_path":"terratorch.datasets.transforms.UnflattenTemporalFromChannels","init_args":{"n_timesteps":3}}]}},"model":{"class_path":"terratorch.tasks.SemanticSegmentationTask","init_args":{"model_args":{"decoder":"FCNDecoder","backbone":"prithvi_eo_v2_300_tl","backbone_pretrained":true,"backbone_num_frames":3,"backbone_in_channels":6,"backbone_coords_encoding":["time","location"],"rescale":false,"backbone_bands":["BLUE","GREEN","RED","NIR_NARROW","SWIR_1","SWIR_2"],"decoder_channels":512,"head_channel_list":[128,64],"head_dropout":0.1,"num_classes":13},"loss":"ce","class_names":["Natural Vegetation","Forest","Corn","Soybeans","Wetlands","Developed/Barren","Open Water","Winter Wheat","Alfalfa","Fallow/Idle Cropland","Cotton","Sorghum","Other"],"class_weights":[0.386375,0.661126,0.548184,0.640482,0.876862,0.925186,3.249462,1.542289,2.175141,2.272419,3.062762,3.626097,1.198702],"ignore_index":-1,"freeze_backbone":false,"freeze_decoder":false,"model_factory":"EncoderDecoderFactory","plot_on_val":false,"tiled_inference_parameters":{"h_crop":224,"h_stride":196,"w_crop":224,"w_stride":196,"average_patches":true}}},"optimizer":{"class_path":"torch.optim.AdamW","init_args":{"lr":0.0001,"weight_decay":0.1}},"lr_scheduler":{"class_path":"ReduceLROnPlateau","init_args":{"monitor":"val/loss","factor":0.5,"patience":5}}}}
+INFO 2026-05-27 06:07:04,776:           ├── ConfigRecord (evaluate): (empty!)
+INFO 2026-05-27 06:07:04,776:           ├──> Sampling:
+INFO 2026-05-27 06:07:04,776:           │       ├──Fraction: train (1.00) | evaluate ( 1.00)
+INFO 2026-05-27 06:07:04,776:           │       ├──Minimum nodes: train (2) | evaluate (2)
+INFO 2026-05-27 06:07:04,776:           │       └──Minimum available nodes: 2
+INFO 2026-05-27 06:07:04,776:           └──> Keys in records:
+INFO 2026-05-27 06:07:04,776:                   ├── Weighted by: 'num-examples'
+INFO 2026-05-27 06:07:04,776:                   ├── ArrayRecord key: 'arrays'
+INFO 2026-05-27 06:07:04,776:                   └── ConfigRecord key: 'config'
+INFO 2026-05-27 06:07:04,776:      
+INFO 2026-05-27 06:07:04,776:      
+INFO 2026-05-27 06:07:04,776:      [ROUND 1/25]
+INFO 2026-05-27 06:07:04,778:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:17:04,125:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 06:17:07,007:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 06:17:07,011:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:18:15,883:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 06:18:15,884:           └──> Aggregated MetricRecord: {'eval_loss': 0.7629422545433044}
+INFO 2026-05-27 06:18:15,884:      New best global model found: loss=0.762942
+INFO 2026-05-27 06:18:18,201:      New best model saved to disk: /data/models/model-round_1-vloss_0.7629422545.pth
+INFO 2026-05-27 06:18:18,202:      
+INFO 2026-05-27 06:18:18,202:      [ROUND 2/25]
+INFO 2026-05-27 06:18:18,204:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:27:43,105:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 06:27:45,786:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 06:27:45,788:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:28:52,117:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 06:28:52,118:           └──> Aggregated MetricRecord: {'eval_loss': 0.7596563696861266}
+INFO 2026-05-27 06:28:52,118:      New best global model found: loss=0.759656
+INFO 2026-05-27 06:28:52,118:      Deleting best global model found: /data/models/model-round_1-vloss_0.7629422545.pth
+INFO 2026-05-27 06:28:54,690:      New best model saved to disk: /data/models/model-round_2-vloss_0.7596563697.pth
+INFO 2026-05-27 06:28:54,691:      
+INFO 2026-05-27 06:28:54,691:      [ROUND 3/25]
+INFO 2026-05-27 06:28:54,693:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:38:17,868:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 06:38:20,452:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 06:38:20,455:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:39:24,454:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 06:39:24,455:           └──> Aggregated MetricRecord: {'eval_loss': 0.772552728652954}
+INFO 2026-05-27 06:39:24,455:      
+INFO 2026-05-27 06:39:24,455:      [ROUND 4/25]
+INFO 2026-05-27 06:39:24,456:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:48:44,687:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 06:48:47,180:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 06:48:47,183:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:49:52,186:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 06:49:52,187:           └──> Aggregated MetricRecord: {'eval_loss': 0.7670951088269551}
+INFO 2026-05-27 06:49:52,190:      
+INFO 2026-05-27 06:49:52,190:      [ROUND 5/25]
+INFO 2026-05-27 06:49:52,192:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 06:59:15,393:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 06:59:18,281:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 06:59:18,283:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:00:23,973:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 07:00:23,973:           └──> Aggregated MetricRecord: {'eval_loss': 0.7760290106137593}
+INFO 2026-05-27 07:00:23,974:      
+INFO 2026-05-27 07:00:23,974:      [ROUND 6/25]
+INFO 2026-05-27 07:00:23,975:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:09:47,608:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 07:09:50,358:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 07:09:50,360:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:10:54,829:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 07:10:54,830:           └──> Aggregated MetricRecord: {'eval_loss': 0.772656222184499}
+INFO 2026-05-27 07:10:54,830:      
+INFO 2026-05-27 07:10:54,830:      [ROUND 7/25]
+INFO 2026-05-27 07:10:54,831:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:20:14,484:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 07:20:16,797:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 07:20:16,800:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:21:22,354:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 07:21:22,354:           └──> Aggregated MetricRecord: {'eval_loss': 0.7821327646573384}
+INFO 2026-05-27 07:21:22,355:      
+INFO 2026-05-27 07:21:22,355:      [ROUND 8/25]
+INFO 2026-05-27 07:21:22,357:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:30:41,717:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 07:30:44,970:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 07:30:44,973:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:31:50,562:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 07:31:50,563:           └──> Aggregated MetricRecord: {'eval_loss': 0.7801692088445027}
+INFO 2026-05-27 07:31:50,563:      
+INFO 2026-05-27 07:31:50,563:      [ROUND 9/25]
+INFO 2026-05-27 07:31:50,564:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:41:12,395:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 07:41:14,932:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 07:41:14,934:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:42:18,501:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 07:42:18,501:           └──> Aggregated MetricRecord: {'eval_loss': 0.7788112759590148}
+INFO 2026-05-27 07:42:18,501:      
+INFO 2026-05-27 07:42:18,501:      [ROUND 10/25]
+INFO 2026-05-27 07:42:18,503:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:51:43,919:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 07:51:46,469:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 07:51:46,472:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 07:52:51,724:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 07:52:51,724:           └──> Aggregated MetricRecord: {'eval_loss': 0.7904783686002095}
+INFO 2026-05-27 07:52:51,724:      
+INFO 2026-05-27 07:52:51,724:      [ROUND 11/25]
+INFO 2026-05-27 07:52:51,726:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:02:12,208:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 08:02:14,711:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 08:02:14,714:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:03:22,335:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 08:03:22,335:           └──> Aggregated MetricRecord: {'eval_loss': 0.7753987510999043}
+INFO 2026-05-27 08:03:22,336:      
+INFO 2026-05-27 08:03:22,336:      [ROUND 12/25]
+INFO 2026-05-27 08:03:22,338:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:12:41,511:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 08:12:44,286:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 08:12:44,289:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:13:47,482:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 08:13:47,483:           └──> Aggregated MetricRecord: {'eval_loss': 0.7996292114257811}
+INFO 2026-05-27 08:13:47,483:      
+INFO 2026-05-27 08:13:47,483:      [ROUND 13/25]
+INFO 2026-05-27 08:13:47,485:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:23:11,909:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 08:23:14,197:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 08:23:14,200:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:24:17,585:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 08:24:17,585:           └──> Aggregated MetricRecord: {'eval_loss': 0.7995220820109048}
+INFO 2026-05-27 08:24:17,585:      
+INFO 2026-05-27 08:24:17,585:      [ROUND 14/25]
+INFO 2026-05-27 08:24:17,588:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:33:35,794:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 08:33:38,069:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 08:33:38,073:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:34:43,798:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 08:34:43,798:           └──> Aggregated MetricRecord: {'eval_loss': 0.8076542417208352}
+INFO 2026-05-27 08:34:43,798:      
+INFO 2026-05-27 08:34:43,798:      [ROUND 15/25]
+INFO 2026-05-27 08:34:43,800:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:44:07,087:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 08:44:09,703:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 08:44:09,705:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:45:12,774:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 08:45:12,774:           └──> Aggregated MetricRecord: {'eval_loss': 0.7719739079475403}
+INFO 2026-05-27 08:45:12,774:      
+INFO 2026-05-27 08:45:12,775:      [ROUND 16/25]
+INFO 2026-05-27 08:45:12,777:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:54:33,935:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 08:54:36,429:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 08:54:36,431:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 08:55:41,027:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 08:55:41,028:           └──> Aggregated MetricRecord: {'eval_loss': 0.8077741662661233}
+INFO 2026-05-27 08:55:41,028:      
+INFO 2026-05-27 08:55:41,028:      [ROUND 17/25]
+INFO 2026-05-27 08:55:41,030:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:05:01,706:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 09:05:03,980:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 09:05:03,984:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:06:05,616:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 09:06:05,616:           └──> Aggregated MetricRecord: {'eval_loss': 0.8157731294631957}
+INFO 2026-05-27 09:06:05,616:      
+INFO 2026-05-27 09:06:05,616:      [ROUND 18/25]
+INFO 2026-05-27 09:06:05,618:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:15:29,729:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 09:15:31,922:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 09:15:31,925:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:16:33,913:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 09:16:33,913:           └──> Aggregated MetricRecord: {'eval_loss': 0.8343663811683655}
+INFO 2026-05-27 09:16:33,913:      
+INFO 2026-05-27 09:16:33,913:      [ROUND 19/25]
+INFO 2026-05-27 09:16:33,915:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:25:55,709:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 09:25:58,118:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 09:25:58,121:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:27:01,543:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 09:27:01,544:           └──> Aggregated MetricRecord: {'eval_loss': 0.8181029558181762}
+INFO 2026-05-27 09:27:01,544:      
+INFO 2026-05-27 09:27:01,544:      [ROUND 20/25]
+INFO 2026-05-27 09:27:01,546:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:36:20,411:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 09:36:22,533:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 09:36:22,535:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:37:29,913:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 09:37:29,913:           └──> Aggregated MetricRecord: {'eval_loss': 0.8372148871421814}
+INFO 2026-05-27 09:37:29,913:      
+INFO 2026-05-27 09:37:29,914:      [ROUND 21/25]
+INFO 2026-05-27 09:37:29,915:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:46:45,704:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 09:46:47,968:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 09:46:47,970:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:47:51,407:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 09:47:51,407:           └──> Aggregated MetricRecord: {'eval_loss': 0.8304284811019896}
+INFO 2026-05-27 09:47:51,407:      
+INFO 2026-05-27 09:47:51,407:      [ROUND 22/25]
+INFO 2026-05-27 09:47:51,409:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:57:11,141:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 09:57:13,242:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 09:57:13,245:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 09:58:20,831:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 09:58:20,832:           └──> Aggregated MetricRecord: {'eval_loss': 0.8184174497922261}
+INFO 2026-05-27 09:58:20,832:      
+INFO 2026-05-27 09:58:20,832:      [ROUND 23/25]
+INFO 2026-05-27 09:58:20,834:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 10:07:47,536:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 10:07:49,476:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 10:07:49,479:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 10:08:55,581:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 10:08:55,581:           └──> Aggregated MetricRecord: {'eval_loss': 0.8381356199582417}
+INFO 2026-05-27 10:08:55,581:      
+INFO 2026-05-27 10:08:55,581:      [ROUND 24/25]
+INFO 2026-05-27 10:08:55,583:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 10:18:16,927:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 10:18:18,956:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 10:18:18,959:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 10:19:24,930:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 10:19:24,931:           └──> Aggregated MetricRecord: {'eval_loss': 0.842844804128011}
+INFO 2026-05-27 10:19:24,931:      
+INFO 2026-05-27 10:19:24,931:      [ROUND 25/25]
+INFO 2026-05-27 10:19:24,933:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 10:28:43,664:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 10:28:46,007:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 10:28:46,010:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 10:29:50,470:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 10:29:50,471:           └──> Aggregated MetricRecord: {'eval_loss': 0.8571869333585103}
+INFO 2026-05-27 10:29:50,471:      
+INFO 2026-05-27 10:29:50,471:      Strategy execution finished in 15765.69s
+INFO 2026-05-27 10:29:50,471:      
+INFO 2026-05-27 10:29:50,471:      Final results:
+INFO 2026-05-27 10:29:50,471:      
+INFO 2026-05-27 10:29:50,472:           Global Arrays:
+INFO 2026-05-27 10:29:50,472:                   ArrayRecord (1236.142 MB)
+INFO 2026-05-27 10:29:50,472:      
+INFO 2026-05-27 10:29:50,472:           Aggregated ClientApp-side Train Metrics:
+INFO 2026-05-27 10:29:50,472:           { 1: {},
+INFO 2026-05-27 10:29:50,472:             2: {},
+INFO 2026-05-27 10:29:50,473:             3: {},
+INFO 2026-05-27 10:29:50,473:             4: {},
+INFO 2026-05-27 10:29:50,473:             5: {},
+INFO 2026-05-27 10:29:50,473:             6: {},
+INFO 2026-05-27 10:29:50,473:             7: {},
+INFO 2026-05-27 10:29:50,473:             8: {},
+INFO 2026-05-27 10:29:50,473:             9: {},
+INFO 2026-05-27 10:29:50,473:             10: {},
+INFO 2026-05-27 10:29:50,473:             11: {},
+INFO 2026-05-27 10:29:50,473:             12: {},
+INFO 2026-05-27 10:29:50,473:             13: {},
+INFO 2026-05-27 10:29:50,473:             14: {},
+INFO 2026-05-27 10:29:50,473:             15: {},
+INFO 2026-05-27 10:29:50,473:             16: {},
+INFO 2026-05-27 10:29:50,473:             17: {},
+INFO 2026-05-27 10:29:50,473:             18: {},
+INFO 2026-05-27 10:29:50,474:             19: {},
+INFO 2026-05-27 10:29:50,474:             20: {},
+INFO 2026-05-27 10:29:50,474:             21: {},
+INFO 2026-05-27 10:29:50,474:             22: {},
+INFO 2026-05-27 10:29:50,474:             23: {},
+INFO 2026-05-27 10:29:50,474:             24: {},
+INFO 2026-05-27 10:29:50,474:             25: {}}
+INFO 2026-05-27 10:29:50,474:      
+INFO 2026-05-27 10:29:50,474:           Aggregated ClientApp-side Evaluate Metrics:
+INFO 2026-05-27 10:29:50,474:           { 1: {'eval_loss': '7.6294e-01'},
+INFO 2026-05-27 10:29:50,474:             2: {'eval_loss': '7.5966e-01'},
+INFO 2026-05-27 10:29:50,474:             3: {'eval_loss': '7.7255e-01'},
+INFO 2026-05-27 10:29:50,474:             4: {'eval_loss': '7.6710e-01'},
+INFO 2026-05-27 10:29:50,474:             5: {'eval_loss': '7.7603e-01'},
+INFO 2026-05-27 10:29:50,474:             6: {'eval_loss': '7.7266e-01'},
+INFO 2026-05-27 10:29:50,474:             7: {'eval_loss': '7.8213e-01'},
+INFO 2026-05-27 10:29:50,474:             8: {'eval_loss': '7.8017e-01'},
+INFO 2026-05-27 10:29:50,475:             9: {'eval_loss': '7.7881e-01'},
+INFO 2026-05-27 10:29:50,475:             10: {'eval_loss': '7.9048e-01'},
+INFO 2026-05-27 10:29:50,475:             11: {'eval_loss': '7.7540e-01'},
+INFO 2026-05-27 10:29:50,475:             12: {'eval_loss': '7.9963e-01'},
+INFO 2026-05-27 10:29:50,475:             13: {'eval_loss': '7.9952e-01'},
+INFO 2026-05-27 10:29:50,475:             14: {'eval_loss': '8.0765e-01'},
+INFO 2026-05-27 10:29:50,475:             15: {'eval_loss': '7.7197e-01'},
+INFO 2026-05-27 10:29:50,475:             16: {'eval_loss': '8.0777e-01'},
+INFO 2026-05-27 10:29:50,475:             17: {'eval_loss': '8.1577e-01'},
+INFO 2026-05-27 10:29:50,475:             18: {'eval_loss': '8.3437e-01'},
+INFO 2026-05-27 10:29:50,475:             19: {'eval_loss': '8.1810e-01'},
+INFO 2026-05-27 10:29:50,475:             20: {'eval_loss': '8.3721e-01'},
+INFO 2026-05-27 10:29:50,475:             21: {'eval_loss': '8.3043e-01'},
+INFO 2026-05-27 10:29:50,475:             22: {'eval_loss': '8.1842e-01'},
+INFO 2026-05-27 10:29:50,475:             23: {'eval_loss': '8.3814e-01'},
+INFO 2026-05-27 10:29:50,475:             24: {'eval_loss': '8.4284e-01'},
+INFO 2026-05-27 10:29:50,476:             25: {'eval_loss': '8.5719e-01'}}
+INFO 2026-05-27 10:29:50,476:      
+INFO 2026-05-27 10:29:50,476:           ServerApp-side Evaluate Metrics:
+INFO 2026-05-27 10:29:50,476:           {}
+INFO 2026-05-27 10:29:50,476:      
+INFO 2026-05-27 10:29:52,678:      
+INFO ---------- Rounds 41 - 50
+INFO 2026-05-27 11:03:22,274:      Starting logstream for run_id `6804813303197175815`
+INFO 2026-05-27 11:03:23,210:      Start `flwr-serverapp` process
+INFO 2026-05-27 11:03:27,469:      Context: Context(run_id=6804813303197175815, node_id=1, node_config={}, state=RecordDict(
+INFO 2026-05-27 11:03:27,469:      Creating model
+INFO 2026-05-27 11:03:53,456:      Loading model weights
+INFO 2026-05-27 11:03:53,790:      Setting model weights
+INFO 2026-05-27 11:03:53,917:      Init Array Record from model state dict
+INFO 2026-05-27 11:03:54,788:      Creating strategy
+INFO 2026-05-27 11:03:54,788:      Starting strategy
+INFO 2026-05-27 11:03:54,788:      Starting CustomFedAvg strategy:
+INFO 2026-05-27 11:03:54,788:           ├── Number of rounds: 10
+INFO 2026-05-27 11:03:54,788:           ├── ArrayRecord (1236.14 MB)
+INFO 2026-05-27 11:03:54,788:           ├── ConfigRecord (train): {'lr': 0.01, 'terratorch_config_serialized': {"seed_everything":0,"trainer":{"accelerator":"auto","strategy":"auto","devices":"auto","num_nodes":1,"precision":"16-mixed","logger":{"class_path":"TensorBoardLogger","init_args":{"save_dir":"/data/trainresults","name":"crop"}},"callbacks":[{"class_path":"flowerterratorch.monitor_callback.SimpleEpochLogger","init_args":{"log_step_interval":50}},{"class_path":"LearningRateMonitor","init_args":{"logging_interval":"epoch"}}],"max_epochs":5,"check_val_every_n_epoch":1,"log_every_n_steps":10,"enable_checkpointing":false,"enable_progress_bar":false},"data":{"class_path":"terratorch.datamodules.MultiTemporalCropClassificationDataModule","init_args":{"batch_size":8,"num_workers":4,"data_root":"/data/","expand_temporal_dimension":true,"use_metadata":true,"reduce_zero_label":true,"train_transform":[{"class_path":"terratorch.datasets.transforms.FlattenTemporalIntoChannels"},{"class_path":"albumentations.D4"},{"class_path":"albumentations.pytorch.ToTensorV2"},{"class_path":"terratorch.datasets.transforms.UnflattenTemporalFromChannels","init_args":{"n_timesteps":3}}]}},"model":{"class_path":"terratorch.tasks.SemanticSegmentationTask","init_args":{"model_args":{"decoder":"FCNDecoder","backbone":"prithvi_eo_v2_300_tl","backbone_pretrained":true,"backbone_num_frames":3,"backbone_in_channels":6,"backbone_coords_encoding":["time","location"],"rescale":false,"backbone_bands":["BLUE","GREEN","RED","NIR_NARROW","SWIR_1","SWIR_2"],"decoder_channels":512,"head_channel_list":[128,64],"head_dropout":0.1,"num_classes":13},"loss":"ce","class_names":["Natural Vegetation","Forest","Corn","Soybeans","Wetlands","Developed/Barren","Open Water","Winter Wheat","Alfalfa","Fallow/Idle Cropland","Cotton","Sorghum","Other"],"class_weights":[0.386375,0.661126,0.548184,0.640482,0.876862,0.925186,3.249462,1.542289,2.175141,2.272419,3.062762,3.626097,1.198702],"ignore_index":-1,"freeze_backbone":false,"freeze_decoder":false,"model_factory":"EncoderDecoderFactory","plot_on_val":false,"tiled_inference_parameters":{"h_crop":224,"h_stride":196,"w_crop":224,"w_stride":196,"average_patches":true}}},"optimizer":{"class_path":"torch.optim.AdamW","init_args":{"lr":0.0001,"weight_decay":0.1}},"lr_scheduler":{"class_path":"ReduceLROnPlateau","init_args":{"monitor":"val/loss","factor":0.5,"patience":5}}}}
+INFO 2026-05-27 11:03:54,789:           ├── ConfigRecord (evaluate): (empty!)
+INFO 2026-05-27 11:03:54,789:           ├──> Sampling:
+INFO 2026-05-27 11:03:54,789:           │       ├──Fraction: train (1.00) | evaluate ( 1.00)
+INFO 2026-05-27 11:03:54,789:           │       ├──Minimum nodes: train (2) | evaluate (2)
+INFO 2026-05-27 11:03:54,789:           │       └──Minimum available nodes: 2
+INFO 2026-05-27 11:03:54,789:           └──> Keys in records:
+INFO 2026-05-27 11:03:54,789:                   ├── Weighted by: 'num-examples'
+INFO 2026-05-27 11:03:54,789:                   ├── ArrayRecord key: 'arrays'
+INFO 2026-05-27 11:03:54,789:                   └── ConfigRecord key: 'config'
+INFO 2026-05-27 11:03:54,789:      
+INFO 2026-05-27 11:03:54,789:      
+INFO 2026-05-27 11:03:54,789:      [ROUND 1/10]
+INFO 2026-05-27 11:03:54,791:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:13:52,465:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 11:13:55,048:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 11:13:55,051:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:15:01,471:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 11:15:01,471:           └──> Aggregated MetricRecord: {'eval_loss': 0.8662042419115702}
+INFO 2026-05-27 11:15:01,472:      New best global model found: loss=0.866204
+INFO 2026-05-27 11:15:03,956:      New best model saved to disk: /data/models/model-round_1-vloss_0.8662042419.pth
+INFO 2026-05-27 11:15:03,956:      
+INFO 2026-05-27 11:15:03,956:      [ROUND 2/10]
+INFO 2026-05-27 11:15:03,959:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:24:22,111:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 11:24:24,456:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 11:24:24,459:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:25:30,799:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 11:25:30,799:           └──> Aggregated MetricRecord: {'eval_loss': 0.8642498056093851}
+INFO 2026-05-27 11:25:30,799:      New best global model found: loss=0.864250
+INFO 2026-05-27 11:25:30,799:      Deleting best global model found: /data/models/model-round_1-vloss_0.8662042419.pth
+INFO 2026-05-27 11:25:33,395:      New best model saved to disk: /data/models/model-round_2-vloss_0.8642498056.pth
+INFO 2026-05-27 11:25:33,395:      
+INFO 2026-05-27 11:25:33,395:      [ROUND 3/10]
+INFO 2026-05-27 11:25:33,398:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:34:50,389:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 11:34:52,435:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 11:34:52,438:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:35:55,322:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 11:35:55,322:           └──> Aggregated MetricRecord: {'eval_loss': 0.8683649897575378}
+INFO 2026-05-27 11:35:55,322:      
+INFO 2026-05-27 11:35:55,322:      [ROUND 4/10]
+INFO 2026-05-27 11:35:55,324:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:45:14,980:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 11:45:17,328:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 11:45:17,331:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:46:21,074:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 11:46:21,074:           └──> Aggregated MetricRecord: {'eval_loss': 0.8686770995457966}
+INFO 2026-05-27 11:46:21,074:      
+INFO 2026-05-27 11:46:21,074:      [ROUND 5/10]
+INFO 2026-05-27 11:46:21,076:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:55:44,298:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 11:55:46,883:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 11:55:46,886:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 11:56:51,928:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 11:56:51,929:           └──> Aggregated MetricRecord: {'eval_loss': 0.8875812490781148}
+INFO 2026-05-27 11:56:51,929:      
+INFO 2026-05-27 11:56:51,929:      [ROUND 6/10]
+INFO 2026-05-27 11:56:51,930:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:06:14,998:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 12:06:18,203:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 12:06:18,206:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:07:22,194:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 12:07:22,195:           └──> Aggregated MetricRecord: {'eval_loss': 0.8951986034711201}
+INFO 2026-05-27 12:07:22,195:      
+INFO 2026-05-27 12:07:22,195:      [ROUND 7/10]
+INFO 2026-05-27 12:07:22,197:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:16:41,869:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 12:16:44,573:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 12:16:44,575:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:17:50,515:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 12:17:50,516:           └──> Aggregated MetricRecord: {'eval_loss': 0.9022102157274882}
+INFO 2026-05-27 12:17:50,516:      
+INFO 2026-05-27 12:17:50,516:      [ROUND 8/10]
+INFO 2026-05-27 12:17:50,518:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:27:11,730:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 12:27:14,212:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 12:27:14,216:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:28:17,820:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 12:28:17,821:           └──> Aggregated MetricRecord: {'eval_loss': 0.8990560968716939}
+INFO 2026-05-27 12:28:17,821:      
+INFO 2026-05-27 12:28:17,821:      [ROUND 9/10]
+INFO 2026-05-27 12:28:17,822:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:37:54,746:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 12:37:57,816:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 12:37:57,825:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:39:19,290:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 12:39:19,291:           └──> Aggregated MetricRecord: {'eval_loss': 0.8978936870892842}
+INFO 2026-05-27 12:39:19,291:      
+INFO 2026-05-27 12:39:19,291:      [ROUND 10/10]
+INFO 2026-05-27 12:39:19,293:      configure_train: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:49:20,415:      aggregate_train: Received 3 results and 0 failures
+INFO 2026-05-27 12:49:23,017:           └──> Aggregated MetricRecord: {}
+INFO 2026-05-27 12:49:23,020:      configure_evaluate: Sampled 3 nodes (out of 3)
+INFO 2026-05-27 12:50:43,598:      aggregate_evaluate: Received 3 results and 0 failures
+INFO 2026-05-27 12:50:43,598:           └──> Aggregated MetricRecord: {'eval_loss': 0.9269310434659321}
+INFO 2026-05-27 12:50:43,598:      
+INFO 2026-05-27 12:50:43,598:      Strategy execution finished in 6408.81s
+INFO 2026-05-27 12:50:43,598:      
+INFO 2026-05-27 12:50:43,599:      Final results:
+INFO 2026-05-27 12:50:43,599:      
+INFO 2026-05-27 12:50:43,599:           Global Arrays:
+INFO 2026-05-27 12:50:43,599:                   ArrayRecord (1236.142 MB)
+INFO 2026-05-27 12:50:43,599:      
+INFO 2026-05-27 12:50:43,600:           Aggregated ClientApp-side Train Metrics:
+INFO 2026-05-27 12:50:43,600:           {1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}, 7: {}, 8: {}, 9: {}, 10: {}}
+INFO 2026-05-27 12:50:43,600:      
+INFO 2026-05-27 12:50:43,600:           Aggregated ClientApp-side Evaluate Metrics:
+INFO 2026-05-27 12:50:43,600:           { 1: {'eval_loss': '8.6620e-01'},
+INFO 2026-05-27 12:50:43,600:             2: {'eval_loss': '8.6425e-01'},
+INFO 2026-05-27 12:50:43,600:             3: {'eval_loss': '8.6836e-01'},
+INFO 2026-05-27 12:50:43,600:             4: {'eval_loss': '8.6868e-01'},
+INFO 2026-05-27 12:50:43,600:             5: {'eval_loss': '8.8758e-01'},
+INFO 2026-05-27 12:50:43,600:             6: {'eval_loss': '8.9520e-01'},
+INFO 2026-05-27 12:50:43,600:             7: {'eval_loss': '9.0221e-01'},
+INFO 2026-05-27 12:50:43,600:             8: {'eval_loss': '8.9906e-01'},
+INFO 2026-05-27 12:50:43,600:             9: {'eval_loss': '8.9789e-01'},
+INFO 2026-05-27 12:50:43,600:             10: {'eval_loss': '9.2693e-01'}}
+INFO 2026-05-27 12:50:43,600:      
+INFO 2026-05-27 12:50:43,600:           ServerApp-side Evaluate Metrics:
+INFO 2026-05-27 12:50:43,600:           {}
+INFO 2026-05-27 12:50:43,601:      
