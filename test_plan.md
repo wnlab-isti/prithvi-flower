@@ -9,4 +9,4 @@
 | FCNDecoder    | 3          | 5           | <span style="color:green;">DONE (50 rounds)</span> |
 | FCNDecoder    | 5          | 1           | <span style="color:green;">DONE (50 rounds)</span> |
 | FCNDecoder    | 5          | 3           | <span style="color:green;">DONE (50 rounds)</span> |
-| FCNDecoder    | 5          | 5           | <span style="color:orange;">RUNNNG</span>          |
+| FCNDecoder    | 5          | 5           | <span style="color:green;">DONE (50 rounds)</span>          |
