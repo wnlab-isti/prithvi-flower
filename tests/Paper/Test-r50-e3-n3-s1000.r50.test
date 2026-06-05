@@ -1,0 +1,59 @@
+paolobaronti@ff9103ac1abd:~/flowerterratorch$ terratorch test --config /data/terratorch-config_v124.yaml --ckpt_path /data/Test-r50-e3-n3-s1000-model-round_50-final.pth 
+Seed set to 0
+2026-06-05 08:04:42,177 - INFO - HTTP Request: HEAD https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL/resolve/main/Prithvi_EO_V2_300M_TL.pt "HTTP/1.1 302 Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-05 08:04:42,177 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-05 08:04:43,011 - INFO - Loaded weights for HLSBands.BLUE in position 0 of patch embed
+2026-06-05 08:04:43,012 - INFO - Loaded weights for HLSBands.GREEN in position 1 of patch embed
+2026-06-05 08:04:43,012 - INFO - Loaded weights for HLSBands.RED in position 2 of patch embed
+2026-06-05 08:04:43,012 - INFO - Loaded weights for HLSBands.NIR_NARROW in position 3 of patch embed
+2026-06-05 08:04:43,013 - INFO - Loaded weights for HLSBands.SWIR_1 in position 4 of patch embed
+2026-06-05 08:04:43,013 - INFO - Loaded weights for HLSBands.SWIR_2 in position 5 of patch embed
+/home/paolobaronti/.venv/lib/python3.12/site-packages/lightning/pytorch/cli.py:734: `SemanticSegmentationTask.configure_optimizers` will be overridden by `MyLightningCLI.configure_optimizers`.
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Restoring states from the checkpoint path at /data/Test-r50-e3-n3-s1000-model-round_50-final.pth
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loaded model weights from the checkpoint at /data/Test-r50-e3-n3-s1000-model-round_50-final.pth
+2026-06-05 08:04:46,170 - INFO - Start test Epoch 0
+2026-06-05 08:05:01,924 - INFO - Test Epoch 0 - Step 50/97
+2026-06-05 08:05:15,331 - INFO - End Test Epoch 0
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃               Test metric                ┃               DataLoader 0               ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│              test/Accuracy               │            0.7486303448677063            │
+│            test/Boundary_mIoU            │           0.48505616188049316            │
+│       test/Class_Accuracy_Alfalfa        │            0.7690869569778442            │
+│         test/Class_Accuracy_Corn         │            0.8172798752784729            │
+│        test/Class_Accuracy_Cotton        │            0.7517494559288025            │
+│   test/Class_Accuracy_Developed/Barren   │            0.7727074027061462            │
+│ test/Class_Accuracy_Fallow/Idle Cropland │            0.664738655090332             │
+│        test/Class_Accuracy_Forest        │            0.7151197195053101            │
+│  test/Class_Accuracy_Natural Vegetation  │            0.611900806427002             │
+│      test/Class_Accuracy_Open Water      │            0.9253333806991577            │
+│        test/Class_Accuracy_Other         │            0.668340802192688             │
+│       test/Class_Accuracy_Sorghum        │            0.7412863969802856            │
+│       test/Class_Accuracy_Soybeans       │            0.7978793382644653            │
+│       test/Class_Accuracy_Wetlands       │            0.7271975874900818            │
+│     test/Class_Accuracy_Winter Wheat     │            0.7695738673210144            │
+│              test/F1_Score               │            0.7148736715316772            │
+│             test/IoU_Alfalfa             │            0.4251004755496979            │
+│              test/IoU_Corn               │            0.7257460951805115            │
+│             test/IoU_Cotton              │            0.4797331690788269            │
+│        test/IoU_Developed/Barren         │            0.5643494725227356            │
+│      test/IoU_Fallow/Idle Cropland       │            0.4423926770687103            │
+│             test/IoU_Forest              │            0.5676224231719971            │
+│       test/IoU_Natural Vegetation        │            0.5306180119514465            │
+│           test/IoU_Open Water            │            0.7240096926689148            │
+│              test/IoU_Other              │            0.5265837907791138            │
+│             test/IoU_Sorghum             │           0.47282418608665466            │
+│            test/IoU_Soybeans             │            0.6922375559806824            │
+│            test/IoU_Wetlands             │            0.5320690870285034            │
+│          test/IoU_Winter Wheat           │            0.6263605952262878            │
+│           test/Pixel_Accuracy            │            0.7335344552993774            │
+│                test/loss                 │            0.8022717237472534            │
+│                test/mIoU                 │            0.562280535697937             │
+│             test/mIoU_Micro              │            0.5791981220245361            │
+└──────────────────────────────────────────┴──────────────────────────────────────────┘
