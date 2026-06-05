@@ -21,10 +21,10 @@ data:
         y-column: 'Loss'
         color: 'green'
     
-    #'FL-TT 5 epochs': 
-        #file: 'Test-r50-e5-n2-s1500.loss.csv'
-        #x-column: 'Round'
-        #y-column: 'Loss'
-        #color: 'orange'
+    'FL-TT 5 epochs': 
+        file: 'Test-r50-e5-n5.loss.csv'
+        x-column: 'Round'
+        y-column: 'Loss'
+        color: 'orange'
  
 output: 'n5.svg'
