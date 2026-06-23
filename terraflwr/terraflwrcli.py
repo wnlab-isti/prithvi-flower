@@ -9,4 +9,4 @@ def main():
 
         return
 
-    print(f"Unknown command: {sys.argv[1]}. Supported commands: train")
+    print(f"Unknown command: {sys.argv[1]}. Supported commands: federated_training")
