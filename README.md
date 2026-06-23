@@ -1,3 +1,7 @@
+cd prithvi-flower/
+python -m terraflwr federated_training --output-file-path /home/ec2-user/model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml
+
+
 ## Testing Flower with Superlink, Supernodes, and Superexec plugins in Docker
 
 From project prithvi-flower/agbm folder run:
