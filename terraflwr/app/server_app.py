@@ -243,8 +243,6 @@ def main(grid: Grid, context: Context) -> None:
     log(INFO, f"Creating model")
     global_model = create_model(serialized_config=serialized_config)
 
-    log(INFO, f"Model created")
-
     initial_model_file = Path('/Data/models/model-initial.pth')
     if initial_model_file.is_file():
         log(INFO, "Loading model weights")

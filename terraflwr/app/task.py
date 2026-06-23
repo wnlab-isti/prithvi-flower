@@ -45,7 +45,6 @@ def _get_cli(serialized_config: str):
 def create_model(serialized_config: str):
     cli = _get_cli(serialized_config=serialized_config)
     model = cli.model
-    print("Created CLI")
     # Clean up CLI to free memory
     del cli
     gc.collect()
