@@ -1,0 +1,42 @@
+# =====================================================================
+# For a full TOML configuration guide, check the Flower docs:
+# https://flower.ai/docs/framework/how-to-configure-pyproject-toml.html
+# =====================================================================
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "terraflwr"
+version = "1.0.0"
+description = ""
+license = "Apache-2.0"
+# Dependencies for your Flower App
+dependencies = [
+    "flwr[simulation]==1.28.0",
+    "flwr_datasets[vision]==0.6.0",
+    "terratorch==1.2.4"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "pbaronti"
+
+# Point to your ServerApp and ClientApp objects
+[tool.flwr.app.components]
+serverapp = "terraflwr.app.server_app:app"
+clientapp = "terraflwr.app.client_app:app"
+
+# Custom config values accessible via `context.run_config`
+[tool.flwr.app.config]
+num-server-rounds = 50
+fraction-train = 1
+fraction-evaluate = 1
+local-epochs = 1
+lr = 0.01
+terratorch_config_serialized = ""
+output_file_path = ""
+
