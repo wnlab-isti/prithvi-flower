@@ -4,7 +4,7 @@ from flwr.cli.run import run
 from terraflwr.utils.terratorch_serializer import serialize
 
 
-def main():
+def cmdline_launch_federated_training(cmdlineargs):
     parser = argparse.ArgumentParser(description="Launch federated training")
     parser.add_argument(
         "--terratorch-config",
@@ -19,19 +19,19 @@ def main():
         required=True,
         help="Path to the model weights file",
     )
-    args = parser.parse_args()
 
+    args, _ = parser.parse_known_args(args=cmdlineargs[2:])
+
+    launch_federated_training(terratorch_config_file_path=args.terratorch_config, output_file_path=args.output_file_path)
+
+
+def launch_federated_training(terratorch_config_file_path, output_file_path):
     # Serialize the configuration file
-    serialized_config = serialize(args.terratorch_config)
-    run_config_overrides = [f"terratorch_config_serialized='{str(serialized_config)}'", f"output_file_path='{args.output_file_path}'"]
+    serialized_config = serialize(terratorch_config_file_path)
+    run_config_overrides = [f"terratorch_config_serialized='{str(serialized_config)}'", f"output_file_path='{output_file_path}'"]
 
     run(
         superlink="local-deployment",
-        #federation="remote-federation",
         stream=True,
         run_config_overrides=run_config_overrides
     )
-
-
-if __name__ == "__main__":
-    main()
