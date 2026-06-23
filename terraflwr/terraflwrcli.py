@@ -4,7 +4,7 @@ from terraflwr.launch.launch_federated_training import cmdline_launch_federated_
 
 
 def main():
-    if sys.argv[1] == "train":
+    if sys.argv[1] == "federated_training":
         cmdline_launch_federated_training(sys.argv)
 
         return
