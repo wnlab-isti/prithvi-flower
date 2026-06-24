@@ -5,6 +5,7 @@ datapath=""
 username=""
 userid=""
 groupid=""
+gpus=()
 
 usage() {
   echo "Syntax: $0 [options] <Data path>"
@@ -12,6 +13,7 @@ usage() {
   echo "  --username <username>   (default: empty)"
   echo "  --userid <userid>       (default: empty)"
   echo "  --groupid <groupid>     (default: empty)"
+  echo "  --gpu <gpu>             (can be specified multiple times, e.g., 'all' or '\"device=0\"')"
   exit 1
 }
 
@@ -20,6 +22,7 @@ while [[ "$#" -gt 0 ]]; do
         --username) username="$2"; shift ;;
         --userid) userid="$2"; shift ;;
         --groupid) groupid="$2"; shift ;;
+        --gpu) gpus+=("$2"); shift ;;
         -h|--help) usage ;;
         *) 
             if [ -z "$datapath" ]; then
@@ -121,7 +124,13 @@ docker run --rm \
 
 #Start SuperExec Client 1
 
+gpu_arg_1=""
+if [ ${#gpus[@]} -gt 0 ]; then
+    gpu_arg_1="--gpus ${gpus[0]}"
+fi
+
 docker run --rm \
+    ${gpu_arg_1} \
     --network flwr-network \
     -v ${datapath}/Node-01:/data \
     --name superexec-clientapp-1 \
@@ -132,7 +141,15 @@ docker run --rm \
     --appio-api-address supernode-1:9094
 
 #Start SuperExec Client 2
+gpu_arg_2=""
+if [ ${#gpus[@]} -gt 1 ]; then
+    gpu_arg_2="--gpus ${gpus[1]}"
+elif [ ${#gpus[@]} -eq 1 ]; then
+    gpu_arg_2="--gpus ${gpus[0]}"
+fi
+
 docker run --rm \
+    ${gpu_arg_2} \
     --network flwr-network \
     -v ${datapath}/Node-02:/data \
     --name superexec-clientapp-2 \
