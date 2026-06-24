@@ -21,7 +21,7 @@ docker container run --rm \
     -p 9091:9091 \
     -p 9092:9092 \
     -p 9093:9093 \
-    -v ${datapath}/Node-00:/Data \
+    -v ${datapath}/Node-00:/data \
     --detach \
     --name "superlink" \
     flwr/superlink:1.28.0 \
@@ -34,7 +34,7 @@ sleep 10
 # Start supernode 1
 docker container run --rm \
     --network flwr-network \
-    -v ${datapath}/Node-01:/Data \
+    -v ${datapath}/Node-01:/data \
     --detach \
     --name "supernode-1" \
     flwr/supernode:1.28.0 \
@@ -49,7 +49,7 @@ sleep 10
 # Start supernode 2
 docker container run --rm \
     --network flwr-network \
-    -v ${datapath}/Node-02:/Data \
+    -v ${datapath}/Node-02:/data \
     --detach \
     --name "supernode-2" \
     flwr/supernode:1.28.0 \
