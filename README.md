@@ -1,3 +1,9 @@
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/
+
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --username $(id -nu) --userid $(id -u) --groupid $(id -g)
+
+
+
 cd prithvi-flower/
 python -m terraflwr federated_training --output-file-path /home/ec2-user/model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml
 

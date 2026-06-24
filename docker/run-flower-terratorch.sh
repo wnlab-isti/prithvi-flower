@@ -1,16 +1,64 @@
 #!/bin/bash
 
-if [ "$#" -ne 1 ]
-then
-  echo "Syntax $0 <Data path>"
+# Default values
+datapath=""
+username=""
+userid=""
+groupid=""
+
+usage() {
+  echo "Syntax: $0 [options] <Data path>"
+  echo "Options:"
+  echo "  --username <username>   (default: empty)"
+  echo "  --userid <userid>       (default: empty)"
+  echo "  --groupid <groupid>     (default: empty)"
   exit 1
+}
+
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        --username) username="$2"; shift ;;
+        --userid) userid="$2"; shift ;;
+        --groupid) groupid="$2"; shift ;;
+        -h|--help) usage ;;
+        *) 
+            if [ -z "$datapath" ]; then
+                datapath="$1"
+            else
+                echo "Unknown parameter passed: $1"
+                usage
+            fi
+            ;;
+    esac
+    shift
+done
+
+if [ -z "$datapath" ]; then
+  echo "Error: Data path is required."
+  usage
 fi
 
-datapath=$1
-echo "Data path = $1"
+echo "Data path = $datapath"
+echo "Username = $username"
+echo "User ID = $userid"
+echo "Group ID = $groupid"
 
 
-superexecimage="terraflwr-se:1"
+
+# Build flower image
+build_args=""
+if [ -n "$userid" ]; then build_args="$build_args --build-arg userid=${userid}"; fi
+if [ -n "$groupid" ]; then build_args="$build_args --build-arg groupid=${groupid}"; fi
+if [ -n "$username" ]; then build_args="$build_args --build-arg username=${username}"; fi
+
+image_tag="terraflwr-superexec:v1"
+if [ -n "$username" ]; then
+    image_tag="${username}/${image_tag}"
+fi
+
+build_cmd="docker build -t ${image_tag} --platform linux/amd64 ${build_args} -f ./Dockerfile-terraflwr-superexec ."
+echo "Running: $build_cmd"
+$build_cmd
 
 # Create flwr network
 docker network create --driver bridge flwr-network    
@@ -65,7 +113,7 @@ docker run --rm \
     -v ${datapath}/Node-00:/data \
     --name superexec-serverapp \
     --detach \
-    ${superexecimage} \
+    ${image_tag} \
     --insecure \
     --plugin-type serverapp \
     --appio-api-address superlink:9091
@@ -78,7 +126,7 @@ docker run --rm \
     -v ${datapath}/Node-01:/data \
     --name superexec-clientapp-1 \
     --detach \
-    ${superexecimage} \
+    ${image_tag} \
     --insecure \
     --plugin-type clientapp \
     --appio-api-address supernode-1:9094
@@ -89,20 +137,29 @@ docker run --rm \
     -v ${datapath}/Node-02:/data \
     --name superexec-clientapp-2 \
     --detach \
-    ${superexecimage} \
+    ${image_tag} \
     --insecure \
     --plugin-type clientapp \
     --appio-api-address supernode-2:9094
 
 
 # Start control
+#user_arg=""
+#if [ -n "$userid" ] && [ -n "$groupid" ]; then user_arg="--user ${userid}:${groupid}"; fi
+#
+#control_name="control"
+#if [ -n "$username" ]; then control_name="${username}-control"; fi
+#
+#control_image="flower-terratorch-control:v1"
+#if [ -n "$username" ]; then control_image="${username}/${control_image}"; fi
+#
 #docker container run  --rm \
-#    --user $(id -u):$(id -g) \
+#    ${user_arg} \
 #    --network flwr-network \
 #    --detach \
-#    --name "$(id -nu)-control" \
+#    --name "${control_name}" \
 #    --entrypoint python \
-#    "$(id -nu)/flower-terratorch-control:v1" \
+#    "${control_image}" \
 #    launch_federated_training.py --terratorch-config=./multicrop.yaml --output-file-path /Data/models/model-final.pt
     
     
