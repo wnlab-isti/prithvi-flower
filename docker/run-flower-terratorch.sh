@@ -89,7 +89,6 @@ docker container run --rm \
     flwr/supernode:1.28.0 \
     --insecure \
     --superlink superlink:9092 \
-    --node-config "partition-id=0 num-partitions=2" \
     --clientappio-api-address 0.0.0.0:9094 \
     --isolation process
 
@@ -103,7 +102,6 @@ docker container run --rm \
     flwr/supernode:1.28.0 \
     --insecure \
     --superlink superlink:9092 \
-    --node-config "partition-id=1 num-partitions=2" \
     --clientappio-api-address 0.0.0.0:9094 \
     --isolation process
 
