@@ -10,7 +10,7 @@ datapath=$1
 echo "Data path = $1"
 
 
-superexecimage=""
+superexecimage="terraflwr-se:1"
 
 # Create flwr network
 docker network create --driver bridge flwr-network    
@@ -30,7 +30,6 @@ sleep 10
 
 # Start supernode 1
 docker container run --rm \
-#    --gpus '"device=5"' --runtime nvidia \
     --network flwr-network \
     -v ${datapath}/Node-01:/Data \
     --detach \
@@ -46,7 +45,6 @@ sleep 10
 
 # Start supernode 2
 docker container run --rm \
-#    --gpus '"device=5"' --runtime nvidia \
     --network flwr-network \
     -v ${datapath}/Node-02:/Data \
     --detach \

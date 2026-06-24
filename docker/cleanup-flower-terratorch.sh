@@ -1,20 +1,22 @@
 #!/bin/bash
 
-
 # Stop superlink
-docker container stop "$(id -nu)-superlink"
+docker container stop "superlink"
 
 # Stop supernode1
-docker container stop "$(id -nu)-supernode1"
+docker container stop "supernode-1"
 
 # Stop supernode2
-docker container stop "$(id -nu)-supernode2"
+docker container stop "supernode-2"
 
-# Stop supernode3
-docker container stop "$(id -nu)-supernode3"
+# Stop Server SuperExec
+docker container stop "superexec-serverapp"
 
-# Stop control
-docker container stop "$(id -nu)-control" 
+# Stop Client 1 SuperExec
+docker stop "superexec-clientapp-1"
+
+# Stop Client 2 SuperExec
+docker stop "superexec-clientapp-2"
 
 # Remove flwr-network
 docker network remove flwr-network
