@@ -11,8 +11,10 @@ RUN apt install -y bash
 RUN apt install -y libexpat1
 # Create user and group
 #RUN printf "%d - %d"  ${userid} ${groupid}
-RUN groupadd -g ${groupid} ${username}
-RUN useradd  -u ${userid} -g ${username} -ms /bin/bash ${username}
+#RUN groupadd -g ${groupid} ${username}
+#RUN useradd  -u ${userid} -g ${username} -ms /bin/bash ${username}
+RUN getent group ${groupid} || groupadd -g ${groupid} ${username}
+RUN useradd -o -u ${userid} -g ${groupid} -ms /bin/bash ${username}
 
 WORKDIR /app
 # Switch to user
