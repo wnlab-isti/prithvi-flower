@@ -18,6 +18,7 @@ docker network create --driver bridge flwr-network
 # Start superlink
 docker container run --rm \
     --network flwr-network \
+    -p 9091:9091 \
     -p 9092:9092 \
     -p 9093:9093 \
     -v ${datapath}/Node-00:/Data \
