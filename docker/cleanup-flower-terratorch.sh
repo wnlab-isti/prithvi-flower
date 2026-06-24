@@ -9,6 +9,8 @@ docker container stop "supernode-1"
 # Stop supernode2
 docker container stop "supernode-2"
 
+docker container stop "supernode-3"
+
 # Stop Server SuperExec
 docker container stop "superexec-serverapp"
 
@@ -17,6 +19,8 @@ docker stop "superexec-clientapp-1"
 
 # Stop Client 2 SuperExec
 docker stop "superexec-clientapp-2"
+
+docker stop "superexec-clientapp-3"
 
 # Remove flwr-network
 docker network remove flwr-network
