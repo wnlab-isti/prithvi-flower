@@ -1,0 +1,34 @@
+FROM flwr/superexec:1.28.0
+
+USER root
+
+ARG userid=1100
+ARG groupid=1100
+ARG username=terraflwr
+
+RUN apt update
+RUN apt install -y bash
+
+# Create user and group
+#RUN printf "%d - %d"  ${userid} ${groupid}
+RUN groupadd -g ${groupid} ${username}
+RUN useradd  -u ${userid} -g ${username} -ms /bin/bash ${username}
+
+WORKDIR /app
+# Switch to user
+
+
+
+
+#RUN pip install --upgrade pip
+RUN pip install "torchvision==0.24.1"
+RUN pip install "terratorch==1.2.4"
+
+#ENV FLWR_LOG_LEVEL=DEBUG
+#ENV FLWR_HOME=./deploy
+
+#COPY pyproject.toml .
+#RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
+#   && python -m pip install -U --no-cache-dir .
+USER ${username}
+ENTRYPOINT ["flower-superexec"]
