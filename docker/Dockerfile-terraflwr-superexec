@@ -30,5 +30,7 @@ RUN pip install "terratorch==1.2.4"
 #COPY pyproject.toml .
 #RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
 #   && python -m pip install -U --no-cache-dir .
+
+RUN chown -R ${username}:${username} /app
 USER ${username}
 ENTRYPOINT ["flower-superexec"]
