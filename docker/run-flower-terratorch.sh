@@ -7,6 +7,7 @@ userid=""
 groupid=""
 gpus=()
 num_clients=2
+runtime=""
 
 usage() {
   echo "Syntax: $0 [options] <Data path>"
@@ -15,6 +16,7 @@ usage() {
   echo "  --userid <userid>       (default: empty)"
   echo "  --groupid <groupid>     (default: empty)"
   echo "  --gpu <gpu>             (can be specified multiple times, e.g., 'all' or '\"device=0\"')"
+  echo "  --runtime <runtime>     (e.g., 'nvidia')"
   echo "  --clients <number>      (default: 2)"
   exit 1
 }
@@ -26,6 +28,7 @@ while [[ "$#" -gt 0 ]]; do
         --groupid) groupid="$2"; shift ;;
         --gpu) gpus+=("$2"); shift ;;
         --clients) num_clients="$2"; shift ;;
+        --runtime) runtime="$2"; shift ;;
         -h|--help) usage ;;
         *) 
             if [ -z "$datapath" ]; then
@@ -116,15 +119,20 @@ docker run --rm \
 for i in $(seq 1 $num_clients); do
     echo "Starting SuperExec Client $i"
     gpu_arg=""
+    runtime_arg=""
     if [ ${#gpus[@]} -gt 0 ]; then
         gpu_idx=$(( (i - 1) % ${#gpus[@]} ))
         gpu_arg="--gpus ${gpus[$gpu_idx]}"
+        if [ -n "$runtime" ]; then
+            runtime_arg="--runtime $runtime"
+        fi
     fi
     
     node_dir=$(printf "Node-%02d" $i)
 
     docker run --rm \
         ${gpu_arg} \
+        ${runtime_arg} \
         --network flwr-network \
         -v ${datapath}/${node_dir}:/data \
         --name superexec-clientapp-$i \

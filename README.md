@@ -2,7 +2,7 @@
 
 /bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --username $(id -nu) --userid $(id -u) --groupid $(id -g)
 
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --gpu '"device=0"' --gpu '"device=1"'
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --gpu '"device=0"' --gpu '"device=1"' --runtime nvidia
 
 /bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --clients 3
 
