@@ -75,13 +75,27 @@ if [ -n "$username" ]; then
 fi
 
 build_cmd="docker build --target terraflwr-superexec -t ${image_tag} --platform linux/amd64 ${build_args} -f ${dockerfile} ${dockercontext}"
+echo ""
 echo "Running: $build_cmd"
-$build_cmd
+eval $build_cmd
+
+controller_image_tag="terraflwr-controller:v1"
+if [ -n "$username" ]; then
+    controller_image_tag="${username}/${controller_image_tag}"
+fi
+
+controller_build_cmd="docker build -t ${controller_image_tag} --platform linux/amd64 ${build_args} -f ${dockerfile} ${dockercontext}"
+echo ""
+echo "Running: $controller_build_cmd"
+eval $controller_build_cmd
+
 
 # Create flwr network
 docker network create --driver bridge flwr-network    
     
 # Start superlink
+echo ""
+echo "Starting Superlink"
 docker container run --rm \
     --network flwr-network \
     -p 9091:9091 \
@@ -98,6 +112,7 @@ sleep 10
 
 # Start supernodes
 for i in $(seq 1 $num_clients); do
+    echo ""
     echo "Starting supernode $i"
     docker container run --rm \
         --network flwr-network \
@@ -113,6 +128,8 @@ for i in $(seq 1 $num_clients); do
 done
 
 #Start SuperExec Server
+echo ""
+echo "Starting SuperExec Server"
 docker run --rm \
     --network flwr-network \
     -v ${datapath}/Node-00:/data \
@@ -126,6 +143,7 @@ docker run --rm \
 
 # Start SuperExec Clients
 for i in $(seq 1 $num_clients); do
+    echo ""
     echo "Starting SuperExec Client $i"
     gpu_arg=""
     runtime_arg=""
@@ -154,24 +172,15 @@ for i in $(seq 1 $num_clients); do
     sleep 10
 done
 
+echo ""
+echo "Waiting 60 seconds for starting control"
 
+sleep 60
 # Start control
-#user_arg=""
-#if [ -n "$userid" ] && [ -n "$groupid" ]; then user_arg="--user ${userid}:${groupid}"; fi
-#
-#control_name="control"
-#if [ -n "$username" ]; then control_name="${username}-control"; fi
-#
-#control_image="flower-terratorch-control:v1"
-#if [ -n "$username" ]; then control_image="${username}/${control_image}"; fi
-#
-#docker container run  --rm \
-#    ${user_arg} \
-#    --network flwr-network \
-#    --detach \
-#    --name "${control_name}" \
-#    --entrypoint python \
-#    "${control_image}" \
-#    launch_federated_training.py --terratorch-config=./multicrop.yaml --output-file-path /Data/models/model-final.pt
-    
-    
+echo ""
+echo "Starting Control"
+docker container run  --rm \
+    --network flwr-network \
+    --name "terraflwr-control" \
+    "${controller_image_tag}" \
+    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml

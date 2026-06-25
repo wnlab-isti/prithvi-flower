@@ -21,11 +21,6 @@ RUN getent group ${groupid} || groupadd -g ${groupid} ${username}
 RUN useradd -o -u ${userid} -g ${groupid} -ms /bin/bash ${username}
 
 WORKDIR /app
-# Switch to user
-
-
-
-
 #RUN pip install --upgrade pip
 RUN pip install "torchvision==0.24.1"
 RUN pip install "terratorch==1.2.4"
@@ -47,8 +42,16 @@ ENTRYPOINT ["flower-superexec"]
 
 FROM terraflwr-superexec AS terraflwr-superexec-controller
 
-COPY pyproject.toml .
-RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
-   && python -m pip install -U --no-cache-dir . \
+RUN mkdir /home/${username}/code
+WORKDIR /home/${username}/code
 
-ENTRYPOINT ["flower-superexec"]
+COPY ./terraflwr ./terraflwr
+COPY ./examples ./examples
+COPY ./pyproject.toml /home/${username}/code/
+COPY ./flower_config/config.toml /app/.flwr/
+
+USER root
+RUN chown -R ${username}:${username} /home/${username}/code
+USER ${username}
+
+ENTRYPOINT ["python", "-m", "terraflwr"]
