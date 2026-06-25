@@ -118,23 +118,27 @@ sleep 10
 for i in $(seq 1 $num_clients); do
     echo ""
     echo "Starting supernode $i"
-    docker container run --rm \
+    supernode_cmd="docker container run --rm \
         --network flwr-network \
         --detach \
-        --name "supernode-$i" \
+        --name \"supernode-$i\" \
         flwr/supernode:1.28.0 \
         --insecure \
         --superlink superlink:9092 \
         --clientappio-api-address 0.0.0.0:9094 \
-        --isolation process
+        --isolation process"
 
-    sleep 10
+    echo ""
+    echo "Running: $supernode_cmd"
+    eval $supernode_cmd
+
+    sleep 5
 done
 
 #Start SuperExec Server
 echo ""
 echo "Starting SuperExec Server"
-docker run --rm \
+superexec_srv_cmd="docker run --rm \
     --network flwr-network \
     -v ${datapath}/Node-00:/data \
     --name superexec-serverapp \
@@ -142,8 +146,13 @@ docker run --rm \
     ${image_tag} \
     --insecure \
     --plugin-type serverapp \
-    --appio-api-address superlink:9091
+    --appio-api-address superlink:9091"
 
+echo ""
+echo "Running: $superexec_srv_cmd"
+eval $superexec_srv_cmd
+
+sleep 5
 
 # Start SuperExec Clients
 for i in $(seq 1 $num_clients); do
@@ -161,7 +170,7 @@ for i in $(seq 1 $num_clients); do
     
     node_dir=$(printf "Node-%02d" $i)
 
-    docker run --rm \
+    superexec_cli_cmd="docker run --rm \
         ${gpu_arg} \
         ${runtime_arg} \
         --network flwr-network \
@@ -171,9 +180,13 @@ for i in $(seq 1 $num_clients); do
         ${image_tag} \
         --insecure \
         --plugin-type clientapp \
-        --appio-api-address supernode-$i:9094
+        --appio-api-address supernode-$i:9094"
 
-    sleep 10
+    echo ""
+    echo "Running: $superexec_cli_cmd"
+    eval $superexec_cli_cmd
+
+    sleep 5
 done
 
 echo ""
@@ -183,9 +196,13 @@ sleep 60
 # Start control
 echo ""
 echo "Starting Control"
-docker container run  --rm \
+control_cmd="docker container run  --rm \
     --network flwr-network \
     --detach \
-    --name "terraflwr-control" \
-    "${controller_image_tag}" \
-    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml --superlink local-deployment
+    --name \"terraflwr-control\" \
+    ${controller_image_tag} \
+    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml --superlink local-deployment"
+
+echo ""
+echo "Running: $control_cmd"
+eval $control_cmd
