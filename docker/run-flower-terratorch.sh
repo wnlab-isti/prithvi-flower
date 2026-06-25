@@ -96,17 +96,21 @@ docker network create --driver bridge flwr-network
 # Start superlink
 echo ""
 echo "Starting Superlink"
-docker container run --rm \
+superlink_cmd="docker container run --rm \
     --network flwr-network \
     -p 9091:9091 \
     -p 9092:9092 \
     -p 9093:9093 \
     --detach \
-    --name "superlink" \
+    --name \"superlink\" \
     flwr/superlink:1.28.0 \
     --insecure \
     --fleet-api-address 0.0.0.0:9092 \
-    --control-api-address 0.0.0.0:9093
+    --control-api-address 0.0.0.0:9093"
+
+echo ""
+echo "Running: $superlink_cmd"
+eval $superlink_cmd
 
 sleep 10
 
