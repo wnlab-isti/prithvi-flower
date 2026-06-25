@@ -13,12 +13,6 @@ ARG username=terraflwr
 RUN apt update
 RUN apt install -y bash
 RUN apt install -y libexpat1
-# Create user and group
-#RUN printf "%d - %d"  ${userid} ${groupid}
-#RUN groupadd -g ${groupid} ${username}
-#RUN useradd  -u ${userid} -g ${username} -ms /bin/bash ${username}
-RUN getent group ${groupid} || groupadd -g ${groupid} ${username}
-RUN useradd -o -u ${userid} -g ${groupid} -ms /bin/bash ${username}
 
 WORKDIR /app
 #RUN pip install --upgrade pip
@@ -32,7 +26,14 @@ COPY pyproject.toml .
 RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
    && python -m pip install -U --no-cache-dir .
 
-RUN chown -R ${username}:${username} /app
+# Create user and group
+#RUN printf "%d - %d"  ${userid} ${groupid}
+#RUN groupadd -g ${groupid} ${username}
+#RUN useradd  -u ${userid} -g ${username} -ms /bin/bash ${username}
+RUN getent group ${groupid} || groupadd -g ${groupid} ${username}
+RUN useradd -u ${userid} -g ${groupid} -ms /bin/bash ${username}
+
+RUN chown -R ${username}:${groupid} /app
 USER ${username}
 ENTRYPOINT ["flower-superexec"]
 
@@ -51,7 +52,7 @@ COPY ./pyproject.toml /home/${username}/code/
 COPY ./flower_config/config.toml /app/.flwr/
 
 USER root
-RUN chown -R ${username}:${username} /home/${username}/code
+RUN chown -R ${username}:${groupid} /home/${username}/code
 USER ${username}
 
 ENTRYPOINT ["python", "-m", "terraflwr"]

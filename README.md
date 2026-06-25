@@ -1,10 +1,24 @@
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/
 
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --username $(id -nu) --userid $(id -u) --groupid $(id -g)
 
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --gpu '"device=0"' --gpu '"device=1"' --runtime nvidia
+RUN default config
+/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec
 
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ --clients 3
+RUN with specific user and group id
+/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --username <USERNAME> --userid <USER_ID> --groupid <GROUP_ID>
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --username $(id -nu) --userid $(id -u) --groupid $(id -g)
+
+RUN with GPU support
+/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --gpus <GPU1/all> --runtime <RUNTIME>
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --gpu '"device=0"' --gpu '"device=1"' --runtime nvidia
+
+RUN WITH GPU support, specific user and group id
+/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --username <USERNAME> --userid <USER_ID> --groupid <GROUP_ID> --gpus <GPU1/all> --runtime <RUNTIME>
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --username $(id -nu) --userid $(id -u) --groupid $(id -g) --gpu '"device=0"' --gpu '"device=1"' --runtime nvidia
+
+RUN WITH MORE CLIENTS
+/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --clients <NUM_CLIENTS>
+/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --clients 3
 
 
 cd prithvi-flower/
