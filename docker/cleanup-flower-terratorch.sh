@@ -1,28 +1,29 @@
 #!/bin/bash
 
-# Stop superlink
-docker container stop "superlink"
+echo "Cleaning up containers..."
 
-# Stop supernode1
-docker container stop "supernode-1"
+# Array of container prefixes to remove
+PREFIXES=(
+    "superlink"
+    "supernode"
+    "superexec"
+    "terraflwr-control"
+)
 
-# Stop supernode2
-docker container stop "supernode-2"
+for prefix in "${PREFIXES[@]}"; do
+    # Find all containers (both running and stopped) that match the prefix
+    containers=$(docker ps -aq --filter "name=^${prefix}")
+    
+    if [ -n "$containers" ]; then
+        echo "Stopping and removing containers with prefix: ${prefix}"
+        docker rm -f $containers
+    else
+        echo "No containers found with prefix: ${prefix}"
+    fi
+done
 
-docker container stop "supernode-3"
+echo "Removing flwr-network..."
+# Remove network, ignoring errors if it doesn't exist
+docker network remove flwr-network 2>/dev/null || true
 
-# Stop Server SuperExec
-docker container stop "superexec-serverapp"
-
-# Stop Client 1 SuperExec
-docker stop "superexec-clientapp-1"
-
-# Stop Client 2 SuperExec
-docker stop "superexec-clientapp-2"
-
-docker stop "superexec-clientapp-3"
-
-docker stop "terraflwr-control"
-
-# Remove flwr-network
-docker network remove flwr-network
+echo "Cleanup complete!"

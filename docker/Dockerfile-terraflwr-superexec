@@ -1,5 +1,5 @@
 # ============================
-# STAGE 1 — TERRFLWR-SUPEREXEC
+# STAGE 1 — TERRAFLWR-SUPEREXEC
 # ============================
 
 FROM flwr/superexec:1.28.0 AS terraflwr-superexec
@@ -38,7 +38,7 @@ USER ${username}
 ENTRYPOINT ["flower-superexec"]
 
 # ========================================
-# STAGE 2 — TERRFLWR-SUPEREXEC-CONTROLLER
+# STAGE 2 — TERRAFLWR-SUPEREXEC-CONTROLLER
 # ========================================
 
 FROM terraflwr-superexec AS terraflwr-superexec-controller
