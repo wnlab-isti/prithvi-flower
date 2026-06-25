@@ -1,4 +1,8 @@
-FROM flwr/superexec:1.28.0
+# ============================
+# STAGE 1 — TERRFLWR-SUPEREXEC
+# ============================
+
+FROM flwr/superexec:1.28.0 AS terraflwr-superexec
 
 USER root
 
@@ -29,10 +33,22 @@ RUN pip install "terratorch==1.2.4"
 #ENV FLWR_LOG_LEVEL=DEBUG
 #ENV FLWR_HOME=./deploy
 
-#COPY pyproject.toml .
-#RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
-#   && python -m pip install -U --no-cache-dir .
+COPY pyproject.toml .
+RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
+   && python -m pip install -U --no-cache-dir .
 
 RUN chown -R ${username}:${username} /app
 USER ${username}
+ENTRYPOINT ["flower-superexec"]
+
+# ========================================
+# STAGE 2 — TERRFLWR-SUPEREXEC-CONTROLLER
+# ========================================
+
+FROM terraflwr-superexec AS terraflwr-superexec-controller
+
+COPY pyproject.toml .
+RUN sed -i 's/.*flwr\[simulation\].*//' pyproject.toml \
+   && python -m pip install -U --no-cache-dir . \
+
 ENTRYPOINT ["flower-superexec"]

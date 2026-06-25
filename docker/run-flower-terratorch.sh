@@ -1,7 +1,10 @@
 #!/bin/bash
 
+set -e
 # Default values
 datapath=""
+dockercontext=""
+dockerfile=""
 username=""
 userid=""
 groupid=""
@@ -10,7 +13,7 @@ num_clients=2
 runtime=""
 
 usage() {
-  echo "Syntax: $0 [options] <Data path>"
+  echo "Syntax: $0 [options] <Data path> <Docker context> <Dockerfile>"
   echo "Options:"
   echo "  --username <username>   (default: empty)"
   echo "  --userid <userid>       (default: empty)"
@@ -33,6 +36,10 @@ while [[ "$#" -gt 0 ]]; do
         *) 
             if [ -z "$datapath" ]; then
                 datapath="$1"
+            elif [ -z "$dockercontext" ]; then
+                dockercontext="$1"
+            elif [ -z "$dockerfile" ]; then
+                dockerfile="$1"
             else
                 echo "Unknown parameter passed: $1"
                 usage
@@ -42,12 +49,14 @@ while [[ "$#" -gt 0 ]]; do
     shift
 done
 
-if [ -z "$datapath" ]; then
-  echo "Error: Data path is required."
+if [ -z "$datapath" ] || [ -z "$dockercontext" ] || [ -z "$dockerfile" ]; then
+  echo "Error: Data path, Docker context, and Dockerfile are required."
   usage
 fi
 
 echo "Data path = $datapath"
+echo "Docker context = $dockercontext"
+echo "Dockerfile = $dockerfile"
 echo "Username = $username"
 echo "User ID = $userid"
 echo "Group ID = $groupid"
@@ -65,7 +74,7 @@ if [ -n "$username" ]; then
     image_tag="${username}/${image_tag}"
 fi
 
-build_cmd="docker build -t ${image_tag} --platform linux/amd64 ${build_args} -f ./Dockerfile-terraflwr-superexec ."
+build_cmd="docker build --target terraflwr-superexec -t ${image_tag} --platform linux/amd64 ${build_args} -f ${dockerfile} ${dockercontext}"
 echo "Running: $build_cmd"
 $build_cmd
 
