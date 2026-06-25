@@ -181,6 +181,7 @@ echo ""
 echo "Starting Control"
 docker container run  --rm \
     --network flwr-network \
+    --detach \
     --name "terraflwr-control" \
     "${controller_image_tag}" \
-    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml
+    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml --superlink local-deployment

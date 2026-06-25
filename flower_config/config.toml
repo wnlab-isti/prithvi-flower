@@ -8,5 +8,5 @@ address = "supergrid.flower.ai"
 address = ":local:"
 
 [superlink.local-deployment]
-address = "127.0.0.1:9093"
+address = "superlink:9093"
 insecure = true
