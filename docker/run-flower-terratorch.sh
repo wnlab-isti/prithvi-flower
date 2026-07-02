@@ -61,6 +61,8 @@ echo "Username = $username"
 echo "User ID = $userid"
 echo "Group ID = $groupid"
 
+user_group_argument=""
+if [ -n "${userid}" ] && [ -n "${groupid}" ]; then user_group_argument="--user ${userid}:${groupid}"; fi
 
 
 # Build flower image
@@ -79,6 +81,7 @@ echo ""
 echo "Running: $build_cmd"
 eval $build_cmd
 
+
 controller_image_tag="terraflwr-controller:v1"
 if [ -n "$username" ]; then
     controller_image_tag="${username}/${controller_image_tag}"
@@ -90,23 +93,31 @@ echo "Running: $controller_build_cmd"
 eval $controller_build_cmd
 
 
+
 # Create flwr network
 docker network create --driver bridge flwr-network    
     
 # Start superlink
 echo ""
 echo "Starting Superlink"
+superlink_container_name="superlink"
+if [ -n "$username" ]; then
+    superlink_container_name="${username}-${superlink_container_name}"
+fi
+
 superlink_cmd="docker container run --rm \
     --network flwr-network \
+    ${user_group_argument} \
     -p 9091:9091 \
     -p 9092:9092 \
     -p 9093:9093 \
     --detach \
-    --name \"superlink\" \
+    --name \"${superlink_container_name}\" \
     flwr/superlink:1.28.0 \
     --insecure \
     --fleet-api-address 0.0.0.0:9092 \
-    --control-api-address 0.0.0.0:9093"
+    --control-api-address 0.0.0.0:9093 \
+    --isolation process"
 
 echo ""
 echo "Running: $superlink_cmd"
@@ -118,13 +129,18 @@ sleep 10
 for i in $(seq 1 $num_clients); do
     echo ""
     echo "Starting supernode $i"
+    supernode_container_name="supernode-$i"
+    if [ -n "$username" ]; then
+        supernode_container_name="${username}-${supernode_container_name}"
+    fi
     supernode_cmd="docker container run --rm \
         --network flwr-network \
+        ${user_group_argument} \
         --detach \
-        --name \"supernode-$i\" \
+        --name \"${supernode_container_name}\" \
         flwr/supernode:1.28.0 \
         --insecure \
-        --superlink superlink:9092 \
+        --superlink ${superlink_container_name}:9092 \
         --clientappio-api-address 0.0.0.0:9094 \
         --isolation process"
 
@@ -135,18 +151,24 @@ for i in $(seq 1 $num_clients); do
     sleep 5
 done
 
+
 #Start SuperExec Server
+superlink_superexec_container_name="superexec-serverapp"
+if [ -n "$username" ]; then
+    superlink_superexec_container_name="${username}-${superlink_superexec_container_name}"
+fi
 echo ""
 echo "Starting SuperExec Server"
 superexec_srv_cmd="docker run --rm \
     --network flwr-network \
+    ${user_group_argument} \
     -v ${datapath}/Node-00:/data \
-    --name superexec-serverapp \
+    --name ${superlink_superexec_container_name} \
     --detach \
     ${image_tag} \
     --insecure \
     --plugin-type serverapp \
-    --appio-api-address superlink:9091"
+    --appio-api-address ${superlink_container_name}:9091"
 
 echo ""
 echo "Running: $superexec_srv_cmd"
@@ -158,6 +180,14 @@ sleep 5
 for i in $(seq 1 $num_clients); do
     echo ""
     echo "Starting SuperExec Client $i"
+    supernode_superexec_container_name="superexec-clientapp-$i"
+    if [ -n "$username" ]; then
+        supernode_superexec_container_name="${username}-${supernode_superexec_container_name}"
+    fi
+    supernode_container_name="supernode-$i"
+    if [ -n "$username" ]; then
+        supernode_container_name="${username}-${supernode_container_name}"
+    fi
     gpu_arg=""
     runtime_arg=""
     if [ ${#gpus[@]} -gt 0 ]; then
@@ -167,20 +197,19 @@ for i in $(seq 1 $num_clients); do
             runtime_arg="--runtime $runtime"
         fi
     fi
-    
     node_dir=$(printf "Node-%02d" $i)
-
     superexec_cli_cmd="docker run --rm \
+        ${user_group_argument} \
         ${gpu_arg} \
         ${runtime_arg} \
         --network flwr-network \
         -v ${datapath}/${node_dir}:/data \
-        --name superexec-clientapp-$i \
+        --name ${supernode_superexec_container_name} \
         --detach \
         ${image_tag} \
         --insecure \
         --plugin-type clientapp \
-        --appio-api-address supernode-$i:9094"
+        --appio-api-address ${supernode_container_name}:9094"
 
     echo ""
     echo "Running: $superexec_cli_cmd"
@@ -189,19 +218,32 @@ for i in $(seq 1 $num_clients); do
     sleep 5
 done
 
+
 echo ""
 echo "Waiting 60 seconds for starting control"
 
-sleep 60
+sleep 15
 # Start control
 echo ""
 echo "Starting Control"
+control_container_name="terraflwr-control"
+if [ -n "$username" ]; then
+    control_container_name="${username}-${control_container_name}"
+fi
+
+
+superlinkdeployment="local-deployment"
+if [ -n "$username" ]; then
+    superlinkdeployment="${superlinkdeployment}-user"
+fi
+
 control_cmd="docker container run  --rm \
+    ${user_group_argument} \
     --network flwr-network \
     --detach \
-    --name \"terraflwr-control\" \
+    --name \"${control_container_name}\" \
     ${controller_image_tag} \
-    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml --superlink local-deployment"
+    federated_training --output-file-path ./model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml --superlink ${superlinkdeployment}"
 
 echo ""
 echo "Running: $control_cmd"

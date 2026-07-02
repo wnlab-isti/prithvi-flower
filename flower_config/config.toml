@@ -10,3 +10,7 @@ address = ":local:"
 [superlink.local-deployment]
 address = "superlink:9093"
 insecure = true
+
+[superlink.local-deployment-user]
+address = "<superlink-name>:9093"
+insecure = true

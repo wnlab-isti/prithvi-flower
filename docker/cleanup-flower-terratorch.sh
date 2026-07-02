@@ -2,12 +2,18 @@
 
 echo "Cleaning up containers..."
 
+usernameprefix=""
+if [ -n "$1" ]
+  then
+    usernameprefix="$1-"
+fi
+
 # Array of container prefixes to remove
 PREFIXES=(
-    "superlink"
-    "supernode"
-    "superexec"
-    "terraflwr-control"
+    "${usernameprefix}superlink"
+    "${usernameprefix}supernode"
+    "${usernameprefix}superexec"
+    "${usernameprefix}terraflwr-control"
 )
 
 for prefix in "${PREFIXES[@]}"; do
@@ -16,7 +22,8 @@ for prefix in "${PREFIXES[@]}"; do
     
     if [ -n "$containers" ]; then
         echo "Stopping and removing containers with prefix: ${prefix}"
-        docker rm -f $containers
+        echo "Stopping containers ${containers}"
+        docker stop $containers
     else
         echo "No containers found with prefix: ${prefix}"
     fi

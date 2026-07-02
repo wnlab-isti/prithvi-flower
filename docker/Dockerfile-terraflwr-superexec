@@ -19,7 +19,7 @@ WORKDIR /app
 RUN pip install "torchvision==0.24.1"
 RUN pip install "terratorch==1.2.4"
 
-#ENV FLWR_LOG_LEVEL=DEBUG
+ENV FLWR_LOG_LEVEL=DEBUG
 #ENV FLWR_HOME=./deploy
 
 COPY pyproject.toml .
@@ -43,6 +43,11 @@ ENTRYPOINT ["flower-superexec"]
 
 FROM terraflwr-superexec AS terraflwr-superexec-controller
 
+ARG userid=1100
+ARG groupid=1100
+ARG username=terraflwr
+
+USER ${username}
 RUN mkdir /home/${username}/code
 WORKDIR /home/${username}/code
 
@@ -52,7 +57,16 @@ COPY ./pyproject.toml /home/${username}/code/
 COPY ./flower_config/config.toml /app/.flwr/
 
 USER root
-RUN chown -R ${username}:${groupid} /home/${username}/code
+RUN sed -i "s/<superlink-name>/${username}-superlink/g" /app/.flwr/config.toml
+RUN chown -R ${userid}:${groupid} /home/${username}/code
+RUN chown -R ${userid}:${groupid} /app
+#RUN chown -R ${userid}:${groupid} /python
 USER ${username}
 
+ENV FLWR_LOG_LEVEL=DEBUG 
+#ENV FLWR_HOME=/home/${username}/code/terraflwr/deploy
+#ENV FLWR_HOME=/app/.flwr
+#ENV FLWR_HOME=/home/${username}/.flwr/
+
 ENTRYPOINT ["python", "-m", "terraflwr"]
+
