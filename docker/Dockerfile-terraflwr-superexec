@@ -1,14 +1,19 @@
+ARG userid=1100
+ARG groupid=1100
+ARG username=terraflwr
+
+
 # ============================
 # STAGE 1 — TERRAFLWR-SUPEREXEC
 # ============================
 
 FROM flwr/superexec:1.28.0 AS terraflwr-superexec
 
-USER root
+ARG userid
+ARG groupid
+ARG username
 
-ARG userid=1100
-ARG groupid=1100
-ARG username=terraflwr
+USER root
 
 RUN apt update
 RUN apt install -y bash
@@ -43,9 +48,9 @@ ENTRYPOINT ["flower-superexec"]
 
 FROM terraflwr-superexec AS terraflwr-superexec-controller
 
-ARG userid=1100
-ARG groupid=1100
-ARG username=terraflwr
+ARG userid
+ARG groupid
+ARG username
 
 USER ${username}
 RUN mkdir /home/${username}/code
@@ -58,15 +63,8 @@ COPY ./flower_config/config.toml /app/.flwr/
 
 USER root
 RUN sed -i "s/<superlink-name>/${username}-superlink/g" /app/.flwr/config.toml
-RUN chown -R ${userid}:${groupid} /home/${username}/code
 RUN chown -R ${userid}:${groupid} /app
-#RUN chown -R ${userid}:${groupid} /python
+RUN chown -R ${userid}:${groupid} /home/${username}/code
 USER ${username}
 
-ENV FLWR_LOG_LEVEL=DEBUG 
-#ENV FLWR_HOME=/home/${username}/code/terraflwr/deploy
-#ENV FLWR_HOME=/app/.flwr
-#ENV FLWR_HOME=/home/${username}/.flwr/
-
 ENTRYPOINT ["python", "-m", "terraflwr"]
-

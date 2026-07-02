@@ -108,6 +108,7 @@ fi
 superlink_cmd="docker container run --rm \
     --network flwr-network \
     ${user_group_argument} \
+    -e FLWR_HOME=/tmp/.flwr \
     -p 9091:9091 \
     -p 9092:9092 \
     -p 9093:9093 \
@@ -136,6 +137,7 @@ for i in $(seq 1 $num_clients); do
     supernode_cmd="docker container run --rm \
         --network flwr-network \
         ${user_group_argument} \
+        -e FLWR_HOME=/tmp/.flwr \
         --detach \
         --name \"${supernode_container_name}\" \
         flwr/supernode:1.28.0 \
