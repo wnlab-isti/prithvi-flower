@@ -4,6 +4,11 @@ import subprocess
 import shutil
 from huggingface_hub import snapshot_download
 
+
+#sudo dnf install p7zip p7zip-plugins -y
+#sudo yum install p7zip p7zip-plugins -y
+
+
 EXPECTED_FILES = [
     ".gitattributes",
     "Data_specifications.png",
@@ -89,17 +94,17 @@ def unzip_files(local_dir: str):
     if os.path.exists(train_features_zip):
         print(f"Extracting {train_features_zip} (multi-part)...")
         # For multi-part zips, we can use 7z or standard unzip depending on the system
-        # Trying standard unzip first with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE
-        env = os.environ.copy()
-        env["UNZIP_DISABLE_ZIPBOMB_DETECTION"] = "TRUE"
+        # Trying 7z first as it handles multi-part zips better
         try:
-            subprocess.run(["unzip", "-o", train_features_zip, "-d", local_dir], check=True, env=env)
-        except subprocess.CalledProcessError:
-            print("Standard unzip failed for multi-part zip. Trying 7z...")
+            subprocess.run(["7z", "x", train_features_zip, f"-o{local_dir}"], check=True)
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            print("7z failed or is not installed. Trying standard unzip with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE...")
+            env = os.environ.copy()
+            env["UNZIP_DISABLE_ZIPBOMB_DETECTION"] = "TRUE"
             try:
-                subprocess.run(["7z", "x", train_features_zip, f"-o{local_dir}"], check=True)
-            except FileNotFoundError:
-                print("Warning: 7z is not installed. Multi-part zip extraction might have failed.")
+                subprocess.run(["unzip", "-o", train_features_zip, "-d", local_dir], check=True, env=env)
+            except subprocess.CalledProcessError:
+                print("Warning: Both 7z and unzip failed. Multi-part zip extraction might have failed.")
                 print("Please install p7zip (e.g., 'brew install p7zip' on Mac or 'apt-get install p7zip-full' on Ubuntu) and extract manually.")
         
         # Move extracted files to the correct directory
@@ -129,16 +134,16 @@ def unzip_files(local_dir: str):
     test_features_zip = os.path.join(local_dir, "test_features_splits.zip")
     if os.path.exists(test_features_zip):
         print(f"Extracting {test_features_zip} (multi-part)...")
-        env = os.environ.copy()
-        env["UNZIP_DISABLE_ZIPBOMB_DETECTION"] = "TRUE"
         try:
-            subprocess.run(["unzip", "-o", test_features_zip, "-d", local_dir], check=True, env=env)
-        except subprocess.CalledProcessError:
-            print("Standard unzip failed for multi-part zip. Trying 7z...")
+            subprocess.run(["7z", "x", test_features_zip, f"-o{local_dir}"], check=True)
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            print("7z failed or is not installed. Trying standard unzip with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE...")
+            env = os.environ.copy()
+            env["UNZIP_DISABLE_ZIPBOMB_DETECTION"] = "TRUE"
             try:
-                subprocess.run(["7z", "x", test_features_zip, f"-o{local_dir}"], check=True)
-            except FileNotFoundError:
-                print("Warning: 7z is not installed. Multi-part zip extraction might have failed.")
+                subprocess.run(["unzip", "-o", test_features_zip, "-d", local_dir], check=True, env=env)
+            except subprocess.CalledProcessError:
+                print("Warning: Both 7z and unzip failed. Multi-part zip extraction might have failed.")
                 
     print("Extraction process finished.")
 
