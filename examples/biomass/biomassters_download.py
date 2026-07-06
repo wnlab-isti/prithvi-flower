@@ -1,6 +1,7 @@
 import os
 import argparse
 import subprocess
+import shutil
 from huggingface_hub import snapshot_download
 
 EXPECTED_FILES = [
@@ -100,6 +101,29 @@ def unzip_files(local_dir: str):
             except FileNotFoundError:
                 print("Warning: 7z is not installed. Multi-part zip extraction might have failed.")
                 print("Please install p7zip (e.g., 'brew install p7zip' on Mac or 'apt-get install p7zip-full' on Ubuntu) and extract manually.")
+        
+        # Move extracted files to the correct directory
+        extracted_train_features_dir = os.path.join(local_dir, "Volumes", "Samsung_T5", "BIOMASS", "BioMasster_Dataset", "v1", "DrivenData", "train_features")
+        target_train_features_dir = os.path.join(local_dir, "train_features")
+        
+        if os.path.exists(extracted_train_features_dir):
+            print(f"Moving extracted files to {target_train_features_dir}...")
+            os.makedirs(target_train_features_dir, exist_ok=True)
+            
+            for item in os.listdir(extracted_train_features_dir):
+                s = os.path.join(extracted_train_features_dir, item)
+                d = os.path.join(target_train_features_dir, item)
+                if os.path.exists(d):
+                    if os.path.isdir(d):
+                        shutil.rmtree(d)
+                    else:
+                        os.remove(d)
+                shutil.move(s, d)
+            
+            # Clean up the empty Volumes directory
+            volumes_dir = os.path.join(local_dir, "Volumes")
+            if os.path.exists(volumes_dir):
+                shutil.rmtree(volumes_dir)
                 
     # Extract test_features_splits.zip (multi-part)
     test_features_zip = os.path.join(local_dir, "test_features_splits.zip")
