@@ -1,5 +1,6 @@
 import os
 import argparse
+import subprocess
 from huggingface_hub import snapshot_download
 
 EXPECTED_FILES = [
@@ -64,6 +65,55 @@ def download_biomassters(local_dir: str):
     )
     print(f"Download completed successfully! Files are saved in {local_dir}")
 
+def unzip_files(local_dir: str):
+    """
+    Unzips the downloaded files. Handles multi-part zips and tar files.
+    """
+    print(f"Extracting files in {local_dir}...")
+    
+    # Extract train_agbm.zip
+    train_agbm_zip = os.path.join(local_dir, "train_agbm.zip")
+    if os.path.exists(train_agbm_zip):
+        print(f"Extracting {train_agbm_zip}...")
+        subprocess.run(["unzip", "-o", train_agbm_zip, "-d", local_dir], check=True)
+        
+    # Extract test_agbm.tar
+    test_agbm_tar = os.path.join(local_dir, "test_agbm.tar")
+    if os.path.exists(test_agbm_tar):
+        print(f"Extracting {test_agbm_tar}...")
+        subprocess.run(["tar", "-xf", test_agbm_tar, "-C", local_dir], check=True)
+        
+    # Extract train_features.zip (multi-part)
+    train_features_zip = os.path.join(local_dir, "train_features.zip")
+    if os.path.exists(train_features_zip):
+        print(f"Extracting {train_features_zip} (multi-part)...")
+        # For multi-part zips, we can use 7z or standard unzip depending on the system
+        # Trying standard unzip first
+        try:
+            subprocess.run(["unzip", "-o", train_features_zip, "-d", local_dir], check=True)
+        except subprocess.CalledProcessError:
+            print("Standard unzip failed for multi-part zip. Trying 7z...")
+            try:
+                subprocess.run(["7z", "x", train_features_zip, f"-o{local_dir}"], check=True)
+            except FileNotFoundError:
+                print("Warning: 7z is not installed. Multi-part zip extraction might have failed.")
+                print("Please install p7zip (e.g., 'brew install p7zip' on Mac or 'apt-get install p7zip-full' on Ubuntu) and extract manually.")
+                
+    # Extract test_features_splits.zip (multi-part)
+    test_features_zip = os.path.join(local_dir, "test_features_splits.zip")
+    if os.path.exists(test_features_zip):
+        print(f"Extracting {test_features_zip} (multi-part)...")
+        try:
+            subprocess.run(["unzip", "-o", test_features_zip, "-d", local_dir], check=True)
+        except subprocess.CalledProcessError:
+            print("Standard unzip failed for multi-part zip. Trying 7z...")
+            try:
+                subprocess.run(["7z", "x", test_features_zip, f"-o{local_dir}"], check=True)
+            except FileNotFoundError:
+                print("Warning: 7z is not installed. Multi-part zip extraction might have failed.")
+                
+    print("Extraction process finished.")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Download the BioMassters dataset from Hugging Face.")
     parser.add_argument(
@@ -75,3 +125,4 @@ if __name__ == "__main__":
     
     args = parser.parse_args()
     download_biomassters(args.output_dir)
+    unzip_files(args.output_dir)
