@@ -88,9 +88,11 @@ def unzip_files(local_dir: str):
     if os.path.exists(train_features_zip):
         print(f"Extracting {train_features_zip} (multi-part)...")
         # For multi-part zips, we can use 7z or standard unzip depending on the system
-        # Trying standard unzip first
+        # Trying standard unzip first with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE
+        env = os.environ.copy()
+        env["UNZIP_DISABLE_ZIPBOMB_DETECTION"] = "TRUE"
         try:
-            subprocess.run(["unzip", "-o", train_features_zip, "-d", local_dir], check=True)
+            subprocess.run(["unzip", "-o", train_features_zip, "-d", local_dir], check=True, env=env)
         except subprocess.CalledProcessError:
             print("Standard unzip failed for multi-part zip. Trying 7z...")
             try:
@@ -103,8 +105,10 @@ def unzip_files(local_dir: str):
     test_features_zip = os.path.join(local_dir, "test_features_splits.zip")
     if os.path.exists(test_features_zip):
         print(f"Extracting {test_features_zip} (multi-part)...")
+        env = os.environ.copy()
+        env["UNZIP_DISABLE_ZIPBOMB_DETECTION"] = "TRUE"
         try:
-            subprocess.run(["unzip", "-o", test_features_zip, "-d", local_dir], check=True)
+            subprocess.run(["unzip", "-o", test_features_zip, "-d", local_dir], check=True, env=env)
         except subprocess.CalledProcessError:
             print("Standard unzip failed for multi-part zip. Trying 7z...")
             try:
