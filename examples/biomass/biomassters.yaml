@@ -11,7 +11,10 @@ trainer:
       save_dir: /home/ec2-user/trainresults
       name: trainer_name
   callbacks:
-    - class_path: RichProgressBar
+    - class_path: terraflwr.utils.monitor_callback.SimpleEpochLogger
+      init_args:
+        log_step_interval: 50
+#    - class_path: RichProgressBar
     - class_path: LearningRateMonitor
       init_args:
         logging_interval: epoch
@@ -19,8 +22,24 @@ trainer:
       init_args:
         patience: 20
         monitor: val/loss
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        filename: best-valloss-{epoch:02d}-vloss:{val/loss:.10f}
+        auto_insert_metric_name: false
+        monitor: val/loss
+        save_top_k: 1
+        mode: min
+        save_weights_only: true
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        filename: best-trloss-{epoch:02d}-tloss:{train/loss:.10f}
+        auto_insert_metric_name: false
+        monitor: train/loss
+        save_top_k: 1
+        mode: min
+        save_weights_only: true
   max_epochs: 125
-  check_val_every_n_epoch: 10
+  check_val_every_n_epoch: 5
   log_every_n_steps: 50
   enable_checkpointing: True
 
