@@ -74,9 +74,25 @@ class FixBioMasstersNonGeoDataModule(BioMasstersNonGeoDataModule):
         test_transform = wrap_in_compose_is_list(test_transform)
         predict_transform = wrap_in_compose_is_list(predict_transform)
 
-        super().__init__(BioMasstersNonGeo, batch_size, num_workers, **kwargs)
-
-        self.train_transform = train_transform
-        self.val_transform = val_transform
-        self.test_transform = test_transform
-        self.predict_transform = predict_transform
+        super().__init__(
+            data_root,
+            batch_size,
+            num_workers,
+            bands,
+            train_transform,
+            val_transform,
+            test_transform,
+            predict_transform,
+            aug,
+            drop_last,
+            sensors,
+            as_time_series,
+            metadata_filename,
+            max_cloud_percentage,
+            max_red_mean,
+            include_corrupt,
+            subset,
+            seed,
+            use_four_frames,
+            **kwargs
+        )
