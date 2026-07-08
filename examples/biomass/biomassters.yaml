@@ -9,7 +9,7 @@ trainer:
     class_path: TensorBoardLogger
     init_args:
       save_dir: /home/ec2-user/trainresults
-      name: trainer_name
+      name: biomass
   callbacks:
     - class_path: terraflwr.utils.monitor_callback.SimpleEpochLogger
       init_args:
