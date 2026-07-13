@@ -35,11 +35,11 @@ def partition_data_set(dataset_folder, num_partitions, output_folder):
 
     # Create partitions
     for i in range(num_partitions):
-        partition_folder = os.path.join(output_folder, f"partition_{i}")
+        partition_folder = os.path.join(output_folder, f"Node-{(i+1):02d}")
         if not os.path.exists(partition_folder):
             os.makedirs(partition_folder)
 
-        print(f"Creating partition {i} in {partition_folder}")
+        print(f"Creating partition {i+1} in {partition_folder}")
 
         # --- Process Training Data ---
         current_train_lines = train_partitions[i]
