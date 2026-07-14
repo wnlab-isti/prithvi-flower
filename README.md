@@ -1,168 +1,74 @@
+# Terraflwr library
+
+The **Terraflwr** library is a Python package that provides a framework for fine-tuning Geospatial Foundation Models (GFM) in a federated learning environment.
+The library utilizes the Flower framework to enable distributed training across multiple clients, while GFM fine-tuning is based on the TerraTorch framework. 
+
+In a nutshell, Terraflwr allows users to define the fine-tuning task with a terratorch standard configuration file and launch the fine.tuning in a Flower-enabled environment.
 
 
-RUN default config
-/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec
+## Table of Contents
 
-RUN with specific user and group id
-/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --username <USERNAME> --userid <USER_ID> --groupid <GROUP_ID>
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --username $(id -nu) --userid $(id -u) --groupid $(id -g)
+- [Installation](#installation)
+- [Usage](#usage)
+- [End 2 End Example](#end-2-end-example)
 
-RUN with GPU support
-/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --gpus <GPU1/all> --runtime <RUNTIME>
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --gpu '"device=0"' --gpu '"device=1"' --runtime nvidia
 
-RUN WITH GPU support, specific user and group id
-/bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --username <USERNAME> --userid <USER_ID> --groupid <GROUP_ID> --gpus <GPU1/all> --runtime <RUNTIME>
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --username $(id -nu) --userid $(id -u) --groupid $(id -g) --gpu '"device=0"' --gpu '"device=1"' --runtime nvidia
 
-RUN WITH MORE CLIENTS
+## Installation
+To install the library, download the code and run the following command in the root folder of the repository:
+
+```shell
+pip install -e .
+```
+
+## Usage
+
+To launch the fine-tuning process, you need to run the following command in the root folder of the repository:
+
+
+```shell
+python -m terraflwr federated_training --output-file-path <TRAINED_MODEL_PATH> --terratorch-config <TERRATORCH_CONFIGURATION_PATH> --superlink <SUPERLINK_CONFIGURATION>
+```
+
+Where:
+- <TRAINED_MODEL_PATH> is the path where the fine-tuned model will be saved on the flower server
+- <TERRATORCH_CONFIGURATION_PATH> is the path to the terratorch configuration file that defines the fine-tuning task
+- <SUPERLINK_CONFIGURATION> is the superlink configuration, it must be one of the available configurations of your flower config.toml
+
+## End 2 End Example
+
+In this example, we use docker to launch the flower server and clients. The example launches a fine-tuning of the Pritvhi EO 2.0 GFM on
+the [Multi-Temporal Crop Classification with HLS Imagery across CONUS dataset](https://source.coop/clarkcga/multi-temporal-crop-classification). This dataset contains temporal Harmonized Landsat-Sentinel imagery of diverse land cover and crop type classes across the Contiguous United
+States for the year 2022.
+
+### Partitioning the dataset
+
+After downloading the the [Multi-Temporal Crop Classification with HLS Imagery across CONUS dataset](https://source.coop/clarkcga/multi-temporal-crop-classification), you must split it into multiple partitions.
+To do this, you can use the multi_crop_partition.py script, which is located in the examples folder of the repository. The script takes as input the path to the original dataset and the number of partitions to create. It will generate a folder for each partition, containing the corresponding data.
+
+```shell
+python multi_crop_partition.py <dataset_folder> <num_partitions> <output_folder>
+```
+Where:
+- <dataset_folder> is the path to the original dataset
+- <num_partitions> is the number of partitions to create
+- <output_folder> is the path where the partitions will be saved
+
+### Running the example
+The example can be executed by running the run-flower-terratorch.sh script, which is located in the docker folder of the repository. 
+
+Run the following command:
+
+```shell
 /bin/bash run-flower-terratorch.sh <DATA_PATH> <DOCKER_CONTEXT_PATH> <DOCKERFILE_PATH>  --clients <NUM_CLIENTS>
-/bin/bash run-flower-terratorch.sh /Users/mattia/Data/crop_part/2parts/ /Users/mattia/ESSI_Git/prithvi-flower/ /Users/mattia/ESSI_Git/prithvi-flower/docker/Dockerfile-terraflwr-superexec --clients 3
-
-
-cd prithvi-flower/
-python -m terraflwr federated_training --output-file-path /home/ec2-user/model.pt --terratorch-config examples/multitemporalcrop/terratorch-config.yaml
-
-
-## Testing Flower with Superlink, Supernodes, and Superexec plugins in Docker
-
-From project prithvi-flower/agbm folder run:
-
-```bash
-/bin/bash run.sh
-```
-The script executes the steps described in "Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker" section. 
-
-This will instantiate model, datamodule and trainer from the terratorch-config.yaml file.
-The execution will then fail because the data folders are not present in the docker images.
-
-
-### 📝 TODO
-- [x] Find a way to provide the terratorch yaml config file via the "flwr run . local-deployment --stream" command and distribute the file
-  to the client apps. This was implemented in the agbm code utilizing the launch_federated_training.py script.
-
-```bash
-python launch_federated_training.py -output-file-path /home/user/model.pt --terratorch-config ../terratorch_configs/terratorch-config.yaml
 ```
 
-- [ ] Mount data folders to the docker images for tests.
-- [ ] When building the datamodule in the cliet apps, we might need to change the data root value to point to the correct folder.
-- [x] Find where terratorch logs are stored in the docker images (the logs are stored in client app containers, /app/trainresults/crop/ where trainresults and crop folder names are defined in the terratorch config file).
+Where:
+- <DATA_PATH> is the path to the folder where the partitioned dataset is stored
+- <DOCKER_CONTEXT_PATH> is the path to the folder where the Dockerfile is located (usually the root folder of the repository)
+- <DOCKERFILE_PATH> is the path to the Dockerfile that will be used to build the necessary images, use the Dockerfile-terraflwr-superexec in the docker folder of the repository
+- <NUM_CLIENTS> is the number of clients that will be launched in the federated learning environment
 
+Other options for the script are documented in the script itself. You can run the script with no arguments to see them.
 
-## Adapted Quickstart Flower deployment with Superlink, Supernodes, and Superexec plugins in Docker
-
-Adapted from  https://flower.ai/docs/framework/docker/tutorial-quickstart-docker.html
-
-### Configure Flower deployment with Superlink, Supernodes, and Superexec plugins.
-
-```bash
-docker network create --driver bridge flwr-network
-```
-
-```bash
-docker run --rm \
-      -p 9091:9091 -p 9092:9092 -p 9093:9093 \
-      --network flwr-network \
-      --name superlink \
-      --detach \
-      flwr/superlink:1.25.0 \
-      --insecure \
-      --isolation \
-      process
-```
-
-```bash
-docker run --rm \
-    -p 9094:9094 \
-    --network flwr-network \
-    --name supernode-1 \
-    --detach \
-    flwr/supernode:1.25.0  \
-    --insecure \
-    --superlink superlink:9092 \
-    --node-config "partition-id=0 num-partitions=2" \
-    --clientappio-api-address 0.0.0.0:9094 \
-    --isolation process
-```
-
-```bash
-docker run --rm \
-    -p 9095:9095 \
-    --network flwr-network \
-    --name supernode-2 \
-    --detach \
-    flwr/supernode:1.25.0  \
-    --insecure \
-    --superlink superlink:9092 \
-    --node-config "partition-id=1 num-partitions=2" \
-    --clientappio-api-address 0.0.0.0:9095 \
-    --isolation process
-```
-
-From agbm folder
-
-```bash
-docker build --platform linux/amd64 -f superexec.Dockerfile -t flwr_superexec:0.0.1 .
-```
-
-```bash
-docker run --rm \
-    --network flwr-network \
-    --name superexec-serverapp \
-    --detach \
-    flwr_superexec:0.0.1 \
-    --insecure \
-    --plugin-type serverapp \
-    --appio-api-address superlink:9091
-```
-
-```bash
-docker run --rm \
-    --network flwr-network \
-    --name superexec-clientapp-1 \
-    --detach \
-    flwr_superexec:0.0.1 \
-    --insecure \
-    --plugin-type clientapp \
-    --appio-api-address supernode-1:9094
-```
-
-```bash
-docker run --rm \
-    --network flwr-network \
-    --name superexec-clientapp-2 \
-    --detach \
-    flwr_superexec:0.0.1 \
-    --insecure \
-    --plugin-type clientapp \
-    --appio-api-address supernode-2:9095
-```
-
-### Run Flower experiment with stream option
-
-From agbm folder
-
-```bash
-flwr run . local-deployment --stream
-```
-
-### Clean up
-
-```bash
-docker stop $(docker ps -a -q --filter ancestor=flwr_superexec:0.0.1) \
-   supernode-1 \
-   supernode-2 \
-   superlink
-```   
-
-```bash
-docker network rm flwr-network
-```
-
-It might be necessary to run:
-
-```bash
-docker system prune
-```
+After running the script, you can clean up the environment by running the cleanup-flower-terratorch.sh script, which is located in the docker folder of the repository. 

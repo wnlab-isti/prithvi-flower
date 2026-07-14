@@ -1,0 +1,120 @@
+seed_everything: 0
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: auto
+  num_nodes: 1
+  precision: 16-mixed
+  logger:
+    class_path: TensorBoardLogger
+    init_args:
+      save_dir: /home/ec2-user/trainresults
+      name: biomass
+  callbacks:
+    - class_path: terraflwr.utils.monitor_callback.SimpleEpochLogger
+      init_args:
+        log_step_interval: 50
+#    - class_path: RichProgressBar
+    - class_path: LearningRateMonitor
+      init_args:
+        logging_interval: epoch
+    - class_path: lightning.pytorch.callbacks.EarlyStopping
+      init_args:
+        patience: 20
+        monitor: val/loss
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        filename: best-valloss-{epoch:02d}-vloss:{val/loss:.10f}
+        auto_insert_metric_name: false
+        monitor: val/loss
+        save_top_k: 1
+        mode: min
+        save_weights_only: true
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        filename: best-trloss-{epoch:02d}-tloss:{train/loss:.10f}
+        auto_insert_metric_name: false
+        monitor: train/loss
+        save_top_k: 1
+        mode: min
+        save_weights_only: true
+  max_epochs: 125
+  check_val_every_n_epoch: 3
+  log_every_n_steps: 50
+  enable_checkpointing: True
+  enable_progress_bar: False
+
+data:
+  class_path: terraflwr.ext.datamodules.fix_biomassters.FixBioMasstersNonGeoDataModule
+  init_args:
+    batch_size: 8
+    num_workers: 4
+    bands:
+      - BLUE
+      - GREEN
+      - RED
+      - NIR_NARROW
+      - SWIR_1
+      - SWIR_2
+    train_transform:
+        - class_path: terratorch.datasets.transforms.FlattenTemporalIntoChannels
+        - class_path: albumentations.Resize
+          init_args:
+            height: 224
+            width: 224
+        - class_path: albumentations.D4
+        - class_path: albumentations.pytorch.ToTensorV2
+        - class_path: terratorch.datasets.transforms.UnflattenTemporalFromChannels
+          init_args:
+            n_timesteps: 4
+    val_transform:
+      - class_path: terratorch.datasets.transforms.FlattenTemporalIntoChannels
+      - class_path: albumentations.Resize
+        init_args:
+          height: 224
+          width: 224
+      - class_path: albumentations.D4
+      - class_path: albumentations.pytorch.ToTensorV2
+      - class_path: terratorch.datasets.transforms.UnflattenTemporalFromChannels
+        init_args:
+          n_timesteps: 4
+    data_root: /mnt/biodata/original # https://huggingface.co/datasets/ibm-nasa-geospatial/BioMassters
+    sensors:
+      - "S2"
+    as_time_series: True
+    use_four_frames: True
+
+model:
+  class_path: terratorch.tasks.PixelwiseRegressionTask
+  init_args:
+    model_args:
+      backbone_pretrained: True
+      backbone: prithvi_eo_v2_300 # prithvi_vit_100, prithvi_eo_v2_300, prithvi_eo_v2_300_tl, prithvi_eo_v2_600, prithvi_eo_v2_600_tl
+      decoder: FCNDecoder
+      rescale: True
+      backbone_bands:
+        - BLUE
+        - GREEN
+        - RED
+        - NIR_NARROW
+        - SWIR_1
+        - SWIR_2
+      head_dropout: 0.1
+      decoder_channels: 512
+      backbone_num_frames: 4
+    freeze_backbone: false
+    freeze_decoder: false
+    model_factory: EncoderDecoderFactory
+    loss: rmse
+
+optimizer:
+  class_path: torch.optim.AdamW
+  init_args:
+    lr: 0.00006
+    weight_decay: 0.05
+
+lr_scheduler:
+  class_path: StepLR
+  init_args:
+    step_size: 10
+    gamma: 0.9
